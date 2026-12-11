@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1efe9">
+<meta name="description" content="A browsable collection of working website designs by Cyclebyte. Find one you like and ask for a version of your own.">
+<title>Cyclebyte Design Lab</title>
+<style>
+  :root {
+    --paper: #f1efe9;
+    --ink: #1b1a17;
+    --muted: #77736a;
+    --rule: #1b1a1722;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+
+  /* ---------- index ---------- */
+  .masthead {
+    display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px;
+    padding: 56px 4vw 28px; border-bottom: 1px solid var(--rule);
+  }
+  .masthead h1 { margin: 0; font-size: clamp(40px, 7vw, 88px); font-weight: 600; letter-spacing: -0.035em; line-height: .9; }
+  .masthead p { margin: 14px 0 0; color: var(--muted); font-size: 15px; max-width: 46ch; line-height: 1.45; }
+  .count { font: 12px/1.6 var(--mono); color: var(--muted); text-align: right; letter-spacing: .04em; }
+  .count b { display: block; font: 600 44px/1 var(--sans); color: var(--ink); letter-spacing: -0.03em; }
+
+  .grid {
+    display: grid; gap: 44px 28px; padding: 36px 4vw 80px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  }
+  .card-link { display: block; outline: none; }
+  .kicker { font: 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 6px; margin: 12px 0 0 2px;
+    font-size: 13px; font-weight: 500; color: var(--ink);
+    border-bottom: 1px solid var(--ink); padding-bottom: 1px; transition: gap .2s;
+  }
+  .cta:hover { gap: 10px; }
+  .cta.big { font-size: 16px; margin: 0 0 18px; }
+  .bar .btn.want { background: #e9e6df; color: #0b0b0a; font-weight: 600; margin-left: 4px; }
+  .bar .btn.want:hover { background: #fff; color: #0b0b0a; }
+  .frame {
+    position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px;
+    background: var(--bg, #ddd9cf); box-shadow: 0 0 0 1px var(--rule);
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s;
+  }
+  .card-link:hover .frame, .card-link:focus-visible .frame { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--rule), 0 18px 40px -18px #0006; }
+  .card-link:focus-visible .frame { box-shadow: 0 0 0 2px var(--ink), 0 18px 40px -18px #0006; }
+  .frame iframe {
+    position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0;
+    transform: scale(var(--s, .3)); transform-origin: 0 0; pointer-events: none;
+    opacity: 0; transition: opacity .6s;
+  }
+  .frame iframe.ready { opacity: 1; }
+  .frame:has(iframe.ready) .placeholder { visibility: hidden; }
+  .placeholder {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font: 600 clamp(20px, 3vw, 30px)/1 var(--sans); letter-spacing: -0.02em;
+    color: var(--fg, #0007);
+  }
+  .meta { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; align-items: baseline; padding: 14px 2px 0; }
+  .num { font: 12px var(--mono); color: var(--muted); }
+  .name { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .date { font: 12px var(--mono); color: var(--muted); }
+  .tagline { grid-column: 2 / -1; color: var(--muted); font-size: 14px; line-height: 1.4; }
+
+  .empty { padding: 80px 4vw; color: var(--muted); font: 14px/1.6 var(--mono); }
+  .empty code { color: var(--ink); }
+
+  footer { padding: 8px 4vw 56px; border-top: 1px solid var(--rule); padding-top: 40px; }
+  footer p { margin: 0; font: 12px var(--mono); color: var(--muted); }
+
+  /* ---------- viewer ---------- */
+  .viewer { position: fixed; inset: 0; display: none; flex-direction: column; background: #0b0b0a; z-index: 10; }
+  body.viewing .viewer { display: flex; }
+  body.viewing { overflow: hidden; }
+  .bar {
+    height: 44px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 8px;
+    background: #0b0b0a; color: #e9e6df; font-size: 13px; transition: margin-top .25s;
+  }
+  body.bar-hidden .bar { margin-top: -44px; }
+  .bar .btn { height: 30px; padding: 0 10px; border-radius: 5px; display: inline-flex; align-items: center; gap: 6px; color: #e9e6dfcc; }
+  .bar .btn:hover { background: #ffffff14; color: #fff; }
+  .bar .btn kbd { font: 10px var(--mono); color: #e9e6df66; border: 1px solid #e9e6df33; border-radius: 3px; padding: 0 4px; }
+  .bar .title { flex: 1; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .title b { font-weight: 600; color: #fff; }
+  .bar .title span { color: #e9e6df88; margin-left: 8px; }
+  .bar .title i { font: normal 11px var(--mono); color: #e9e6df66; margin-right: 10px; }
+  .stage { flex: 1; position: relative; }
+  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+  .peek {
+    position: fixed; top: 0; left: 50%; translate: -50% 0; z-index: 11; display: none;
+    height: 18px; padding: 0 12px; border-radius: 0 0 6px 6px; background: #0b0b0acc; color: #e9e6dfaa;
+    font: 10px/18px var(--mono); letter-spacing: .06em;
+  }
+  body.viewing.bar-hidden .peek { display: block; }
+
+  @media (max-width: 640px) {
+    .masthead { grid-template-columns: 1fr; padding-top: 36px; }
+    .count { text-align: left; }
+    .bar .btn kbd, .bar .label { display: none; }
+    .bar .title span { display: none; }
+    .bar .btn.want { padding: 0 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div>
+    <div class="kicker">Cyclebyte</div>
+    <h1>Design Lab</h1>
+    <p>A growing collection of working website designs. Open any of them and click around. If one sparks something, tell me what you'd change and I'll build you a version of your own.</p>
+  </div>
+  <div class="count"><b id="count">–</b>designs</div>
+</header>
+
+<main class="grid" id="grid" aria-label="Designs"></main>
+<footer>
+  <a class="cta big" id="footer-cta" href="#">Have something else in mind? Get in touch →</a>
+  <p>While viewing a design: ← → to move between designs · H hides the bar · Esc returns here.</p>
+</footer>
+
+<section class="viewer" aria-label="Design viewer">
+  <nav class="bar">
+    <a class="btn" href="#" data-act="close" title="Back to index (Esc)">←<span class="label">Index</span></a>
+    <button class="btn" data-act="prev" title="Previous (←)">‹<span class="label">Prev</span></button>
+    <div class="title" id="vtitle"></div>
+    <button class="btn" data-act="next" title="Next (→)"><span class="label">Next</span>›</button>
+    <button class="btn" data-act="hide" title="Hide bar (H)"><span class="label">Hide</span><kbd>H</kbd></button>
+    <a class="btn" id="vopen" target="_blank" rel="noopener" title="Open on its own">↗<span class="label">Open</span></a>
+    <a class="btn want" id="vwant" href="#">I want one like this</a>
+  </nav>
+  <div class="stage" id="stage"></div>
+</section>
+<button class="peek" data-act="hide" title="Show bar (H)">SHOW BAR</button>
+
+<script>
+// ---- Contact settings: where "I want a site like this" sends people. ----
+// Set EMAIL to open a prefilled email; leave it empty to send people to CONTACT_URL instead.
+const CONTACT = {
+  EMAIL: "",
+  CONTACT_URL: "https://cyclebyte.dev",
+};
+
+function contactHref(d) {
+  const site = location.origin + location.pathname;
+  if (!CONTACT.EMAIL) return CONTACT.CONTACT_URL;
+  const subject = d ? `I want a site like "${d.name}"` : "A website project";
+  const body = d
+    ? `Hi,\n\nI saw "${d.name}" in your Design Lab (${site}#${encodeURIComponent(d.slug)}) and I'd like something like it for my business.\n\nWhat I'd keep:\n\nWhat I'd change:\n\nAbout my business / timeline:\n\nThanks!`
+    : `Hi,\n\nI browsed your Design Lab (${site}) and I'd like to talk about a website.\n\nThanks!`;
+  return `mailto:${CONTACT.EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+const grid = document.getElementById("grid");
+const stage = document.getElementById("stage");
+let designs = [];
+
+const pad = (n) => String(n).padStart(2, "0");
+const fmtDate = (iso) => new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+
+// Pick readable placeholder text for a background color.
+function fgFor(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+  if (!m) return "";
+  const v = parseInt(m[1], 16), r = v >> 16, g = (v >> 8) & 255, b = v & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 140 ? "#0008" : "#fff9";
+}
+
+function renderIndex() {
+  document.getElementById("count").textContent = designs.length;
+  if (!designs.length) {
+    grid.innerHTML = `<p class="empty">No designs yet. Add an <code>.html</code> file or a folder with an <code>index.html</code> to the repo and push.</p>`;
+    return;
+  }
+  grid.innerHTML = "";
+  designs.forEach((d, i) => {
+    const card = document.createElement("article");
+    card.className = "card";
+    const a = document.createElement("a");
+    a.className = "card-link";
+    a.href = "#" + encodeURIComponent(d.slug);
+    a.dataset.i = i;
+    if (d.theme) { a.style.setProperty("--bg", d.theme); a.style.setProperty("--fg", fgFor(d.theme)); }
+    a.innerHTML = `
+      <div class="frame" data-i="${i}"><div class="placeholder"></div></div>
+      <div class="meta">
+        <span class="num">${pad(designs.length - i)}</span>
+        <span class="name"></span>
+        <span class="date">${fmtDate(d.added)}</span>
+        <span class="tagline"></span>
+      </div>`;
+    a.querySelector(".placeholder").textContent = d.name;
+    a.querySelector(".name").textContent = d.name;
+    a.querySelector(".tagline").textContent = d.tagline || d.description;
+    a.setAttribute("aria-label", `View ${d.name}${d.tagline ? ", " + d.tagline : ""}`);
+    const cta = document.createElement("a");
+    cta.className = "cta";
+    cta.href = contactHref(d);
+    cta.textContent = "I want a site like this →";
+    if (/^https?:/.test(cta.href)) { cta.target = "_blank"; cta.rel = "noopener"; }
+    card.append(a, cta);
+    grid.appendChild(card);
+    io.observe(a.querySelector(".frame"));
+    ro.observe(a.querySelector(".frame"));
+  });
+}
+
+// Live previews: load a scaled-down copy of the site only while its card is on screen.
+const ro = new ResizeObserver((entries) => {
+  for (const e of entries) e.target.style.setProperty("--s", e.contentRect.width / 1280);
+});
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    const frame = e.target, d = designs[frame.dataset.i];
+    const existing = frame.querySelector("iframe");
+    if (e.isIntersecting && !existing && !document.body.classList.contains("viewing")) {
+      const f = document.createElement("iframe");
+      f.src = d.path; f.tabIndex = -1; f.title = `${d.name} preview`;
+      f.setAttribute("aria-hidden", "true"); f.setAttribute("loading", "lazy");
+      f.onload = () => setTimeout(() => f.classList.add("ready"), 250);
+      frame.appendChild(f);
+    } else if (!e.isIntersecting && existing) {
+      existing.remove();
+    }
+  }
+}, { rootMargin: "150px 0px" });
+
+function clearPreviews() { grid.querySelectorAll(".frame iframe").forEach((f) => f.remove()); }
+function restorePreviews() { grid.querySelectorAll(".frame").forEach((f) => { io.unobserve(f); io.observe(f); }); }
+
+// Viewer, driven by the URL hash so links and the back button work.
+let lastIndexScroll = 0;
+function route() {
+  const slug = decodeURIComponent(location.hash.slice(1));
+  const i = designs.findIndex((d) => d.slug === slug);
+  if (i === -1) {
+    if (document.body.classList.contains("viewing")) {
+      document.body.classList.remove("viewing", "bar-hidden");
+      stage.innerHTML = "";
+      document.title = "Cyclebyte Design Lab";
+      restorePreviews();
+      window.scrollTo(0, lastIndexScroll);
+    }
+    return;
+  }
+  if (!document.body.classList.contains("viewing")) { lastIndexScroll = window.scrollY; clearPreviews(); }
+  const d = designs[i];
+  document.body.classList.add("viewing");
+  stage.innerHTML = "";
+  const f = document.createElement("iframe");
+  f.src = d.path; f.title = d.name;
+  f.allow = "autoplay; fullscreen; clipboard-write; microphone; camera; accelerometer; gyroscope";
+  stage.appendChild(f);
+  const t = document.getElementById("vtitle");
+  t.innerHTML = `<i>${pad(designs.length - i)}/${pad(designs.length)}</i><b></b><span></span>`;
+  t.querySelector("b").textContent = d.name;
+  t.querySelector("span").textContent = d.tagline;
+  document.getElementById("vopen").href = d.path;
+  const want = document.getElementById("vwant");
+  want.href = contactHref(d);
+  if (/^https?:/.test(want.href)) { want.target = "_blank"; want.rel = "noopener"; }
+  document.title = `${d.name} · Cyclebyte Design Lab`;
+  window.focus();
+}
+
+function step(dir) {
+  const slug = decodeURIComponent(location.hash.slice(1));
+  const i = designs.findIndex((d) => d.slug === slug);
+  if (i === -1) return;
+  const n = (i + dir + designs.length) % designs.length;
+  location.replace("#" + encodeURIComponent(designs[n].slug));
+}
+function close() {
+  if (history.state?.fromIndex) history.back();
+  else location.hash = "";
+}
+
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-act]");
+  if (el) {
+    e.preventDefault();
+    const act = el.dataset.act;
+    if (act === "close") close();
+    if (act === "prev") step(-1);
+    if (act === "next") step(1);
+    if (act === "hide") document.body.classList.toggle("bar-hidden");
+    return;
+  }
+  const card = e.target.closest(".card-link");
+  if (card && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+    e.preventDefault();
+    history.pushState({ fromIndex: true }, "", card.getAttribute("href"));
+    route();
+  }
+});
+
+// Keys work while the bar has focus; once you click into a design, it gets the keys.
+document.addEventListener("keydown", (e) => {
+  if (!document.body.classList.contains("viewing") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "Escape") close();
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === "ArrowRight") step(1);
+  else if (e.key.toLowerCase() === "h") document.body.classList.toggle("bar-hidden");
+});
+
+const fcta = document.getElementById("footer-cta");
+fcta.href = contactHref(null);
+if (/^https?:/.test(fcta.href)) { fcta.target = "_blank"; fcta.rel = "noopener"; }
+
+window.addEventListener("hashchange", route);
+window.addEventListener("popstate", route);
+
+fetch("designs.json", { cache: "no-cache" })
+  .then((r) => r.ok ? r.json() : Promise.reject(r.status))
+  .then((list) => { designs = list; renderIndex(); route(); })
+  .catch(() => {
+    grid.innerHTML = `<p class="empty">Couldn't load <code>designs.json</code>. Run <code>node scripts/build-manifest.mjs</code> to create it.</p>`;
+  });
+</script>
+</body>
+</html>

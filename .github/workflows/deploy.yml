@@ -1,0 +1,57 @@
+name: Deploy Design Lab
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, so each design gets its real "added" date
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build designs.json
+        run: node scripts/build-manifest.mjs
+
+      # Copy just the site into _site. Designs may carry their own
+      # staticwebapp.config.json for standalone hosting; leave those out so the
+      # gallery's root config is the only one Azure sees.
+      - name: Assemble site
+        run: |
+          mkdir _site
+          rsync -a ./ _site/ \
+            --exclude '.git' --exclude '.github' --exclude '.claude' --exclude '_site' \
+            --exclude 'scripts' --exclude 'designs.config.json' --exclude '.gitignore' \
+            --exclude '*/staticwebapp.config.json' --exclude '*/DEPLOY.md' --exclude '.DS_Store'
+          find _site -maxdepth 2 | sort
+
+      - name: Deploy to Azure Static Web Apps
+        if: env.HAS_TOKEN == 'true'
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: _site
+          output_location: ""
+          skip_app_build: true
+          skip_api_build: true
+
+      - name: Token missing
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::warning::Add the AZURE_STATIC_WEB_APPS_API_TOKEN repository secret to deploy."

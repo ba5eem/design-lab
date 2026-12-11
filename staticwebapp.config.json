@@ -1,0 +1,13 @@
+{
+  "globalHeaders": {
+    "Content-Security-Policy": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Content-Type-Options": "nosniff"
+  },
+  "routes": [
+    { "route": "/designs.json", "headers": { "Cache-Control": "no-cache" } }
+  ],
+  "mimeTypes": {
+    ".woff2": "font/woff2"
+  }
+}
