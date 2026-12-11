@@ -3,7 +3,7 @@
 // Names starting with "_" or "." are skipped (use "_" for drafts).
 // designs.config.json can override any field per design, or hide one:
 //   { "night-relay-azure": { "tagline": "A signal-routing experiment" }, "old-thing": { "hidden": true } }
-// and pin designs to the front with "order": 1, 2, …
+// order.txt sets the order: one name per line; unlisted designs go first, newest first.
 import { readdirSync, readFileSync, statSync, writeFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
@@ -57,9 +57,16 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
   });
 }
 
-// Designs with an "order" (1, 2, …) in designs.config.json come first, in that order;
-// the rest follow, newest first; any with "order": "last" go at the very end.
-const rank = (d) => (typeof d.order === "number" ? d.order : d.order === "last" ? 2e9 : 1e9);
+const orderFile = join(root, "order.txt");
+const order = existsSync(orderFile)
+  ? readFileSync(orderFile, "utf8").split("\n").map((l) => l.trim().replace(/\/$/, "").replace(/\.html$/, ""))
+      .filter((l) => l && !l.startsWith("#"))
+  : [];
+for (const name of order) {
+  if (!designs.some((d) => d.slug === name)) console.warn(`order.txt: no design called "${name}"`);
+}
+const rank = (d) => (order.includes(d.slug) ? order.indexOf(d.slug) : -1);
 designs.sort((a, b) => rank(a) - rank(b) || b.added.localeCompare(a.added) || a.slug.localeCompare(b.slug));
+designs.forEach((d) => delete d.order);
 writeFileSync(join(root, "designs.json"), JSON.stringify(designs, null, 2) + "\n");
 console.log(`designs.json: ${designs.length} designs`);

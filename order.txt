@@ -1,0 +1,16 @@
+# Order of designs on the site, top to bottom.
+# One file or folder name per line (".html" optional). Move lines to reorder.
+# Anything not listed here (like a design you just added) shows at the top, newest first.
+# Lines starting with # are ignored.
+
+train-shift
+soundings
+afterburn
+byteform-azure
+night-relay-azure
+moon-laundry
+interval
+silt
+the-last-crossing
+what-if
+afterimage

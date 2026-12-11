@@ -1,24 +1,10 @@
 {
-  "train-shift": {
-    "order": 1
-  },
-  "soundings": {
-    "order": 2
-  },
-  "afterburn": {
-    "order": 3
-  },
   "byteform-azure": {
     "name": "Byteform",
-    "tagline": "An eight-bit instrument with 256 possible forms",
-    "order": 4
+    "tagline": "An eight-bit instrument with 256 possible forms"
   },
   "night-relay-azure": {
     "name": "Night Relay",
-    "tagline": "A signal-routing experiment",
-    "order": 5
-  },
-  "afterimage": {
-    "order": "last"
+    "tagline": "A signal-routing experiment"
   }
 }
