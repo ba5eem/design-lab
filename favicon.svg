@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#0d0c0b"/>
+  <g fill="#ffffff">
+    <!-- a high-contrast Didone "D": heavy stem, hairline serifs, swelling bowl -->
+    <rect x="10" y="7.5" width="4.2" height="17"/>
+    <rect x="7.6" y="7" width="7" height="0.9"/>
+    <rect x="7.6" y="24.1" width="7" height="0.9"/>
+    <path d="M14.2 7h2.3C22.3 7 25.4 10.8 25.4 16s-3.1 9-8.9 9h-2.3v-0.9h2.1c3.4 0 4.9-3.6 4.9-8.1s-1.5-8.1-4.9-8.1h-2.1z"/>
+  </g>
+</svg>
