@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f1ea">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Cyclebyte Design Lab. A collection of working website designs. Find one you like and ask for a version of your own.">
 <title>Cyclebyte Design Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #f4f1ea;
+    --paper: #ffffff;
     --ink: #0d0c0b;
     --muted: #6f6a61;
     --hair: #0d0c0b;
@@ -36,14 +36,14 @@
   }
   .topline > :last-child { text-align: right; }
   .wordmark {
-    margin: 0; padding: 2.4vw 2vw 0; text-align: center; white-space: nowrap;
-    font: 400 clamp(64px, 16.2vw, 260px)/.82 var(--serif); font-optical-sizing: auto;
+    margin: 0; padding: 2.6vw 2vw 0; text-align: center; white-space: nowrap;
+    font: 400 clamp(44px, 7.4vw, 120px)/.9 var(--serif); font-optical-sizing: auto;
     letter-spacing: -0.045em; text-transform: uppercase;
   }
   .wordmark em { font-style: italic; font-weight: 400; letter-spacing: -0.06em; text-transform: none; }
   .dek {
     display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 3vw; align-items: end;
-    margin-top: 2.4vw; padding: 18px 3.2vw 20px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+    margin-top: 2vw; padding: 18px 3.2vw 20px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
   }
   .dek p { margin: 0; text-align: center; font: italic 400 clamp(18px, 1.7vw, 24px)/1.35 var(--serif); }
   .dek > :last-child { text-align: right; }
@@ -54,7 +54,7 @@
   .look-link { display: block; outline: none; }
   .frame {
     position: relative; overflow: hidden; aspect-ratio: 1 / 1;
-    background: var(--bg, #e6e1d6);
+    background: var(--bg, #efefed);
   }
   .frame::after {           /* hairline that tightens on hover */
     content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -97,6 +97,41 @@
   .rack .look { display: flex; flex-direction: column; }
   .rack .cta { margin-top: auto; align-self: flex-start; }
   .rack .meta { margin-bottom: 10px; }
+
+  /* tabs */
+  .tabs { display: flex; justify-content: center; gap: 40px; padding: 30px 0 8px; }
+  .tabs .tab { font-size: 12px; }
+  .tab { padding: 6px 0; color: var(--muted); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
+  .tab .h { color: var(--accent); }
+  body.show-favs .look:not(.is-fav) { display: none; }
+  .no-favs { display: none; padding: 10vh 0 12vh; text-align: center; }
+  body.show-favs.no-favs-yet .no-favs { display: block; }
+  .no-favs p { margin: 0 auto; max-width: 30ch; font: italic 400 clamp(22px, 2vw, 28px)/1.3 var(--serif); }
+  .no-favs .caps { display: inline-block; margin-top: 22px; color: var(--muted); }
+
+  /* heart */
+  .tile { position: relative; }
+  .heart {
+    position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center; background: #ffffffeb; color: var(--ink);
+    box-shadow: 0 1px 0 #0d0c0b14; transition: transform .2s, background .2s, color .2s, opacity .3s;
+  }
+  .heart svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: fill .2s; }
+  .heart:hover { transform: scale(1.08); }
+  .heart:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+  .heart[aria-pressed="true"] { color: var(--accent); }
+  .heart[aria-pressed="true"] svg { fill: currentColor; }
+  .heart.pop svg { animation: pop .35s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes pop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+  @media (hover: hover) {
+    .tile .heart:not([aria-pressed="true"]) { opacity: 0; }
+    .tile:hover .heart, .tile .heart:focus-visible { opacity: 1; }
+  }
+  .bar .btn.fav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .bar .btn.fav[aria-pressed="true"] { color: var(--accent); }
+  .bar .btn.fav[aria-pressed="true"] svg { fill: currentColor; }
 
   .empty { padding: 12vh 0; text-align: center; font: italic 22px var(--serif); color: var(--muted); }
 
@@ -163,14 +198,22 @@
   </div>
 </header>
 
+<div class="tabs caps" role="tablist" aria-label="Show">
+  <button class="tab" role="tab" id="tab-all" data-tab="all" aria-selected="true">All looks</button>
+  <button class="tab" role="tab" id="tab-favs" data-tab="favs" aria-selected="false">Favorites <span class="h" aria-hidden="true">♥</span></button>
+</div>
 <main class="looks" id="looks" aria-label="Designs"></main>
+<div class="no-favs">
+  <p>Nothing saved yet. Tap the heart on any look to keep it here.</p>
+  <button class="caps" data-tab="all">See all looks →</button>
+</div>
 
 <footer>
   <h2>Something else <em>in mind?</em></h2>
   <a class="cta caps" id="footer-cta" href="#">Get in touch <span aria-hidden="true">→</span></a>
   <div class="colophon caps">
     <span>Cyclebyte Design Lab</span>
-    <span>← → between looks · H hides the bar · Esc returns</span>
+    <span>← → between looks · F saves · H hides the bar · Esc returns</span>
   </div>
 </footer>
 
@@ -182,6 +225,7 @@
     <button class="btn" data-act="next" title="Next (→)"><span class="label">Next</span>›</button>
     <button class="btn" data-act="hide" title="Hide bar (H)"><span class="label">Hide</span></button>
     <a class="btn" id="vopen" target="_blank" rel="noopener" title="Open on its own">↗<span class="label">Open</span></a>
+    <button class="btn fav" id="vfav" aria-pressed="false" title="Save to favorites"></button>
     <a class="btn want" id="vwant" href="#">I want one like this</a>
   </nav>
   <div class="stage" id="stage"></div>
@@ -191,6 +235,48 @@
 <script>
 // ---- Contact: where "I want a site like this" sends people. ----
 const CONTACT_URL = "https://www.linkedin.com/in/ba5eem/";
+
+// ---- Favorites: kept only in this visitor's browser. ----
+const FAV_KEY = "cyclebyte-design-lab:favorites";
+const HEART = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.3-9.4C1.6 7.6 3.7 4.3 7.1 4.3c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.4 0 5.5 3.3 4.4 6.6-1.7 4.8-9.3 9.4-9.3 9.4z"/></svg>`;
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); } catch {}
+const saveFavs = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch {} };
+
+function toggleFav(slug, btn) {
+  favs.has(slug) ? favs.delete(slug) : favs.add(slug);
+  saveFavs();
+  syncFavs();
+  if (btn) { btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop"); }
+}
+function syncFavs() {
+  document.querySelectorAll(".look[data-slug]").forEach((el) => {
+    const on = favs.has(el.dataset.slug);
+    el.classList.toggle("is-fav", on);
+    const b = el.querySelector(".heart");
+    b.setAttribute("aria-pressed", on);
+    b.setAttribute("aria-label", `${on ? "Remove" : "Save"} ${el.dataset.name} ${on ? "from" : "to"} favorites`);
+  });
+  document.body.classList.toggle("no-favs-yet", !designs.some((d) => favs.has(d.slug)));
+  const vf = document.getElementById("vfav"), cur = currentSlug();
+  if (cur) {
+    const on = favs.has(cur);
+    vf.setAttribute("aria-pressed", on);
+    vf.title = on ? "Remove from favorites (F)" : "Save to favorites (F)";
+    vf.querySelector(".label").textContent = on ? "Saved" : "Save";
+  }
+}
+function setTab(tab) {
+  const f = tab === "favs";
+  document.body.classList.toggle("show-favs", f);
+  document.getElementById("tab-all").setAttribute("aria-selected", !f);
+  document.getElementById("tab-favs").setAttribute("aria-selected", f);
+  try { sessionStorage.setItem(FAV_KEY + ":tab", tab); } catch {}
+}
+const currentSlug = () => {
+  const slug = decodeURIComponent(location.hash.slice(1));
+  return designs.some((d) => d.slug === slug) ? slug : "";
+};
 
 const looks = document.getElementById("looks");
 const stage = document.getElementById("stage");
@@ -226,8 +312,11 @@ function lookHTML(d, i) {
     </a>`;
   const cta = `<a class="cta caps" href="${CONTACT_URL}" target="_blank" rel="noopener">I want a site like this <span aria-hidden="true">→</span></a>`;
   return `
-    <article class="look">
-      ${frame}
+    <article class="look" data-slug="${esc(d.slug)}" data-name="${esc(d.name)}">
+      <div class="tile">
+        ${frame}
+        <button class="heart" aria-pressed="false" data-fav="${esc(d.slug)}">${HEART}</button>
+      </div>
       <div class="meta">
         <h2 class="look-name"><a href="${href}">${esc(d.name)}</a></h2>
         <span class="look-no caps">Look ${pad(i + 1)}</span>
@@ -243,6 +332,7 @@ function renderIndex() {
   if (!designs.length) { looks.innerHTML = `<p class="empty">The collection is being prepared.</p>`; return; }
   looks.innerHTML = `<div class="rack">${designs.map((d, i) => lookHTML(d, i)).join("")}</div>`;
   looks.querySelectorAll(".frame").forEach((f) => { io.observe(f); ro.observe(f); });
+  syncFavs();
 }
 
 // Live previews: a scaled-down copy of each site, loaded only while its look is on screen.
@@ -293,14 +383,21 @@ function route() {
   stage.appendChild(f);
   document.getElementById("vtitle").innerHTML = `<i>Look ${pad(i + 1)} / ${pad(designs.length)}</i><b>${esc(d.name)}</b>`;
   document.getElementById("vopen").href = d.path;
+  syncFavs();
   document.title = `${d.name} · Cyclebyte Design Lab`;
   window.focus();
 }
 
 function step(dir) {
-  const i = designs.findIndex((d) => d.slug === decodeURIComponent(location.hash.slice(1)));
-  if (i === -1) return;
-  location.replace("#" + encodeURIComponent(designs[(i + dir + designs.length) % designs.length].slug));
+  const cur = currentSlug();
+  if (!cur) return;
+  let list = designs;
+  if (document.body.classList.contains("show-favs")) {
+    const f = designs.filter((d) => favs.has(d.slug));
+    if (f.some((d) => d.slug === cur) && f.length > 1) list = f;
+  }
+  const i = list.findIndex((d) => d.slug === cur);
+  location.replace("#" + encodeURIComponent(list[(i + dir + list.length) % list.length].slug));
 }
 function close() {
   if (history.state?.fromIndex) history.back();
@@ -318,6 +415,11 @@ document.addEventListener("click", (e) => {
     if (act === "hide") document.body.classList.toggle("bar-hidden");
     return;
   }
+  const fav = e.target.closest("[data-fav]");
+  if (fav) { e.preventDefault(); toggleFav(fav.dataset.fav, fav); return; }
+  if (e.target.closest("#vfav")) { const c = currentSlug(); if (c) toggleFav(c, e.target.closest("#vfav")); return; }
+  const tab = e.target.closest("[data-tab]");
+  if (tab) { setTab(tab.dataset.tab); return; }
   if (e.target.closest("[data-scroll]")) {
     e.preventDefault();
     looks.scrollIntoView({ behavior: "smooth" });
@@ -338,12 +440,22 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowLeft") step(-1);
   else if (e.key === "ArrowRight") step(1);
   else if (e.key.toLowerCase() === "h") document.body.classList.toggle("bar-hidden");
+  else if (e.key.toLowerCase() === "f") { const c = currentSlug(); if (c) toggleFav(c, document.getElementById("vfav")); }
 });
 
 for (const id of ["footer-cta", "vwant"]) {
   const a = document.getElementById(id);
   a.href = CONTACT_URL; a.target = "_blank"; a.rel = "noopener";
 }
+
+document.getElementById("vfav").innerHTML = HEART + `<span class="label">Save</span>`;
+try { if (sessionStorage.getItem(FAV_KEY + ":tab") === "favs") setTab("favs"); } catch {}
+// Keep tabs in sync if favorites change in another tab of the same browser.
+window.addEventListener("storage", (e) => {
+  if (e.key !== FAV_KEY) return;
+  try { favs = new Set(JSON.parse(e.newValue || "[]")); } catch { favs = new Set(); }
+  syncFavs();
+});
 
 window.addEventListener("hashchange", route);
 window.addEventListener("popstate", route);
