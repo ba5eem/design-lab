@@ -2,6 +2,9 @@
   "train-shift": {
     "order": 1
   },
+  "soundings": {
+    "order": 2
+  },
   "night-relay-azure": {
     "name": "Night Relay",
     "tagline": "A signal-routing experiment"
