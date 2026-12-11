@@ -68,5 +68,29 @@ for (const name of order) {
 const rank = (d) => (order.includes(d.slug) ? order.indexOf(d.slug) : -1);
 designs.sort((a, b) => rank(a) - rank(b) || b.added.localeCompare(a.added) || a.slug.localeCompare(b.slug));
 designs.forEach((d) => delete d.order);
+
+// categories.txt: "Category name: design, design" per line. Written to categories.json
+// (the row of categories, in order), and each design gets its list of categories.
+const catFile = join(root, "categories.txt");
+const categories = [];
+if (existsSync(catFile)) {
+  for (const raw of readFileSync(catFile, "utf8").split("\n")) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    const at = line.indexOf(":");
+    if (at === -1) { console.warn(`categories.txt: no ":" in "${line}"`); continue; }
+    const name = line.slice(0, at).trim();
+    const members = line.slice(at + 1).split(",").map((x) => x.trim().replace(/\/$/, "").replace(/\.html$/, "")).filter(Boolean);
+    const slug = name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    categories.push({ name, slug });
+    for (const m of members) {
+      const d = designs.find((x) => x.slug === m);
+      if (!d) { console.warn(`categories.txt: no design called "${m}" (in ${name})`); continue; }
+      (d.categories ??= []).includes(slug) || d.categories.push(slug);
+    }
+  }
+}
+writeFileSync(join(root, "categories.json"), JSON.stringify(categories, null, 2) + "\n");
+console.log(`categories.json: ${categories.length} categories`);
 writeFileSync(join(root, "designs.json"), JSON.stringify(designs, null, 2) + "\n");
 console.log(`designs.json: ${designs.length} designs`);

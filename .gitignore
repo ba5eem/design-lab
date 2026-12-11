@@ -3,3 +3,4 @@ node_modules/
 .env*
 designs.json
 _site/
+categories.json

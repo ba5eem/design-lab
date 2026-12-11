@@ -102,15 +102,22 @@
   .rack .meta { margin-bottom: 10px; }
 
   /* tabs */
-  .tabs { display: flex; justify-content: center; gap: 40px; padding: 30px 0 8px; }
-  .tabs .tab { font-size: 12px; }
+  .tabs {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 34px; padding: 30px 3.2vw 8px;
+  }
+  .tabs .tab { font-size: 12px; white-space: nowrap; }
+  .tabs .sep { width: 1px; align-self: stretch; background: var(--soft); margin: 4px 0; }
   .tab { padding: 6px 0; color: var(--muted); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
   .tab:hover { color: var(--ink); }
   .tab[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
   .tab .h { color: var(--accent); }
-  body.show-favs .look:not(.is-fav) { display: none; }
+  .look.filtered-out { display: none; }
   .no-favs { display: none; padding: 10vh 0 12vh; text-align: center; }
   body.show-favs.no-favs-yet .no-favs { display: block; }
+  @media (max-width: 860px) {
+    .tabs { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 26px; padding-bottom: 12px; }
+    .tabs::-webkit-scrollbar { display: none; }
+  }
   .no-favs p { margin: 0 auto; max-width: 30ch; font: italic 400 clamp(22px, 2vw, 28px)/1.3 var(--serif); }
   .no-favs .caps { display: inline-block; margin-top: 22px; color: var(--muted); }
 
@@ -201,9 +208,10 @@
   </div>
 </header>
 
-<div class="tabs caps" role="tablist" aria-label="Show">
-  <button class="tab" role="tab" id="tab-all" data-tab="all" aria-selected="true">All looks</button>
-  <button class="tab" role="tab" id="tab-favs" data-tab="favs" aria-selected="false">Favorites <span class="h" aria-hidden="true">♥</span></button>
+<div class="tabs caps" id="tabs" role="tablist" aria-label="Categories">
+  <button class="tab" role="tab" data-tab="all" aria-selected="true">All</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button class="tab" role="tab" data-tab="favorites" aria-selected="false">Favorites <span class="h" aria-hidden="true">♥</span></button>
 </div>
 <main class="looks" id="looks" aria-label="Designs"></main>
 <div class="no-favs">
@@ -261,6 +269,7 @@ function syncFavs() {
     b.setAttribute("aria-label", `${on ? "Remove" : "Save"} ${el.dataset.name} ${on ? "from" : "to"} favorites`);
   });
   document.body.classList.toggle("no-favs-yet", !designs.some((d) => favs.has(d.slug)));
+  if (filter === "favorites") applyFilter();
   const vf = document.getElementById("vfav"), cur = currentSlug();
   if (cur) {
     const on = favs.has(cur);
@@ -269,13 +278,29 @@ function syncFavs() {
     vf.querySelector(".label").textContent = on ? "Saved" : "Save";
   }
 }
-function setTab(tab) {
-  const f = tab === "favs";
-  document.body.classList.toggle("show-favs", f);
-  document.getElementById("tab-all").setAttribute("aria-selected", !f);
-  document.getElementById("tab-favs").setAttribute("aria-selected", f);
-  try { sessionStorage.setItem(FAV_KEY + ":tab", tab); } catch {}
+// Which looks are showing: "all", "favorites", or a category slug. Kept in the URL (?show=…).
+let filter = "all";
+const matches = (d) =>
+  filter === "all" ? true : filter === "favorites" ? favs.has(d.slug) : (d.categories || []).includes(filter);
+function applyFilter() {
+  document.querySelectorAll(".look[data-slug]").forEach((el) => {
+    const d = designs.find((x) => x.slug === el.dataset.slug);
+    el.classList.toggle("filtered-out", !matches(d));
+  });
+  document.body.classList.toggle("show-favs", filter === "favorites");
 }
+function setTab(tab, { push = true } = {}) {
+  const known = tab === "all" || tab === "favorites" || categories.some((c) => c.slug === tab);
+  filter = known ? tab : "all";
+  document.querySelectorAll("#tabs .tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === filter));
+  applyFilter();
+  if (push) {
+    const url = new URL(location.href);
+    filter === "all" ? url.searchParams.delete("show") : url.searchParams.set("show", filter);
+    history.replaceState(history.state, "", url);
+  }
+}
+
 const currentSlug = () => {
   const slug = decodeURIComponent(location.hash.slice(1));
   return designs.some((d) => d.slug === slug) ? slug : "";
@@ -284,6 +309,7 @@ const currentSlug = () => {
 const looks = document.getElementById("looks");
 const stage = document.getElementById("stage");
 let designs = [];
+let categories = [];
 
 const pad = (n) => String(n).padStart(2, "0");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -327,6 +353,16 @@ function lookHTML(d, i) {
       </div>
       ${cta}
     </article>`;
+}
+
+function renderTabs() {
+  const sep = document.querySelector("#tabs .sep");
+  for (const c of categories) {
+    const b = document.createElement("button");
+    b.className = "tab"; b.setAttribute("role", "tab"); b.dataset.tab = c.slug;
+    b.setAttribute("aria-selected", "false"); b.textContent = c.name;
+    sep.before(b);
+  }
 }
 
 function renderIndex() {
@@ -394,11 +430,8 @@ function route() {
 function step(dir) {
   const cur = currentSlug();
   if (!cur) return;
-  let list = designs;
-  if (document.body.classList.contains("show-favs")) {
-    const f = designs.filter((d) => favs.has(d.slug));
-    if (f.some((d) => d.slug === cur) && f.length > 1) list = f;
-  }
+  const shown = designs.filter(matches);
+  const list = shown.length > 1 && shown.some((d) => d.slug === cur) ? shown : designs;
   const i = list.findIndex((d) => d.slug === cur);
   location.replace("#" + encodeURIComponent(list[(i + dir + list.length) % list.length].slug));
 }
@@ -452,7 +485,6 @@ for (const id of ["footer-cta", "vwant"]) {
 }
 
 document.getElementById("vfav").innerHTML = HEART + `<span class="label">Save</span>`;
-try { if (sessionStorage.getItem(FAV_KEY + ":tab") === "favs") setTab("favs"); } catch {}
 // Keep tabs in sync if favorites change in another tab of the same browser.
 window.addEventListener("storage", (e) => {
   if (e.key !== FAV_KEY) return;
@@ -463,9 +495,16 @@ window.addEventListener("storage", (e) => {
 window.addEventListener("hashchange", route);
 window.addEventListener("popstate", route);
 
-fetch("designs.json", { cache: "no-cache" })
-  .then((r) => r.ok ? r.json() : Promise.reject(r.status))
-  .then((list) => { designs = list; renderIndex(); route(); })
+const getJSON = (url) => fetch(url, { cache: "no-cache" }).then((r) => r.ok ? r.json() : Promise.reject(r.status));
+Promise.all([getJSON("designs.json"), getJSON("categories.json").catch(() => [])])
+  .then(([list, cats]) => {
+    designs = list;
+    categories = cats.filter((c) => designs.some((d) => (d.categories || []).includes(c.slug)));
+    renderTabs();
+    renderIndex();
+    setTab(new URLSearchParams(location.search).get("show") || "all", { push: false });
+    route();
+  })
   .catch(() => {
     looks.innerHTML = `<p class="empty">The collection couldn't be loaded. Run <code>node scripts/build-manifest.mjs</code>.</p>`;
   });
