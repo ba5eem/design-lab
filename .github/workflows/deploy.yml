@@ -50,7 +50,6 @@ jobs:
           app_location: _site
           output_location: ""
           skip_app_build: true
-          skip_api_build: true
 
       - name: Token missing
         if: env.HAS_TOKEN != 'true'
