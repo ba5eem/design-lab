@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a18">
+<meta name="description" content="Night Relay. A signal-routing experiment by Cyclebyte.dev, independent software engineering.">
+<title>Night Relay — Cyclebyte.dev</title>
+<link rel="icon" href="./assets/relay.png" type="image/png">
+<link rel="preload" as="image" href="./assets/switchyard.webp" fetchpriority="high">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./relay.js"></script>
+</head>
+<body>
+<main class="yard" id="yard">
+  <div class="backplate" aria-hidden="true"></div>
+  <header class="identity">
+    <a href="./" class="wordmark">cyclebyte<span>.dev</span></a>
+    <span>Independent software engineering</span>
+  </header>
+  <div class="title">
+    <h1>Night Relay</h1>
+    <p id="instruction">Pick two stations. Send a signal.</p>
+  </div>
+  <div class="board" id="board" role="group" aria-label="Relay stations" aria-describedby="instruction">
+    <canvas aria-hidden="true" id="scene"></canvas>
+    <div id="stations"></div>
+  </div>
+  <div class="console">
+    <p class="transcript" id="transcript" role="status" aria-atomic="true">Awaiting a signal</p>
+    <div class="tools">
+      <span class="route-meter" id="meter">0 / 10 routes</span>
+      <button type="button" id="sound" aria-pressed="false" hidden>Sound off</button>
+      <button type="button" id="reset" hidden>Clear</button>
+    </div>
+  </div>
+  <noscript><p class="note">Enable JavaScript to route signals.</p></noscript>
+</main>
+</body>
+</html>
