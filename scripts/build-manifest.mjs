@@ -3,6 +3,7 @@
 // Names starting with "_" or "." are skipped (use "_" for drafts).
 // designs.config.json can override any field per design, or hide one:
 //   { "night-relay-azure": { "tagline": "A signal-routing experiment" }, "old-thing": { "hidden": true } }
+// and pin designs to the front with "order": 1, 2, …
 import { readdirSync, readFileSync, statSync, writeFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
@@ -56,6 +57,9 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
   });
 }
 
-designs.sort((a, b) => b.added.localeCompare(a.added) || a.slug.localeCompare(b.slug));
+// Designs with an "order" (1, 2, …) in designs.config.json come first, in that order;
+// the rest follow, newest first.
+const rank = (d) => (typeof d.order === "number" ? d.order : Infinity);
+designs.sort((a, b) => rank(a) - rank(b) || b.added.localeCompare(a.added) || a.slug.localeCompare(b.slug));
 writeFileSync(join(root, "designs.json"), JSON.stringify(designs, null, 2) + "\n");
 console.log(`designs.json: ${designs.length} designs`);

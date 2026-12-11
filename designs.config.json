@@ -1,6 +1,13 @@
 {
+  "train-shift": {
+    "order": 1
+  },
   "night-relay-azure": {
     "name": "Night Relay",
     "tagline": "A signal-routing experiment"
+  },
+  "byteform-azure": {
+    "name": "Byteform",
+    "tagline": "An eight-bit instrument with 256 possible forms"
   }
 }

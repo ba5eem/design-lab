@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#2119ea">
+  <meta name="description" content="Byteform by Cyclebyte.dev. An eight-bit instrument with 256 possible forms.">
+  <title>Byteform — Cyclebyte.dev</title>
+  <link rel="icon" href="./assets/byteform.png" type="image/png">
+  <link rel="preload" href="./assets/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./byteform.css">
+  <script type="module" src="./byteform.js"></script>
+</head>
+<body>
+<main class="machine">
+  <header class="masthead">
+    <div class="identifier"><span class="pixels" aria-hidden="true"></span> Byteform</div>
+    <p>Independent software engineering</p>
+  </header>
+
+  <div class="title">
+    <h1><span>Cycle</span><span>byte<span class="word-dot">.</span></span></h1>
+    <p class="domain">cyclebyte.dev</p>
+  </div>
+
+  <section class="stage" id="stage" aria-label="Byteform sculpture" aria-describedby="gesture keyboard">
+    <canvas id="object" aria-hidden="true"></canvas>
+    <img class="poster" src="./assets/byteform-fallback.webp" alt="" fetchpriority="high">
+    <span class="registration tl" aria-hidden="true"></span>
+    <span class="registration tr" aria-hidden="true"></span>
+    <span class="registration bl" aria-hidden="true"></span>
+    <span class="registration br" aria-hidden="true"></span>
+  </section>
+
+  <div class="instruction">
+    <p><strong>One byte.<br>256 forms.</strong></p>
+    <p id="gesture">Flip a bit to reshape the object.<br class="desktop-break"> Drag to turn it.</p>
+  </div>
+
+  <fieldset id="switches" class="switches" hidden>
+    <legend>Input byte</legend>
+  </fieldset>
+
+  <footer class="deck" id="deck" hidden>
+    <div class="display" aria-label="Current value">
+      <span class="form-label">Seed</span>
+      <output id="hex">0xA6</output>
+      <output id="binary">10100110</output>
+    </div>
+    <div class="actions">
+      <button type="button" id="shuffle">Shuffle</button>
+      <button type="button" id="pause" aria-label="Pause rotation">Pause</button>
+      <button type="button" id="copy">Copy link</button>
+    </div>
+  </footer>
+  <p id="keyboard" class="sr">Use the arrow keys to rotate the sculpture when it has focus.</p>
+  <p class="sr" role="status" id="live"></p>
+  <noscript><p class="noscript">Enable JavaScript to change the input byte.</p></noscript>
+</main>
+</body>
+</html>
