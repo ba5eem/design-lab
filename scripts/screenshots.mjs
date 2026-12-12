@@ -96,6 +96,10 @@ async function shoot(d, timeout = 30000) {
     await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
     await page.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
     await page.waitForTimeout(SETTLE_MS);
+    // Freeze animation loops so the page is idle for the shot. Busy canvas/WebGL loops
+    // can otherwise keep the renderer too busy to take a screenshot on slow machines.
+    await page.evaluate(() => { window.requestAnimationFrame = () => 0; }).catch(() => {});
+    await page.waitForTimeout(150);
     const webp = await toWebp(await page.screenshot({ type: "png" }));
     const file = `thumbs/${d.slug}.webp`;
     writeFileSync(join(root, file), webp);
