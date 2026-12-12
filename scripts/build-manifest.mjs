@@ -69,24 +69,35 @@ const rank = (d) => (order.includes(d.slug) ? order.indexOf(d.slug) : -1);
 designs.sort((a, b) => rank(a) - rank(b) || b.added.localeCompare(a.added) || a.slug.localeCompare(b.slug));
 designs.forEach((d) => delete d.order);
 
-// categories.txt: "Category name: design, design" per line. Written to categories.json
-// (the row of categories, in order), and each design gets its list of categories.
+// categories.txt: "Category name [extra, words]: design, design" per line. Written to
+// categories.json (the row of categories, in order), and each design gets its categories.
+// A design also joins a category automatically when its file name contains one of the
+// category's words, e.g. outset-fitness.html → Fitness, hello-dental.html → [dental].
 const catFile = join(root, "categories.txt");
 const categories = [];
+const stem = (w) => w.toLowerCase().replace(/s$/, "");
+const addTo = (d, slug) => { (d.categories ??= []).includes(slug) || d.categories.push(slug); };
 if (existsSync(catFile)) {
   for (const raw of readFileSync(catFile, "utf8").split("\n")) {
     const line = raw.trim();
     if (!line || line.startsWith("#")) continue;
     const at = line.indexOf(":");
     if (at === -1) { console.warn(`categories.txt: no ":" in "${line}"`); continue; }
-    const name = line.slice(0, at).trim();
+    let head = line.slice(0, at).trim();
+    const extra = (head.match(/\[([^\]]*)\]/)?.[1] ?? "").split(",").map((w) => w.trim()).filter(Boolean);
+    const name = head.replace(/\[[^\]]*\]/, "").trim();
     const members = line.slice(at + 1).split(",").map((x) => x.trim().replace(/\/$/, "").replace(/\.html$/, "")).filter(Boolean);
     const slug = name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const words = new Set([...name.split(/[^A-Za-z0-9]+/), ...extra]
+      .filter((w) => w && !["and", "the", "of"].includes(w.toLowerCase())).map(stem));
     categories.push({ name, slug });
     for (const m of members) {
       const d = designs.find((x) => x.slug === m);
       if (!d) { console.warn(`categories.txt: no design called "${m}" (in ${name})`); continue; }
-      (d.categories ??= []).includes(slug) || d.categories.push(slug);
+      addTo(d, slug);
+    }
+    for (const d of designs) {
+      if (d.slug.split(/[-_.]+/).some((t) => words.has(stem(t)))) addTo(d, slug);
     }
   }
 }
