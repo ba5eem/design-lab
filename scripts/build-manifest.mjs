@@ -42,7 +42,10 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
 
   const html = readFileSync(join(root, file), "utf8");
   const title = decode(html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? slug);
-  const [name, ...rest] = title.split(/\s+[—–·|]\s+/);
+  let [name, ...rest] = title.split(/\s+[—–·|•]\s+/);
+  // "Cyclebyte — Blueprint" / "Cyclebyte OS": the brand is the studio, so use the part after it.
+  if (/^cyclebyte$/i.test(name) && rest.length) name = rest.shift();
+  else name = name.replace(/^cyclebyte\s+/i, "");
   const o = overrides[slug] ?? {};
   if (o.hidden) continue;
   designs.push({
