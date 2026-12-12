@@ -7,7 +7,7 @@
 
 Brands & Shops: soundings, afterburn, velocita_open_road, softwax-scratch, moon-laundry, weather-loom-masterclass, byteform-azure
 Food & Health: daymark-preview
-Fitness:
+Fitness: daymark-preview
 Playful: moon-laundry, rain-please, paper-weather, tessera, softwax-scratch
 Games: train-shift, night-relay-azure, channel-404-impossible-broadcast, rain-please
 Experimental: night-shift-0617, afterimage, interval, silt, tessera, byteform-azure, channel-404-impossible-broadcast, what-if
