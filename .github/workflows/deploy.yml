@@ -29,6 +29,22 @@ jobs:
       - name: Build designs.json
         run: node scripts/build-manifest.mjs
 
+      # Tiles on the homepage show a screenshot of each design, taken here.
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright@1
+
+      - name: Cache browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('node_modules/playwright/package.json') }}
+
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Take screenshots
+        run: node scripts/screenshots.mjs
+
       # Copy just the site into _site. Designs may carry their own
       # staticwebapp.config.json for standalone hosting; leave those out so the
       # gallery's root config is the only one Azure sees.
@@ -38,7 +54,8 @@ jobs:
           rsync -a ./ _site/ \
             --exclude '.git' --exclude '.github' --exclude '.claude' --exclude '_site' \
             --exclude 'scripts' --exclude 'designs.config.json' --exclude '.gitignore' \
-            --exclude '*/staticwebapp.config.json' --exclude '*/DEPLOY.md' --exclude '.DS_Store'
+            --exclude '*/staticwebapp.config.json' --exclude '*/DEPLOY.md' --exclude '.DS_Store' \
+            --exclude 'node_modules' --exclude 'package.json' --exclude 'package-lock.json'
           find _site -maxdepth 2 | sort
 
       - name: Deploy to Azure Static Web Apps
