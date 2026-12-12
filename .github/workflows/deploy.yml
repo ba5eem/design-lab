@@ -42,8 +42,22 @@ jobs:
       - name: Install browser
         run: npx playwright install --with-deps chromium
 
+      # Keep screenshots between deploys so only new or changed designs are shot again.
+      - name: Restore screenshots
+        uses: actions/cache/restore@v4
+        with:
+          path: thumbs
+          key: thumbs-${{ github.run_id }}
+          restore-keys: thumbs-
+
       - name: Take screenshots
         run: node scripts/screenshots.mjs
+
+      - name: Save screenshots
+        uses: actions/cache/save@v4
+        with:
+          path: thumbs
+          key: thumbs-${{ github.run_id }}
 
       # Copy just the site into _site. Designs may carry their own
       # staticwebapp.config.json for standalone hosting; leave those out so the

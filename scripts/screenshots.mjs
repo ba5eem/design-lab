@@ -2,10 +2,12 @@
 // thumbs/<slug>.webp, then records each image in designs.json as "thumb".
 // Run after build-manifest.mjs. Needs Playwright:  npm i --no-save playwright
 //
-//   node scripts/screenshots.mjs            all designs
-//   node scripts/screenshots.mjs silt soundings   just these
+//   node scripts/screenshots.mjs                 designs that are new or changed since their last shot
+//   node scripts/screenshots.mjs --all           every design
+//   node scripts/screenshots.mjs silt soundings  just these
 import { createServer } from "node:http";
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSync } from "node:fs";
+import { cpus } from "node:os";
 import { join, extname, normalize } from "node:path";
 import { createHash } from "node:crypto";
 import { chromium } from "playwright";
@@ -14,7 +16,7 @@ const root = new URL("..", import.meta.url).pathname;
 const VIEW = 1280;      // the page is rendered in a 1280×1280 window…
 const OUT = 640;        // …and saved at 640×640, plenty for a tile on a retina screen
 const SETTLE_MS = 2500; // let intros and animations get going before the shot
-const PARALLEL = 4;
+const PARALLEL = Math.max(1, Math.min(4, Math.floor(cpus().length / 2)));
 
 const TYPES = {
   ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css",
@@ -39,9 +41,27 @@ const base = `http://127.0.0.1:${server.address().port}/`;
 
 const manifestPath = join(root, "designs.json");
 const designs = JSON.parse(readFileSync(manifestPath, "utf8"));
-const only = process.argv.slice(2);
-const todo = only.length ? designs.filter((d) => only.includes(d.slug)) : designs;
+const args = process.argv.slice(2);
+const all = args.includes("--all");
+const only = args.filter((a) => !a.startsWith("--"));
 mkdirSync(join(root, "thumbs"), { recursive: true });
+
+// Fingerprint each design's files, so unchanged designs keep their existing shot.
+const hashesPath = join(root, "thumbs", "hashes.json");
+const hashes = existsSync(hashesPath) ? JSON.parse(readFileSync(hashesPath, "utf8")) : {};
+function fingerprint(d) {
+  const h = createHash("sha1");
+  const walk = (p) => {
+    if (statSync(p).isDirectory()) for (const f of readdirSync(p).sort()) walk(join(p, f));
+    else h.update(p.slice(root.length)).update(readFileSync(p));
+  };
+  walk(join(root, d.path.replace(/\/$/, "")));
+  return h.digest("hex").slice(0, 12);
+}
+for (const d of designs) d._hash = fingerprint(d);
+const todo = designs.filter((d) =>
+  only.length ? only.includes(d.slug)
+  : all || hashes[d.slug] !== d._hash || !existsSync(join(root, `thumbs/${d.slug}.webp`)));
 
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--autoplay-policy=user-gesture-required"] });
 const context = await browser.newContext({ viewport: { width: VIEW, height: VIEW }, reducedMotion: "no-preference" });
@@ -65,8 +85,9 @@ async function toWebp(png) {
 }
 
 let failed = 0;
-async function shoot(d) {
+async function shoot(d, timeout = 30000) {
   const page = await context.newPage();
+  page.setDefaultTimeout(timeout);
   const t0 = Date.now();
   try {
     // Some designs never fire "load" (streaming assets, long-running fetches): shoot them anyway.
@@ -80,25 +101,35 @@ async function shoot(d) {
     writeFileSync(join(root, file), webp);
     const v = createHash("sha1").update(webp).digest("hex").slice(0, 8);
     d.thumb = `${file}?v=${v}`;
+    hashes[d.slug] = d._hash;
     console.log(`  ✓ ${d.slug.padEnd(34)} ${String(Math.round(webp.length / 1024)).padStart(4)} KB  ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+    return true;
   } catch (e) {
-    failed++;
     console.log(`  ✗ ${d.slug}: ${e.message.split("\n")[0]}`);
+    return false;
   } finally {
     await page.close();
   }
 }
 
-console.log(`Screenshots of ${todo.length} designs:`);
-const queue = [...todo];
+console.log(`Screenshots of ${todo.length} of ${designs.length} designs (${PARALLEL} at a time):`);
+const queue = [...todo], retry = [];
 await Promise.all(Array.from({ length: PARALLEL }, async () => {
-  while (queue.length) await shoot(queue.shift());
+  while (queue.length) { const d = queue.shift(); if (!(await shoot(d))) retry.push(d); }
 }));
+// Heavy designs can starve each other when shot side by side: try those again one at a time.
+if (retry.length) console.log(`Retrying ${retry.length} on their own:`);
+for (const d of retry) if (!(await shoot(d, 90000))) failed++;
 
-// Designs that weren't shot this time keep an existing image if there is one.
+// Designs that weren't shot this time keep their existing image.
 for (const d of designs) {
-  if (!d.thumb && existsSync(join(root, `thumbs/${d.slug}.webp`))) d.thumb = `thumbs/${d.slug}.webp`;
+  const file = `thumbs/${d.slug}.webp`;
+  if (!d.thumb && existsSync(join(root, file))) {
+    d.thumb = `${file}?v=${createHash("sha1").update(readFileSync(join(root, file))).digest("hex").slice(0, 8)}`;
+  }
+  delete d._hash;
 }
+writeFileSync(hashesPath, JSON.stringify(hashes, null, 2) + "\n");
 writeFileSync(manifestPath, JSON.stringify(designs, null, 2) + "\n");
 
 await browser.close();
