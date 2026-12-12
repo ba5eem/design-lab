@@ -2,7 +2,7 @@
 # Format:   Category: design      (category as in categories.txt, design = file or folder name)
 # Featured designs show only in this row on "All"; the grid below has the rest.
 
-Travel: slowline-travel
+Travel: passporttrain-travel
 Brands & Shops: blueprint-brand
 Food & Health: sunny-health
 Fitness: bounce-fitness

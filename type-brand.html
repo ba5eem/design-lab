@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclebyte — Type</title>
+<meta name="claude:search" content="Typographic landing page hero for Cyclebyte, a software studio. A large centred headline with a rotating highlighted word cycles through apps, websites, PWAs, backends and cloud, above two buttons and a single line of included tools. White page, black type, yellow highlight.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101010);--ink:light-dark(#101010,#f4f3ef);--soft:light-dark(#6c6c6c,#a2a2a2);--line:light-dark(#ebebeb,#282828);--hi:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px);width:100%}
+nav{display:flex;align-items:center;height:78px;gap:24px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.03em}
+.logo b{display:inline-block;width:9px;height:9px;background:var(--hi);border:2px solid var(--ink);margin-left:3px}
+.links{display:flex;gap:24px;margin:0 auto;font-size:15px;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font-weight:700;font-size:16px;border:1.5px solid var(--ink);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+nav .btn{min-height:40px;padding:0 16px;font-size:14.5px}
+@media(max-width:760px){.links{display:none}nav .btn{margin-left:auto}}
+main{flex:1;display:grid;place-items:center;text-align:center;padding:clamp(40px,8vh,90px) 0}
+h1{font-size:clamp(46px,8.6vw,124px);line-height:.98;letter-spacing:-.05em;margin:0;font-weight:800}
+.rot{display:inline-grid;vertical-align:bottom;position:relative}
+.rot span{grid-area:1/1;background:var(--hi);color:#101010;padding:0 .14em;border-radius:.12em;transform:translateY(40%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.2,1),opacity .4s;white-space:nowrap}
+.rot span.on{transform:none;opacity:1}
+.rot span.out{transform:translateY(-40%);opacity:0}
+.lead{font-size:clamp(17px,1.5vw,21px);color:var(--soft);max-width:52ch;margin:30px auto 36px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.inc{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 28px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:15px}
+.inc span{display:flex;align-items:center;gap:8px}
+.inc span::before{content:"✓";width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:11px;font-weight:800}
+.inc small{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.rot span{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#">cyclebyte<b></b></a><div class="links"><a href="#">Services</a><a href="#">Work</a><a href="#">The Experience</a><a href="#">About</a></div><a class="btn" href="#">Contact</a></nav>
+</div>
+<main><div class="wrap">
+<h1>We build<br><span class="rot" id="rot" aria-live="polite"><span class="on">mobile apps</span><span>websites</span><span>PWAs</span><span>backends</span><span>cloud</span></span><br>that last.</h1>
+<p class="lead">Cyclebyte is a small senior studio for mobile, web, backend, cloud and DevOps. Every project ships with tools that keep you in the loop — at no extra cost.</p>
+<div class="row"><a class="btn pri" href="#">Start a project</a><a class="btn" href="#">See our work</a></div>
+<div class="inc"><small>Included with every project:</small><span>Progress portal</span><span>Issue tracker</span><span>Docs & tutorials site</span></div>
+</div></main>
+<script>
+{
+const s=[...document.querySelectorAll('#rot span')];let i=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const a=s[i];a.classList.remove('on');a.classList.add('out');setTimeout(()=>a.classList.remove('out'),500);i=(i+1)%s.length;s[i].classList.add('on')},2200);
+}
+</script>
+</body>
+</html>

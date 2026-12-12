@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclebyte — Calm</title>
+<meta name="claude:search" content="Minimal landing page hero for Cyclebyte, a software studio. A short headline and two buttons sit beside one clean product card showing a client's progress portal, with the included issue tracker and docs listed underneath. White page, black type, one cobalt accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#111214,#f2f2f0);--soft:light-dark(#62656b,#a0a3a8);--line:light-dark(#ececec,#26282c);--card:light-dark(#fafafa,#17181b);--acc:#2a4cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+nav{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.logo i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);border-right-color:var(--acc);display:block}
+.links{display:flex;gap:26px;margin-left:auto;font-size:15px;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15.5px;border:1px solid var(--line);transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav .btn{min-height:40px;padding:0 16px}
+@media(max-width:760px){.links{display:none}nav .btn{margin-left:auto}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center;padding:clamp(48px,9vh,110px) 0 clamp(60px,10vh,120px)}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 8px;margin-bottom:26px}
+.eyebrow b{background:var(--acc);color:#fff;border-radius:99px;padding:1px 8px;font-size:12.5px;font-weight:600}
+h1{font-size:clamp(38px,4.5vw,58px);line-height:1.04;letter-spacing:-.035em;margin:0 0 22px;font-weight:600}
+h1 span{color:var(--soft)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:46ch;margin:0 0 34px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.svc{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:44px;font-size:14px;color:var(--soft)}
+.svc span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:middle}
+
+/* product card */
+.stage{position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 30px 60px -30px rgba(17,18,20,.25)}
+.card .top{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--soft);margin-bottom:16px}
+.card .top b{color:var(--ink);font-size:16px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 18px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.ms{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.ms i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+.ms.d i{background:var(--ink);border-color:var(--ink)}
+.ms.n i{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 20%,transparent)}
+.ms small{color:var(--soft);font-size:13px}
+.inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.inc div{border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;background:var(--bg)}
+.inc b{display:block;font-size:15px;margin-bottom:2px}
+.inc span{color:var(--soft);font-size:13px}
+.float{position:absolute;right:-14px;top:-18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13.5px;box-shadow:0 14px 30px -14px rgba(17,18,20,.3);opacity:0;transform:translateY(8px);transition:.6s .9s}
+.float.on{opacity:1;transform:none}
+.float b{color:var(--acc)}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+@media(max-width:520px){.inc{grid-template-columns:minmax(0,1fr)}.float{right:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<a class="logo" href="#"><i></i>Cyclebyte</a>
+<div class="links"><a href="#">Services</a><a href="#">Work</a><a href="#">The Experience</a><a href="#">About</a></div>
+<a class="btn pri" href="#">Start a project</a>
+</nav>
+
+<section class="hero">
+<div>
+<span class="eyebrow"><b>Included</b>Portal, issue tracker and docs with every project</span>
+<h1>Software, built well.<br><span>And easy to follow.</span></h1>
+<p class="lead">Cyclebyte designs and builds mobile apps, websites, PWAs and the backends and cloud behind them. You see progress every week, in your own project portal.</p>
+<div class="row"><a class="btn pri" href="#">Start a project</a><a class="btn" href="#">See our work →</a></div>
+<div class="svc"><span>Mobile apps</span><span>Websites</span><span>PWAs</span><span>Backend</span><span>Cloud</span><span>DevOps</span></div>
+</div>
+
+<div class="stage">
+<div class="float" id="fl">Build 14 <b>ready to test</b></div>
+<div class="card">
+<div class="top"><b>Halo Clinic · v1.0</b><span>Week 7 of 12</span></div>
+<div style="display:flex;justify-content:space-between;font-size:14px"><span>Progress</span><b id="pct">0%</b></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="ms d"><i></i><span>Discovery & design</span><small>approved</small></div>
+<div class="ms d"><i></i><span>Booking flow</span><small>approved</small></div>
+<div class="ms n"><i></i><span>Video visits</span><small>in progress</small></div>
+<div class="ms"><i></i><span>Store release</span><small>week 12</small></div>
+</div>
+<div class="inc">
+<div><b>Portal</b><span>Track every milestone</span></div>
+<div><b>Issues</b><span>Report bugs & ideas</span></div>
+<div><b>Docs</b><span>Your own help site</span></div>
+</div>
+<p class="note">Sample project for this mockup.</p>
+</div>
+</section>
+</div>
+<script>
+{
+const go=()=>{document.getElementById('bar').style.width='58%';document.getElementById('fl').classList.add('on');let n=0;const t=setInterval(()=>{n+=2;document.getElementById('pct').textContent=Math.min(n,58)+'%';if(n>=58)clearInterval(t)},26)};
+setTimeout(go,300);
+}
+</script>
+</body>
+</html>

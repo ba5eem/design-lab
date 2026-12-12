@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclebyte — Split</title>
+<meta name="claude:search" content="Simple split-screen landing page hero for Cyclebyte, a software studio. The left half is a pink field with the headline and buttons; the right half is a white checklist of what every client receives, with optional paid services below. Clean sans-serif type, black on pink and white.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pink:#ffd3da;--ink:#121212;--bg:light-dark(#ffffff,#121212);--txt:light-dark(#121212,#f3f1ef);--soft:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#ececec,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.6 "Manrope",system-ui,sans-serif;background:var(--bg);color:var(--txt);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100svh}
+@media(max-width:880px){.split{grid-template-columns:minmax(0,1fr)}}
+.l{background:var(--pink);color:var(--ink);padding:28px clamp(20px,5vw,64px) clamp(40px,7vh,72px);display:flex;flex-direction:column}
+.r{padding:28px clamp(20px,5vw,64px) clamp(40px,7vh,72px);display:flex;flex-direction:column}
+nav{display:flex;align-items:center;gap:22px;height:44px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo svg{width:22px;height:22px}
+.links{display:flex;gap:22px;font-size:15px;font-weight:500}
+.r nav{justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:700;font-size:16px;border:2px solid var(--ink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:var(--pink)}
+.r .btn{min-height:42px;padding:0 18px;font-size:15px;border-color:var(--txt)}
+.copy{margin:auto 0;padding-top:48px}
+h1{font-size:clamp(44px,6.2vw,84px);line-height:.98;letter-spacing:-.045em;margin:0 0 26px;font-weight:800}
+.lead{font-size:clamp(17px,1.4vw,20px);max-width:40ch;margin:0 0 34px;font-weight:500}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.tags{margin-top:40px;font-size:14px;font-weight:700;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1.5px solid var(--ink);border-radius:99px;padding:4px 12px}
+.list{margin:auto 0;padding-top:40px;max-width:460px;width:100%;align-self:center}
+.list h2{font-size:14px;font-weight:700;color:var(--soft);margin:0 0 12px}
+.it{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateX(16px);transition:.5s cubic-bezier(.2,.8,.2,1)}
+.it.on{opacity:1;transform:none}
+.it .ck{width:28px;height:28px;border-radius:50%;background:var(--txt);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:800}
+.it b{display:block;font-size:18px;letter-spacing:-.01em}
+.it span{color:var(--soft);font-size:14.5px}
+.it em{font-style:normal;font-weight:800;font-size:14px}
+.it.main .ck{background:var(--pink);color:var(--ink)}
+.it.opt .ck{background:none;border:1.5px dashed var(--soft);color:var(--soft)}
+.it.opt b{font-weight:700}
+.it.opt em{color:var(--soft);font-weight:600}
+.gap{height:30px}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:880px){.r nav{display:none}.links{display:none}.copy{padding-top:56px}.l{min-height:auto}}
+@media(min-width:881px){.l nav .cta{display:none}}
+@media(prefers-reduced-motion:reduce){.it{transition:none}}
+</style>
+</head>
+<body>
+<div class="split">
+<section class="l">
+<nav><a class="logo" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 9A9 9 0 1 0 21 15"/><path d="M16 8.5h5v-5"/></svg>Cyclebyte</a><div class="links"><a href="#">Services</a><a href="#">Work</a><a href="#">About</a></div><a class="btn cta" href="#" style="margin-left:auto;min-height:40px;padding:0 16px;font-size:14px">Contact</a></nav>
+<div class="copy">
+<h1>We build the app. You get the whole toolkit.</h1>
+<p class="lead">Mobile apps, websites, PWAs, backends and cloud — built by one small senior team, with a portal, issue tracker and docs site included at no extra cost.</p>
+<div class="row"><a class="btn dark" href="#">Start a project</a><a class="btn" href="#">See our work</a></div>
+<div class="tags"><span>iOS & Android</span><span>Web & PWA</span><span>Node.js & Go</span><span>AWS & Cloudflare</span></div>
+</div>
+</section>
+<section class="r">
+<nav><a href="#" style="font-size:15px;font-weight:500">The Experience</a><a class="btn" href="#">Contact</a></nav>
+<div class="list" id="list">
+<h2>Every Cyclebyte project includes</h2>
+<div class="it main"><span class="ck">1</span><div><b>Your software</b><span>The app, site or platform you hired us for</span></div><em>Quoted</em></div>
+<div class="it"><span class="ck">✓</span><div><b>Progress portal</b><span>Milestones, builds and weekly updates</span></div><em>Free</em></div>
+<div class="it"><span class="ck">✓</span><div><b>Issue tracker</b><span>Bugs, feedback and feature requests</span></div><em>Free</em></div>
+<div class="it"><span class="ck">✓</span><div><b>Docs & tutorials site</b><span>Help for your users and your team</span></div><em>Free</em></div>
+<div class="gap"></div>
+<h2>Optional, when you need them</h2>
+<div class="it opt"><span class="ck">+</span><div><b>Analytics dashboards</b><span>Try a free interactive preview</span></div><em>Monthly</em></div>
+<div class="it opt"><span class="ck">+</span><div><b>Cloud hosting</b><span>We run and manage it for you</span></div><em>Monthly</em></div>
+<div class="it opt"><span class="ck">+</span><div><b>Maintenance & support</b><span>Updates, monitoring, fast fixes</span></div><em>Monthly</em></div>
+</div>
+</section>
+</div>
+<script>
+{
+document.querySelectorAll('.it').forEach((el,i)=>setTimeout(()=>el.classList.add('on'),250+i*130));
+}
+</script>
+</body>
+</html>

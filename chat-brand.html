@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclebyte — Chat</title>
+<meta name="claude:search" content="Landing page hero for Cyclebyte, a software studio, shown as a live chat between a client and the studio. Messages type themselves in: the client asks about progress, bugs and training, and Cyclebyte answers with small cards for the progress portal, issue tracker and docs site. Tangerine background, white chat window, black type.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--tan:#ff8a3d;--ink:#161412;--paper:#fffaf5;--soft:#7a6f66;--line:#f1e4d8;--me:#161412;--blue:#2d5bff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.6 "Onest",system-ui,sans-serif;background:var(--tan);color:var(--ink);overflow-x:clip;min-height:100svh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+nav{display:flex;align-items:center;gap:26px;height:80px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
+.logo i{width:26px;height:26px;border-radius:9px 9px 9px 2px;background:var(--ink);display:grid;place-items:center}
+.logo i::after{content:"";width:10px;height:10px;border-radius:50%;border:2.5px solid var(--tan);border-right-color:transparent}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border-radius:99px;font-weight:700;font-size:16px;border:2px solid var(--ink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--ink);color:#fff}
+nav .btn{min-height:40px;padding:0 16px;font-size:14.5px}
+@media(max-width:780px){.links{display:none}nav .btn{margin-left:auto}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center;padding:clamp(30px,6vh,70px) 0 clamp(50px,8vh,90px)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(22,20,18,.1);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px;margin-bottom:22px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-size:clamp(40px,4.8vw,70px);line-height:.98;letter-spacing:-.045em;margin:0 0 24px;font-weight:800}
+.lead{font-size:clamp(17px,1.4vw,20px);max-width:44ch;margin:0 0 32px;font-weight:500}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.svc{margin-top:38px;font-weight:700;font-size:15px;opacity:.8}
+
+/* chat */
+.chat{background:var(--paper);border-radius:28px;box-shadow:0 40px 70px -30px rgba(80,30,0,.5);overflow:hidden;width:100%;max-width:520px;justify-self:end;display:flex;flex-direction:column;height:min(620px,74svh);min-height:460px}
+@media(max-width:900px){.chat{justify-self:stretch;max-width:none}}
+.ch{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.av::after{content:"";width:14px;height:14px;border-radius:50%;border:3px solid var(--tan);border-right-color:transparent}
+.ch b{display:block;font-size:16px}
+.ch span{font-size:13px;color:var(--soft)}
+.ch .on{margin-left:auto;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px}
+.ch .on::before{content:"";width:8px;height:8px;border-radius:50%;background:#28c76f}
+.msgs{flex:1;overflow:hidden;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.m{max-width:82%;padding:11px 15px;border-radius:20px;font-size:15.5px;line-height:1.45;animation:in .35s cubic-bezier(.2,1.2,.4,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.m.c{align-self:flex-end;background:var(--me);color:#fff;border-bottom-right-radius:6px}
+.m.s{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.card{align-self:flex-start;width:82%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;animation:in .4s cubic-bezier(.2,1.2,.4,1);font-size:14px}
+.card .t{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.card .t b{font-size:15px}
+.tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--tan);color:var(--ink)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 8px}
+.bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.li{display:flex;justify-content:space-between;color:var(--soft);padding:3px 0}
+.li b{color:var(--ink);font-weight:500}
+.typing{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 16px;display:flex;gap:5px}
+.typing.c{align-self:flex-end;background:var(--me);border-color:var(--me)}
+.typing i{width:7px;height:7px;border-radius:50%;background:#bbb;animation:bob 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.cf{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.cf input{flex:1;border:1px solid var(--line);border-radius:99px;padding:0 16px;min-height:44px;font:16px "Onest";background:#fff;color:var(--ink)}
+.cf button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:18px;cursor:pointer}
+.note{font-size:13px;opacity:.75;margin-top:10px;text-align:right}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#"><i></i>Cyclebyte</a><div class="links"><a href="#">Services</a><a href="#">Work</a><a href="#">The Experience</a><a href="#">About</a></div><a class="btn" href="#">Contact</a></nav>
+<section class="hero">
+<div>
+<span class="badge"><i></i>Engineers who answer</span>
+<h1>Software projects shouldn't feel like a black box.</h1>
+<p class="lead">Cyclebyte builds mobile apps, websites, PWAs, backends and cloud — and keeps you in the conversation the whole way, with a progress portal, issue tracker and docs site included free.</p>
+<div class="row"><a class="btn pri" href="#">Start a conversation</a><a class="btn" href="#">See our work</a></div>
+<p class="svc">Mobile · Web · PWA · Backend · Cloud · DevOps</p>
+</div>
+<div>
+<div class="chat" aria-label="Example conversation between a client and Cyclebyte">
+<div class="ch"><span class="av"></span><div><b>Cyclebyte team</b><span>Halo Clinic project</span></div><span class="on">online</span></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<form class="cf" id="cf"><input id="ci" placeholder="Ask us anything…" aria-label="Message"><button aria-label="Send">↑</button></form>
+</div>
+<p class="note">Example conversation. Try typing a question.</p>
+</div>
+</section>
+</div>
+<script>
+{
+const box=document.getElementById('msgs');
+const portal=`<div class="t"><b>Progress portal</b><span class="tag">Included</span></div><div class="li"><span>Halo Clinic · v1.0</span><b id="pp">58%</b></div><div class="bar"><i></i></div><div class="li"><b>Booking flow</b><span>approved</span></div><div class="li"><b>Video visits</b><span>in progress</span></div>`;
+const issue=`<div class="t"><b>Issue #218</b><span class="tag">Included</span></div><div class="li"><b>Calendar skips a day after DST</b></div><div class="li"><span>Android · reported 2 min ago</span><b>Fixed in build 15</b></div>`;
+const docs=`<div class="t"><b>halo.docs.cyclebyte.dev</b><span class="tag">Included</span></div><div class="li"><b>Booking a visit</b><span>3 min read</span></div><div class="li"><b>Admin console for staff</b><span>video</span></div>`;
+const extra=`<div class="t"><b>Optional, monthly</b><span class="tag" style="background:var(--ink);color:#fff">Add-ons</span></div><div class="li"><b>Analytics dashboards</b><span>free preview</span></div><div class="li"><b>Cloud hosting</b><span>we run it</span></div><div class="li"><b>Maintenance & support</b><span>24/7</span></div>`;
+const S=[['c','How is the app coming along?'],['s','Right on schedule. Everything lives in your portal:'],['card',portal],['c','Found a bug on my Android 😬'],['s','Logged it. Already fixed in Friday’s build:'],['card',issue],['c','How will my staff learn to use it?'],['s','Your own docs site goes live with the app:'],['card',docs],['c','And after launch?'],['s','We can keep it running for you, if you want:'],['card',extra]];
+const MAX=7;let i=0,stop=false;
+const add=(k,h)=>{let el;if(k==='card'){el=document.createElement('div');el.className='card';el.innerHTML=h;box.append(el);requestAnimationFrame(()=>{const b=el.querySelector('.bar i');if(b)b.style.width='58%'})}else{el=document.createElement('div');el.className='m '+k;el.textContent=h;box.append(el)}while(box.children.length>MAX)box.firstChild.remove()};
+const next=()=>{if(stop)return;const [k,h]=S[i%S.length];const t=document.createElement('div');t.className='typing'+(k==='c'?' c':'');t.innerHTML='<i></i><i></i><i></i>';
+if(k==='card'){add(k,h);i++;setTimeout(next,2200);return}box.append(t);while(box.children.length>MAX)box.firstChild.remove();
+setTimeout(()=>{t.remove();add(k,h);i++;setTimeout(next,k==='c'?700:500)},k==='c'?900:1100)};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){S.slice(0,6).forEach(([k,h])=>add(k,h))}else setTimeout(next,500);
+document.getElementById('cf').onsubmit=e=>{e.preventDefault();const v=document.getElementById('ci').value.trim();if(!v)return;stop=true;box.querySelectorAll('.typing').forEach(t=>t.remove());add('c',v);document.getElementById('ci').value='';
+setTimeout(()=>add('s','Good question! In the real site, a Cyclebyte engineer answers within one business day. (This is a mockup, so nothing was sent.)'),800)};
+}
+</script>
+</body>
+</html>

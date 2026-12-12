@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclebyte — Napkin</title>
+<meta name="claude:search" content="Landing page hero for Cyclebyte, a software studio, built around a napkin sketch. Ballpoint doodles draw themselves on a paper napkin: an idea lightbulb, code braces and a phone app joined in a cycle, with handwritten notes about the free portal, issue tracker and docs. Teal café-table background, white napkin, blue pen and red marker.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--table:#1f5c58;--table2:#184b48;--paper:#fcfbf7;--pen:#2442b0;--red:#e5383b;--ink:#141414;--cream:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.6 "Outfit",system-ui,sans-serif;color:#fff;background:var(--table);overflow-x:clip;
+background-image:repeating-linear-gradient(90deg,transparent 0 140px,rgba(0,0,0,.06) 140px 142px);min-height:100svh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+nav{display:flex;align-items:center;gap:26px;height:80px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo span{font:700 28px "Caveat";color:#ffd8a8;transform:rotate(-6deg);display:inline-block}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px;opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font-weight:700;font-size:16px;border:2px solid #fff;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:#fff;color:var(--table2)}
+nav .btn{min-height:40px;padding:0 16px;font-size:14.5px}
+@media(max-width:780px){.links{display:none}nav .btn{margin-left:auto}}
+.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,5vw,70px);align-items:center;padding:clamp(30px,6vh,70px) 0 clamp(50px,8vh,90px)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hand{font:700 clamp(24px,2.2vw,30px) "Caveat";color:#ffd8a8;transform:rotate(-3deg);display:inline-block;margin-bottom:10px}
+h1{font-size:clamp(44px,5.8vw,80px);line-height:1;letter-spacing:-.04em;margin:0 0 24px;font-weight:800}
+h1 u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(255,216,168,.45) 62% 92%,transparent 92%)}
+.lead{font-size:clamp(17px,1.4vw,20px);opacity:.9;max-width:44ch;margin:0 0 32px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.steps{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap;font-weight:700;font-size:15px}
+.steps span{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;background:rgba(255,255,255,.1);transition:background .3s,color .3s}
+.steps span i{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--table2);display:grid;place-items:center;font-style:normal;font-size:13px}
+.steps span.on{background:#fff;color:var(--table2)}
+.steps span.on i{background:var(--red);color:#fff}
+
+/* napkin */
+.napkin{position:relative;aspect-ratio:1;width:100%;max-width:600px;justify-self:center;transform:rotate(3deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.napkin .paper{position:absolute;inset:0;background:var(--paper);border-radius:4px;
+background-image:linear-gradient(90deg,transparent 49.6%,rgba(0,0,0,.05) 50%,transparent 50.4%),linear-gradient(transparent 49.6%,rgba(0,0,0,.05) 50%,transparent 50.4%),radial-gradient(circle at 20% 20%,rgba(255,255,255,.9),transparent 40%);
+-webkit-mask:radial-gradient(circle 5px at 5px 50%,transparent 98%,#000) -5px 0/100% 14px repeat-y,linear-gradient(#000,#000) 0 0/100% 100% no-repeat}
+.napkin .paper::before{content:"";position:absolute;inset:12px;border:1.5px dashed rgba(0,0,0,.07);border-radius:2px}
+.ring{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;border:10px solid rgba(140,90,40,.13);right:6%;top:4%;box-shadow:inset 0 0 0 3px rgba(140,90,40,.07)}
+.napkin svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.d{fill:none;stroke:var(--pen);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--t,.9s) var(--d,0s) ease-out forwards}
+.d.r{stroke:var(--red);stroke-width:3.5}
+@keyframes draw{to{stroke-dashoffset:0}}
+.w{font:700 30px "Caveat";fill:var(--pen);opacity:0;animation:fade .5s var(--d,0s) forwards}
+.w.s{font-size:22px;font-weight:500}
+.w.r{fill:var(--red)}
+@keyframes fade{to{opacity:1}}
+.dot{fill:var(--red);opacity:0;animation:fade .3s 5.2s forwards}
+.node{transition:transform .4s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+.node.on{transform:scale(1.12)}
+.note{font-size:13px;opacity:.7;margin-top:12px;text-align:center}
+@media(prefers-reduced-motion:reduce){.d{animation:none;stroke-dashoffset:0}.w,.dot{animation:none;opacity:1}.dot{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#">Cyclebyte <span>↻</span></a><div class="links"><a href="#">Services</a><a href="#">Work</a><a href="#">The Experience</a><a href="#">About</a></div><a class="btn" href="#">Contact</a></nav>
+<section class="hero">
+<div>
+<span class="hand">it always starts like this…</span>
+<h1>Every great app started on a <u>napkin.</u></h1>
+<p class="lead">Bring us the sketch. Cyclebyte turns it into code, the code into a real app — then feeds what users do back into the next idea. You can watch every turn of the cycle in your own portal.</p>
+<div class="row"><a class="btn pri" href="#">Show us your napkin</a><a class="btn" href="#">See our work</a></div>
+<div class="steps" id="steps"><span><i>1</i>Idea</span><span><i>2</i>Code</span><span><i>3</i>App</span><span><i>↻</i>Again</span></div>
+</div>
+<div>
+<div class="napkin" aria-label="Napkin sketch: an idea becomes code, code becomes an app, and the app feeds back into the next idea">
+<div class="paper"></div><div class="ring"></div>
+<svg viewBox="0 0 500 500">
+<!-- idea: lightbulb -->
+<g class="node" id="n0">
+<path class="d" style="--d:.2s" pathLength="1" d="M228 120c-22-6-34-28-28-48 6-22 30-34 52-29 23 5 36 27 31 49-3 13-11 21-17 27-4 4-5 9-5 14h-26c0-5-1-9-7-13z"/>
+<path class="d" style="--d:.9s;--t:.4s" pathLength="1" d="M234 141h26M237 152h20"/>
+<path class="d" style="--d:1.1s;--t:.5s" pathLength="1" d="M248 20v-10M292 36l8-8M204 36l-8-8M310 75h10M186 75h-10"/>
+</g>
+<text class="w" x="222" y="186" style="--d:1.3s">idea</text>
+<text class="w s" x="300" y="128" style="--d:1.5s" transform="rotate(-6 300 128)">“booking app</text>
+<text class="w s" x="304" y="150" style="--d:1.5s" transform="rotate(-6 304 150)">for clinics?”</text>
+
+<!-- code: braces -->
+<g class="node" id="n1">
+<path class="d" style="--d:2s" pathLength="1" d="M372 272c-14 0-16 8-16 20s2 20-12 22c14 2 12 10 12 22s2 20 16 20"/>
+<path class="d" style="--d:2.2s" pathLength="1" d="M428 272c14 0 16 8 16 20s-2 20 12 22c-14 2-12 10-12 22s-2 20-16 20"/>
+<path class="d" style="--d:2.4s;--t:.6s" pathLength="1" d="M380 296h28M386 312h36M380 328h22"/>
+</g>
+<text class="w" x="378" y="398" style="--d:2.6s">code</text>
+
+<!-- app: phone -->
+<g class="node" id="n2">
+<path class="d" style="--d:3s" pathLength="1" d="M82 262c-1-6 3-9 9-9h40c6 0 9 3 9 9l1 96c0 6-3 9-9 9H92c-6 0-9-3-9-9z"/>
+<path class="d" style="--d:3.4s;--t:.6s" pathLength="1" d="M95 278h32M95 290h22M96 306h30v22H96zM104 352h14"/>
+</g>
+<text class="w" x="88" y="398" style="--d:3.6s">app!</text>
+
+<!-- cycle arrows -->
+<path class="d" style="--d:1.6s;--t:.8s" pathLength="1" d="M300 170c45 18 80 50 92 92"/><path class="d" style="--d:2.1s;--t:.3s" pathLength="1" d="M380 252l12 12 6-16"/>
+<path class="d" style="--d:2.8s;--t:.8s" pathLength="1" d="M360 390c-50 34-118 36-172 6"/><path class="d" style="--d:3.3s;--t:.3s" pathLength="1" d="M200 386l-14 10 16 6"/>
+<path class="d" style="--d:3.9s;--t:.8s" pathLength="1" d="M96 244c-6-56 40-120 100-140"/><path class="d" style="--d:4.4s;--t:.3s" pathLength="1" d="M180 100l18 4-8 15"/>
+<text class="w s" x="352" y="200" style="--d:2.2s" transform="rotate(48 352 200)">we build it</text>
+<text class="w s" x="218" y="440" style="--d:3.4s">ship it</text>
+<text class="w s" x="46" y="176" style="--d:4.5s" transform="rotate(-62 46 176)">users → feedback</text>
+
+<!-- notes in red -->
+<text class="w r s" x="162" y="236" style="--d:4.8s">+ portal (watch it grow)</text>
+<text class="w r s" x="162" y="262" style="--d:5s">+ bug tracker</text>
+<text class="w r s" x="162" y="288" style="--d:5.2s">+ docs site</text>
+<path class="d r" style="--d:5.5s;--t:.7s" pathLength="1" d="M156 302c40-6 96-8 150-2"/>
+<path class="d r" style="--d:5.8s;--t:.9s" pathLength="1" d="M214 344c-3-22 30-32 54-24 24 9 18 32-8 35-22 3-46-1-46-11"/>
+<text class="w r" x="222" y="347" style="--d:6.2s">free!</text>
+
+<path id="loopPath" d="M250 186C340 190 400 240 400 300S330 410 250 410 110 360 110 300 170 190 250 186" fill="none"/>
+<circle class="dot" r="7"><animateMotion dur="6s" repeatCount="indefinite" begin="5.2s"><mpath href="#loopPath"/></animateMotion></circle>
+</svg>
+</div>
+<p class="note">Sketch drawn live. Watch for the red dot going round.</p>
+</div>
+</section>
+</div>
+<script>
+{
+const steps=[...document.querySelectorAll('#steps span')],nodes=[0,1,2].map(i=>document.getElementById('n'+i));let i=0;
+const tick=()=>{steps.forEach((s,j)=>s.classList.toggle('on',j===i));nodes.forEach((n,j)=>n.classList.toggle('on',j===i));i=(i+1)%4};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>{tick();setInterval(tick,1500)},5200);
+}
+</script>
+</body>
+</html>
