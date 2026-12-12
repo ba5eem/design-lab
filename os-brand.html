@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclebyte OS</title>
+<meta name="claude:search" content="Website mockup for Cyclebyte, a software studio, built as a playful desktop operating system in the browser. Visitors open draggable app windows for services, case studies, a progress portal, a drag-and-drop issue tracker, a docs site, an analytics dashboard preview, cloud and care consoles, a terminal and a mail composer, and run an installer that assembles the client package. Sunflower-yellow wallpaper, black chrome, white windows, red accents, like a retro-modern desktop.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#ffc531,#e3a50e);--ink:light-dark(#151412,#f4f0e4);--win:light-dark(#fffdf6,#1d1c19);--win2:light-dark(#f6f1e3,#262420);--line:light-dark(#e6dfca,#3a3731);--mute:light-dark(#6d685b,#a8a293);--red:#ff4a2e;--blk:#151412;--ok:#1f9d57}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:15px/1.5 "Geist",system-ui,sans-serif;color:var(--ink);background:var(--wall);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.mono{font-family:"Geist Mono",monospace;font-size:13px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* boot */
+#boot{position:fixed;inset:0;background:var(--blk);color:#f4f0e4;z-index:999;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#boot.off{opacity:0;visibility:hidden}
+#boot .in{width:min(420px,84vw)}
+#boot svg{width:64px;height:64px;animation:spin 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#boot pre{font:13px/1.8 "Geist Mono";color:#bdb7a6;height:130px;overflow:hidden;margin:22px 0}
+#boot pre b{color:#ffc531;font-weight:500}
+#boot .bar{height:4px;background:#333}#boot .bar i{display:block;height:100%;width:0;background:#ffc531;transition:width .25s}
+#boot button{margin-top:16px;background:none;border:1px solid #555;color:#bdb7a6;padding:8px 14px;border-radius:8px}
+
+/* menubar */
+#menubar{position:fixed;top:0;left:0;right:0;height:36px;background:var(--blk);color:#f4f0e4;display:flex;align-items:center;gap:4px;padding:0 10px;z-index:900;font-size:14px}
+#menubar button{background:none;border:0;padding:6px 10px;border-radius:6px;min-height:32px}
+#menubar button:hover,#menubar button[aria-expanded=true]{background:#2c2a26}
+#menubar .app{font-weight:700}
+#menubar .sp{flex:1}
+.status{display:flex;align-items:center;gap:7px;color:#bdb7a6;font-size:13px}
+.status i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.2)}
+kbd{font:12px "Geist Mono";border:1px solid #4a4741;border-radius:4px;padding:1px 5px}
+#appsMenu{position:fixed;top:38px;left:60px;background:var(--win);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:6px;z-index:950;width:250px;display:none}
+#appsMenu.open{display:block}
+#appsMenu button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;padding:7px 10px;border-radius:8px;text-align:left;min-height:38px}
+#appsMenu button:hover{background:var(--red);color:#fff}
+#appsMenu hr{border:0;border-top:1px solid var(--line);margin:6px}
+
+/* wallpaper */
+#desk{position:fixed;inset:36px 0 0 0;overflow:clip}
+.art{position:absolute;right:-12vmin;bottom:-22vmin;width:92vmin;height:92vmin;pointer-events:none}
+.art circle{fill:none;stroke:var(--blk);stroke-width:2}
+.art .fill{fill:var(--blk)}
+.art .r{fill:var(--red)}
+.art .spin{transform-origin:50% 50%;animation:spin 60s linear infinite}
+.hero{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(110px,14vh,150px);max-width:min(600px,44vw);color:var(--blk);pointer-events:none}
+.hero h1{font-size:clamp(40px,4.1vw,64px);line-height:.98;margin:0 0 18px;font-weight:900;letter-spacing:-.035em}
+.hero p{font-size:clamp(16px,1.3vw,19px);margin:0;max-width:50ch;font-weight:500}
+.hero .sig{display:inline-flex;gap:8px;align-items:center;margin-bottom:18px;font-weight:700;background:var(--blk);color:#ffc531;padding:6px 12px;border-radius:99px;font-size:13.5px}
+#icons{position:absolute;top:18px;right:18px;display:grid;grid-template-columns:repeat(2,92px);gap:6px;z-index:2}
+.ico{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:8px 4px;border-radius:12px;color:var(--blk);font-size:13px;font-weight:600;text-align:center}
+.ico:hover,.ico:focus-visible{background:rgba(21,20,18,.1)}
+.tile{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:var(--blk);color:#ffc531;box-shadow:0 2px 0 rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.08);flex:none}
+.tile svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile.red{background:var(--red);color:#fff}.tile.white{background:#fffdf6;color:var(--blk)}.tile.yel{background:#ffc531;color:var(--blk);box-shadow:inset 0 0 0 2px var(--blk)}
+
+/* dock */
+#dock{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:8px;background:rgba(21,20,18,.86);backdrop-filter:blur(14px);border-radius:20px;z-index:800;max-width:calc(100vw - 20px);overflow-x:auto}
+#dock button{background:none;border:0;padding:0;position:relative;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+#dock button:hover{transform:translateY(-8px) scale(1.12)}
+#dock .tile{width:48px;height:48px;border-radius:13px}
+#dock button.run::after{content:"";position:absolute;bottom:-6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#ffc531}
+#dock>*{flex:none}
+#dock .sep{width:1px;background:#4a4741;margin:4px 2px}
+#dock button[data-tip]:hover::before{content:attr(data-tip);position:absolute;bottom:62px;left:50%;transform:translateX(-50%);background:var(--blk);color:#fff;font-size:12.5px;padding:4px 8px;border-radius:6px;white-space:nowrap}
+
+/* windows */
+.win{position:absolute;background:var(--win);border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 24px 60px -10px rgba(40,25,0,.45);display:flex;flex-direction:column;overflow:hidden;animation:pop .28s cubic-bezier(.2,1.2,.4,1);max-width:calc(100vw - 16px);max-height:calc(100vh - 120px)}
+@keyframes pop{from{transform:scale(.92) translateY(10px);opacity:0}}
+.win.closing{animation:out .18s forwards}@keyframes out{to{transform:scale(.94);opacity:0}}
+.win.min{display:none}
+.win.max{left:8px!important;top:8px!important;width:calc(100vw - 16px)!important;height:calc(100vh - 36px - 96px)!important}
+.win.focus{box-shadow:0 0 0 1px rgba(0,0,0,.2),0 30px 80px -10px rgba(40,25,0,.6)}
+.tb{display:flex;align-items:center;gap:10px;height:42px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--win2);cursor:grab;user-select:none;touch-action:none;flex:none}
+.tb:active{cursor:grabbing}
+.lights{display:flex;gap:7px}
+.lights button{width:13px;height:13px;border-radius:50%;border:0;padding:0;background:#d3ccb8;position:relative}
+.win.focus .lights .c{background:var(--red)}.win.focus .lights .m{background:var(--blk)}.win.focus .lights .x{background:#ffc531;box-shadow:inset 0 0 0 1.5px var(--blk)}
+.lights button::after{content:"";position:absolute;inset:-8px}
+.tb .t{flex:1;text-align:center;font-weight:600;font-size:13.5px;margin-right:52px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .done{display:none}
+.body{flex:1;overflow:auto;position:relative}
+.pad{padding:20px 22px}
+.rs{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;touch-action:none}
+.rs::after{content:"";position:absolute;right:4px;bottom:4px;width:8px;height:8px;border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
+
+/* ui kit */
+h2{font-size:26px;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+h3{font-size:16px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px}
+.m{color:var(--mute)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--win);font-weight:600;font-size:14px}
+.b:hover{border-color:var(--ink)}
+.b.pri{background:var(--blk);color:#ffc531;border-color:var(--blk)}
+.b.red{background:var(--red);color:#fff;border-color:var(--red)}
+.chip{display:inline-block;font:12.5px "Geist Mono";padding:3px 8px;border-radius:6px;background:var(--win2);border:1px solid var(--line);margin:0 4px 4px 0}
+.chip.red{background:var(--red);color:#fff;border-color:var(--red)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--win)}
+.kpi b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.kpi span{font-size:13px;color:var(--mute)}
+.side{display:grid;grid-template-columns:200px minmax(0,1fr);height:100%}
+.side nav{border-right:1px solid var(--line);background:var(--win2);padding:10px;overflow:auto}
+.side nav button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;min-height:38px;font-size:14px}
+.side nav button.on{background:var(--blk);color:#ffc531}
+.side nav small{display:block;font:12px "Geist Mono";color:var(--mute);padding:10px 10px 4px}
+input.f,select.f,textarea.f{width:100%;border:1px solid var(--line);background:var(--win);border-radius:9px;padding:10px 12px;font-size:16px;min-height:42px}
+.bar{height:8px;background:var(--win2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .5s}
+.note{font:12.5px "Geist Mono";color:var(--mute)}
+@media(max-width:760px){.side{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.side nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.side nav button{flex:none;width:auto}.side nav small{display:none}.g3{grid-template-columns:minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1fr)}}
+
+/* specific */
+.welcome{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px}
+.welcome .pkg{background:var(--blk);color:#f4f0e4;border-radius:12px;padding:16px;font-size:13.5px}
+.welcome .pkg li{margin:4px 0}
+@media(max-width:760px){.welcome{grid-template-columns:minmax(0,1fr)}}
+.proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.proj button{background:none;border:1px solid transparent;border-radius:12px;padding:10px;text-align:left}
+.proj button:hover,.proj button:focus-visible{border-color:var(--line);background:var(--win2)}
+.thumb{height:110px;border-radius:10px;margin-bottom:8px;position:relative;overflow:hidden}
+.kan{display:grid;grid-template-columns:repeat(3,minmax(200px,1fr));gap:12px;padding:16px;min-height:100%;overflow-x:auto}
+.col{background:var(--win2);border-radius:12px;padding:10px;min-height:260px;transition:background .2s}
+.col.over{background:color-mix(in srgb,var(--red) 18%,var(--win2))}
+.col h3{display:flex;justify-content:space-between;font-size:14px}
+.iss{background:var(--win);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:grab;font-size:14px;transition:transform .2s}
+.iss:active{cursor:grabbing}.iss.drag{opacity:.4}
+.iss .tg{font:11.5px "Geist Mono";padding:1px 6px;border-radius:5px;margin-right:4px}
+.tg.bug{background:var(--red);color:#fff}.tg.feature{background:var(--blk);color:#ffc531}.tg.feedback{background:#ffc531;color:var(--blk)}
+.iss .meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font:12px "Geist Mono";color:var(--mute)}
+.iss .mv{border:0;background:none;font-size:15px;padding:2px 6px;border-radius:6px;min-height:28px}
+.iss .mv:hover{background:var(--win2)}
+.ms{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ms i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
+.ms.d i{background:var(--blk);border-color:var(--blk)}.ms.n i{border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 25%,transparent)}
+.ring{width:120px;height:120px}
+.term{background:#11100e;color:#e8e2d0;font:13.5px/1.6 "Geist Mono";height:100%;padding:14px 16px;overflow:auto}
+.term .p{color:#ffc531}.term .r{color:var(--red)}.term .g{color:#3ddc84}
+.term input{background:none;border:0;outline:0;color:#e8e2d0;font:inherit;width:70%;font-size:16px}
+.code{font:13px/1.7 "Geist Mono";padding:16px;white-space:pre;overflow:auto;height:100%;background:var(--win)}
+.code .k{color:var(--red)}.code .s{color:#b07a00}.code .c{color:var(--mute)}
+:root[data-theme=dark] .code .s{color:#ffc531}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .code .s{color:#ffc531}}
+.gantt .gr{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:10px;margin-bottom:8px}
+.gantt .tr{position:relative;height:30px;background:var(--win2);border-radius:8px}
+.gantt .tr button{position:absolute;top:3px;bottom:3px;border:0;border-radius:6px;background:var(--blk);color:#ffc531;font-size:12.5px;font-weight:600;padding:0 8px;text-align:left;white-space:nowrap;overflow:hidden}
+.gantt .tr button.on{background:var(--red);color:#fff}
+.inst{display:grid;grid-template-columns:190px minmax(0,1fr);height:100%}
+.inst aside{background:var(--blk);color:#bdb7a6;padding:18px;font-size:14px}
+.inst aside li{list-style:none;padding:6px 0;display:flex;gap:8px;align-items:center}
+.inst aside li.on{color:#ffc531;font-weight:600}.inst aside li.done{color:#f4f0e4}
+.inst aside li::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid currentColor;flex:none}
+.inst aside li.done::before{background:currentColor}
+.inst main{padding:22px;display:flex;flex-direction:column;overflow:auto}
+.inst .foot{margin-top:auto;display:flex;justify-content:space-between;padding-top:16px;gap:10px}
+@media(max-width:760px){.inst{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.inst aside{padding:10px 16px}.inst aside ol{display:flex;gap:10px;overflow-x:auto;margin:0;padding:0}.inst aside li{flex:none;font-size:13px}}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--red)}
+.opt.lock{background:var(--win2);cursor:default}
+.opt b{display:block}.opt span{font-size:13.5px;color:var(--mute)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick label{border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}
+.pick input{position:absolute;opacity:0}
+.pick label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--win))}
+.pick label:has(input:focus-visible){outline:2px solid var(--red)}
+.log{font:12.5px/1.8 "Geist Mono";background:var(--win2);border-radius:10px;padding:12px;height:150px;overflow:auto;margin-top:12px}
+.up{display:flex;gap:2px;height:34px;align-items:flex-end}
+.up i{flex:1;background:var(--blk);border-radius:2px;height:100%}
+.up i.w{background:#ffc531;height:70%}.up i.x{background:var(--red);height:45%}
+.plan{border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:none;text-align:left}
+.plan.on{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--win))}
+.plan b{font-size:22px;font-weight:800;display:block}
+.heat{display:grid;grid-template-rows:repeat(7,10px);grid-auto-flow:column;grid-auto-columns:10px;gap:3px;overflow:hidden}
+.heat i{border-radius:2px;background:var(--win2)}
+.heat i.l1{background:#ffe08a}.heat i.l2{background:#ffc531}.heat i.l3{background:#e08a00}.heat i.l4{background:var(--red)}
+.commit{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;animation:pop .4s}
+.mail .fld{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line);padding:4px 16px}
+.mail .fld label{color:var(--mute);font-size:14px}
+.mail .fld input,.mail .fld select{border:0;background:none;padding:10px 0;font-size:16px;outline:0;min-height:42px}
+.mail textarea{border:0;background:none;width:100%;padding:16px;font-size:16px;min-height:180px;resize:none;outline:0}
+.mail .chips{padding:10px 16px;border-bottom:1px solid var(--line)}
+.mail .chips button{border:1px solid var(--line);background:none;border-radius:99px;padding:5px 12px;margin:0 6px 6px 0;font-size:13.5px;min-height:34px}
+.mail .chips button.on{background:var(--blk);color:#ffc531;border-color:var(--blk)}
+.node{fill:var(--win);stroke:var(--ink);stroke-width:1.5}
+.node.hot{fill:var(--red);stroke:var(--red)}
+.svgt{fill:var(--ink);font:12px "Geist Mono"}
+.flow{stroke:var(--red);stroke-width:2;stroke-dasharray:4 8;fill:none;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-12}}
+.doc article h1{font-size:28px;letter-spacing:-.02em;margin:0 0 10px;line-height:1.1}
+.doc article h4{margin:18px 0 6px}
+.doc .step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;margin:10px 0}
+.doc .step b{width:26px;height:26px;border-radius:50%;background:var(--blk);color:#ffc531;display:grid;place-items:center;font-size:13px}
+.callout{border-left:3px solid var(--red);background:var(--win2);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14px}
+
+/* palette + toast */
+#pal{position:fixed;inset:0;background:rgba(21,20,18,.35);z-index:990;display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
+#pal.open{display:flex}
+#pal .box{width:min(560px,92vw);background:var(--win);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden}
+#pal input{width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:18px 20px;font-size:18px;outline:0}
+#pal ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+#pal li{display:flex;gap:12px;align-items:center;padding:8px 12px;border-radius:10px;cursor:pointer}
+#pal li .tile{width:32px;height:32px;border-radius:9px}#pal li .tile svg{width:18px;height:18px}
+#pal li.on{background:var(--blk);color:#ffc531}
+#pal li small{margin-left:auto;font:12px "Geist Mono";opacity:.7}
+#toasts{position:fixed;top:46px;right:12px;z-index:950;display:flex;flex-direction:column;gap:8px;width:min(340px,calc(100vw - 24px))}
+.toast{background:var(--win);border-radius:14px;padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;animation:slide .4s cubic-bezier(.2,1.2,.4,1);cursor:pointer;border:0;text-align:left;width:100%}
+.toast .tile{width:36px;height:36px;border-radius:10px}.toast .tile svg{width:20px;height:20px}
+.toast b{display:block;font-size:14px}.toast span{font-size:13.5px;color:var(--mute)}
+@keyframes slide{from{transform:translateX(30px);opacity:0}}
+
+/* mobile */
+@media(max-width:760px){
+ body{overflow:auto}
+ #menubar .menu,#menubar .kb,.status span{display:none}
+ #desk{position:relative;inset:auto;min-height:calc(100vh - 36px);margin-top:36px;padding:20px 16px 120px;overflow:visible}
+ .hero{position:relative;left:auto;bottom:auto;max-width:none;margin-bottom:26px}
+ .art{position:fixed;width:120vw;height:120vw;right:-40vw;bottom:-30vw;opacity:.6}
+ #icons{position:relative;top:auto;right:auto;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .win{position:fixed!important;left:0!important;top:36px!important;width:100vw!important;height:calc(100vh - 36px)!important;max-height:none;max-width:none;border-radius:0;z-index:850}
+ .tb{cursor:default}.lights,.rs{display:none}.tb .t{margin:0;text-align:left;font-size:16px}
+ .tb .done{display:block;border:0;background:var(--blk);color:#ffc531;border-radius:8px;padding:6px 12px;font-weight:600;min-height:36px}
+ #dock{bottom:10px}
+ body.haswin #dock{display:none}
+ #toasts{top:auto;bottom:12px;left:12px;right:12px;width:auto}
+ #dock .tile{width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="boot" role="status" aria-live="polite"><div class="in">
+<svg viewBox="0 0 64 64" fill="none" stroke="#ffc531" stroke-width="4"><path d="M54 24A23 23 0 1 0 56 36"/><path d="M46 22h9v-9"/><rect x="24" y="24" width="16" height="16" fill="#ffc531" stroke="none"/></svg>
+<pre id="bootLog"></pre>
+<div class="bar"><i id="bootBar"></i></div>
+<button id="skip">Skip intro</button>
+</div></div>
+
+<div id="menubar">
+<button id="logoBtn" aria-label="Cyclebyte menu"><svg width="18" height="18" viewBox="0 0 64 64" fill="none" stroke="#ffc531" stroke-width="6"><path d="M54 24A23 23 0 1 0 56 36"/><path d="M46 22h9v-9"/><rect x="24" y="24" width="16" height="16" fill="#ffc531" stroke="none"/></svg></button>
+<button class="app" id="curApp">Cyclebyte</button>
+<button class="menu" id="appsBtn" aria-expanded="false" aria-controls="appsMenu">Apps</button>
+<button class="menu" data-open="experience">The Experience</button>
+<button class="menu" data-open="mail">Contact</button>
+<span class="sp"></span>
+<span class="status"><i></i><span>All client systems normal</span></span>
+<button class="kb" id="palBtn">Search <kbd>⌘K</kbd></button>
+<span class="mono" id="clock" style="padding:0 6px;color:#bdb7a6"></span>
+</div>
+<div id="appsMenu" role="menu"></div>
+
+<div id="desk">
+<svg class="art" viewBox="0 0 400 400" aria-hidden="true">
+<g class="spin"><circle cx="200" cy="200" r="190" stroke-dasharray="2 10"/></g>
+<circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="120"/>
+<path d="M330 150 A140 140 0 1 0 340 220" stroke="#151412" stroke-width="26" fill="none"/>
+<path d="M300 140 h40 v-40" stroke="#151412" stroke-width="26" fill="none"/>
+<rect class="r" x="160" y="160" width="80" height="80"/>
+</svg>
+<div class="hero">
+<span class="sig">● Cyclebyte OS · studio edition</span>
+<h1>We build your software. Then we hand you the whole workshop.</h1>
+<p>Mobile apps, websites, PWAs, backends, cloud and DevOps — delivered with a progress portal, an issue tracker and a docs site, at no extra cost. Open any app on this desktop: it's all real, working UI.</p>
+</div>
+<div id="icons"></div>
+<div id="wins"></div>
+</div>
+
+<div id="dock" aria-label="Dock"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="pal" role="dialog" aria-label="Search apps"><div class="box"><input id="palIn" placeholder="Open an app or jump to…" aria-label="Search"><ul id="palList"></ul></div></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const mobile=()=>matchMedia('(max-width:760px)').matches;
+const G={
+cb:'<path d="M20 9A9 9 0 1 0 21 15"/><path d="M17 8.5h4v-4"/><rect x="10" y="10" width="5" height="5"/>',
+hi:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+folder:'<path d="M3 7h6l2 2h10v10H3z"/>',
+grid:'<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
+box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+gauge:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/>',
+bug:'<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M4 12h3M17 12h3M5 18l2-2M19 18l-2-2M9 4l1 3M15 4l-1 3"/>',
+book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+cloud:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1 0 8z"/>',
+heart:'<path d="M3 12h4l2-5 3 10 2-5h7"/>',
+term:'<path d="M5 7l5 5-5 5M12 18h7"/>',
+road:'<path d="M4 6h10M8 12h12M4 18h8"/>',
+stack:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+txt:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/>',
+git:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-6 3-10 5"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'};
+const ic=(g,c='')=>`<span class="tile ${c}"><svg viewBox="0 0 24 24">${G[g]}</svg></span>`;
+
+/* ---------- data ---------- */
+const PROJECTS=[
+{id:'halo',n:'Halo Clinic',k:'Telehealth mobile app',c:'#ff4a2e',st:['React Native','Expo','Node.js','PostgreSQL','AWS'],sum:'Booking, intake and adaptive video for a regional clinic group, plus a web console for front-desk staff.',res:[['−38%','phone queue time'],['4.8★','store rating'],['12 wks','to launch']]},
+{id:'tide',n:'Tidewater',k:'Offline-first PWA',c:'#151412',st:['React','IndexedDB','Node.js','Cloudflare'],sum:'Installable logbook for harbour pilots that never loses an entry, even with no signal at sea.',res:[['0','entries lost'],['1.1 s','load, mid-range Android'],['3 wks','to field test']]},
+{id:'ledger',n:'Ledgerline',k:'Payments API & platform',c:'#ffc531',st:['Go','Kafka','Kubernetes','Terraform','AWS'],sum:'Idempotent payments service with autoscaling, tracing and Terraform-managed AWS.',res:[['42 ms','p95 latency'],['12×','peak absorbed'],['30+','deploys / week']]},
+{id:'verde',n:'Verde Market',k:'Commerce website + CMS',c:'#fffdf6',st:['Next.js','Sanity','Vercel','Stripe'],sum:'Fast storefront and editorial site that the marketing team edits without developers.',res:[['98','Lighthouse performance'],['+21%','checkout conversion'],['AA','accessibility']]}];
+
+/* ---------- app renderers ---------- */
+const A={};
+A.welcome={n:'Welcome',g:'cb',c:'red',w:580,h:570,pos:(vw,vh,w,h)=>[Math.max(8,vw-w-230),Math.max(8,(vh-h)/2-20)],r:b=>{b.innerHTML=`<div class="pad welcome"><div>
+<p class="note">Hello. You're inside the Cyclebyte website.</p>
+<h2>Software studio for mobile, web, backend and cloud.</h2>
+<p class="m">Every window on this desktop is something we build or something our clients get. Drag them, resize them, break them. The fastest way to understand what working with us feels like is to use it.</p>
+<div class="row" style="margin:16px 0"><button class="b red" data-open="experience">Install the Cyclebyte Experience</button><button class="b" data-open="work">Browse work</button><button class="b" data-open="mail">Start a project</button></div>
+<div class="g3">${[['6','disciplines under one roof'],['Weekly','builds you can install'],['100%','code owned by you']].map(k=>`<div class="card kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
+</div><div class="pkg"><b style="color:#ffc531">Every project ships with</b><ul style="padding-left:18px;margin:8px 0 14px"><li>Progress portal</li><li>Issue tracker</li><li>Docs & tutorial site</li></ul><b style="color:#ffc531">Optional</b><ul style="padding-left:18px;margin:8px 0 12px"><li>Analytics dashboards</li><li>Cloud hosting</li><li>Maintenance & monitoring</li></ul><button class="b" data-open="portal" style="width:100%;background:#ffc531;border:0;color:#151412">Try the portal →</button></div></div>`}};
+
+const SERV=[
+{n:'Mobile apps',g:'grid',d:'Native-feeling iOS and Android apps, built in Swift, Kotlin or React Native, shipped through store review by us.',l:['Offline sync & push notifications','In-app purchases & subscriptions','Accessibility & dynamic type','Store listing, review and release'],t:['Swift','Kotlin','React Native','Expo']},
+{n:'Websites',g:'txt',d:'Marketing sites, content platforms and storefronts that load instantly and that your team edits without us.',l:['Headless CMS your team loves','Green Core Web Vitals','WCAG 2.2 AA','SEO & structured data'],t:['Next.js','Astro','Sanity','Vercel']},
+{n:'Progressive web apps',g:'box',d:'One codebase that installs like an app, works offline, sends push and updates instantly — no store required.',l:['Service-worker caching strategy','Background sync','Install prompts & web push','Offline-first data'],t:['React','Workbox','IndexedDB']},
+{n:'Backend & APIs',g:'stack',d:'Contract-first APIs, auth, queues and data models designed to survive year three, not just launch day.',l:['REST, GraphQL & webhooks','Auth, roles & audit trails','Queues, jobs & schedulers','Load-tested to agreed budgets'],t:['Node.js','Go','PostgreSQL','Redis','Kafka']},
+{n:'Cloud infrastructure',g:'cloud',d:'AWS, GCP or Cloudflare written as Terraform, sized to your traffic and your bill — in your own account.',l:['Infrastructure as code','Multi-region where it matters','Secrets & least-privilege IAM','Monthly cost reports'],t:['AWS','GCP','Cloudflare','Terraform']},
+{n:'DevOps',g:'term',d:'Pipelines that test, scan and ship every merge, with observability that tells you before your users do.',l:['CI/CD with preview environments','Zero-downtime deploys','Tracing, metrics & alerting','Incident runbooks'],t:['GitHub Actions','Docker','Kubernetes','ArgoCD','OpenTelemetry']}];
+A.services={n:'Services',g:'grid',w:760,h:470,r:b=>{let i=0;const d=()=>{const s=SERV[i];b.innerHTML=`<div class="side"><nav><small>Capabilities</small>${SERV.map((x,j)=>`<button class="${j===i?'on':''}" data-i="${j}">${x.n}</button>`).join('')}</nav><div class="pad"><p class="note">${i+1} of 6</p><h2>${s.n}</h2><p class="m" style="font-size:16px;max-width:52ch">${s.d}</p><div class="g2" style="margin:16px 0">${s.l.map(x=>`<div class="card" style="padding:10px 12px;font-size:14px">✓ ${x}</div>`).join('')}</div><p class="note" style="margin-bottom:6px">Usual tools</p>${s.t.map(x=>`<span class="chip">${x}</span>`).join('')}<div class="row" style="margin-top:16px"><button class="b pri" data-open="mail">Discuss a ${s.n.toLowerCase().replace(/s$/,'')}</button><button class="b" data-open="work">See it in our work</button></div></div></div>`;$$('nav button',b).forEach(x=>x.onclick=()=>{i=+x.dataset.i;d()})};d()}};
+
+A.work={n:'Work',g:'folder',w:700,h:440,r:b=>{b.innerHTML=`<div class="pad"><div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="margin:0">Selected work</h2><span class="note">double-click or tap to open</span></div><div class="proj">${PROJECTS.map(p=>`<button data-case="${p.id}"><div class="thumb" style="background:${p.c}">${thumb(p)}</div><b>${p.n}</b><br><span class="m" style="font-size:13px">${p.k}</span></button>`).join('')}</div><p class="note" style="margin-top:16px">Projects and results shown are sample content for this mockup.</p></div>`;
+$$('[data-case]',b).forEach(x=>{x.ondblclick=()=>openCase(x.dataset.case);x.onclick=()=>{if(mobile()||matchMedia('(hover:none)').matches)openCase(x.dataset.case)};x.onkeydown=e=>{if(e.key==='Enter')openCase(x.dataset.case)}})}};
+function thumb(p){const dark=p.c==='#151412'||p.c==='#ff4a2e';const s=dark?'#fffdf6':'#151412';
+return `<svg viewBox="0 0 160 110" width="100%" height="100%" fill="none" stroke="${s}" stroke-width="2"><rect x="58" y="14" width="44" height="86" rx="8"/><line x1="66" y1="34" x2="94" y2="34"/><line x1="66" y1="44" x2="88" y2="44"/><rect x="66" y="54" width="28" height="18" rx="3"/><circle cx="80" cy="88" r="3"/>${p.id==='ledger'?'<path d="M14 80l14-18 12 8 14-22"/>':''}${p.id==='verde'?'<rect x="112" y="30" width="34" height="40"/>':''}</svg>`}
+function openCase(id){const p=PROJECTS.find(x=>x.id===id);const key='case-'+id;
+A[key]={n:p.n,g:'folder',w:640,h:480,r:b=>{let tab=0;const d=()=>{b.innerHTML=`<div style="background:${p.c};height:130px;position:relative">${thumb(p)}</div><div class="pad"><div class="row" style="justify-content:space-between"><div><p class="note" style="margin:0">${p.k}</p><h2>${p.n}</h2></div><div class="row">${['Overview','Results','Stack'].map((t,i)=>`<button class="b ${i===tab?'pri':''}" data-t="${i}" style="min-height:34px">${t}</button>`).join('')}</div></div>
+${tab===0?`<p style="font-size:16px">${p.sum}</p><p class="m">We ran discovery for two weeks, shipped a clickable prototype in week three and delivered installable builds every Friday after that — all tracked in the client's portal.</p>`:''}
+${tab===1?`<div class="g3">${p.res.map(r=>`<div class="card kpi"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div><p class="note" style="margin-top:10px">Sample figures.</p>`:''}
+${tab===2?`<div>${p.st.map(s=>`<span class="chip">${s}</span>`).join('')}</div><p class="m" style="margin-top:10px">Chosen for the team that will own it after us, not for our CV.</p>`:''}
+</div>`;$$('[data-t]',b).forEach(x=>x.onclick=()=>{tab=+x.dataset.t;d()})};d()}};open(key)}
+
+/* Experience installer */
+A.experience={n:'Cyclebyte Experience Installer',g:'box',c:'red',w:720,h:500,r:b=>{
+let step=0,kind='Mobile app';const add={analytics:true,cloud:false,care:false};
+const ADD=[['analytics','Custom analytics dashboards','Your metrics, your layout. Free interactive preview included.',290],['cloud','Cloud hosting & infrastructure','We run it on AWS, GCP or Cloudflare, in your account.',450],['care','Maintenance, support & monitoring','24/7 monitoring, patches, response SLAs.',680]];
+const steps=['Introduction','Your software','Included','Add-ons','Install'];
+const d=()=>{let m='';
+if(step===0)m=`<h2>Software is one part. This is the rest.</h2><p class="m" style="font-size:16px">Every Cyclebyte commission installs a set of tools around your project so you can watch it being built, steer it, and own it afterwards. Three are included at no additional cost. Three are optional services for when you want us to keep it running.</p><div class="g3" style="margin-top:10px">${[['portal','Portal','Watch progress live'],['issues','Issues','Report & request'],['docs','Docs','Learn & onboard']].map(x=>`<div class="card" style="text-align:center">${ic(x[0]==='portal'?'gauge':x[0]==='issues'?'bug':'book')}<b style="display:block;margin-top:8px">${x[1]}</b><span class="m" style="font-size:13px">${x[2]}</span></div>`).join('')}</div>`;
+if(step===1)m=`<h2>What are we building?</h2><p class="m">Pick the closest. The installer tailors the rest.</p><div class="pick">${['Mobile app','Website','Progressive web app','Backend & cloud platform'].map(k=>`<label><input type="radio" name="k" value="${k}" ${k===kind?'checked':''}><b>${k}</b><br><span class="m" style="font-size:13px">${{'Mobile app':'iOS & Android','Website':'Marketing, content, commerce','Progressive web app':'Installable, offline-first','Backend & cloud platform':'APIs, data, infrastructure'}[k]}</span></label>`).join('')}</div>`;
+if(step===2)m=`<h2>Included with your ${kind.toLowerCase()}</h2><p class="m">Installed for every client. Not upsells, not trials.</p>${[['Progress portal','Live milestones, builds to install, weekly reports and approvals.'],['Issue tracker','Bugs, feedback and feature requests — triaged within one business day.'],['Tutorial & documentation site','A dedicated site for your users and your next developer.']].map(x=>`<div class="opt lock"><input type="checkbox" checked disabled aria-label="${x[0]} included"><div><b>${x[0]}</b><span>${x[1]}</span></div><b>$0</b></div>`).join('')}`;
+if(step===3){const tot=ADD.filter(a=>add[a[0]]).reduce((s,a)=>s+a[3],0);m=`<h2>Optional services</h2><p class="m">Attach now or any time after launch. Cancel with 30 days' notice.</p>${ADD.map(a=>`<label class="opt"><input type="checkbox" data-a="${a[0]}" ${add[a[0]]?'checked':''}><div><b>${a[1]}</b><span>${a[2]}</span></div><b>$${a[3]}<span>/mo</span></b></label>`).join('')}<div class="row" style="justify-content:space-between;margin-top:6px"><button class="b" data-open="analytics">Try the free analytics preview</button><b style="font-size:18px">From $${tot}/mo</b></div><p class="note" style="margin-top:8px">Prices are placeholders for this mockup.</p>`}
+if(step===4)m=`<h2 id="ih">Installing…</h2><div class="bar"><i id="ib" style="width:0"></i></div><div class="log" id="il"></div><div class="row" id="iopen" style="margin-top:12px;display:none"></div>`;
+b.innerHTML=`<div class="inst"><aside><ol style="padding:0;margin:0">${steps.map((s,i)=>`<li class="${i===step?'on':i<step?'done':''}">${s}</li>`).join('')}</ol></aside><main>${m}<div class="foot"><button class="b" id="back" ${step===0||step===4?'style="visibility:hidden"':''}>Back</button>${step<4?`<button class="b ${step===3?'red':'pri'}" id="next">${step===3?'Install':'Continue'}</button>`:''}</div></main></div>`;
+$$('input[name=k]',b).forEach(x=>x.onchange=()=>kind=x.value);
+$$('[data-a]',b).forEach(x=>x.onchange=()=>{add[x.dataset.a]=x.checked;d()});
+$('#back',b).onclick=()=>{step--;d()};if($('#next',b))$('#next',b).onclick=()=>{step++;d();if(step===4)run()}};
+const run=()=>{const lines=[`Creating project workspace for your ${kind.toLowerCase()}`,'Provisioning progress portal','Inviting your team to the portal','Creating issue tracker with triage rules','Generating documentation site','Publishing first tutorial: “Getting started”',...ADD.filter(a=>add[a[0]]).map(a=>'Attaching '+a[1].toLowerCase()),'Scheduling first weekly demo','Done.'];let i=0;
+const t=setInterval(()=>{if(!$('#il',b)){clearInterval(t);return}$('#il',b).innerHTML+=`<div><span style="color:var(--ok)">✓</span> ${lines[i]}</div>`;$('#il',b).scrollTop=1e4;$('#ib',b).style.width=((i+1)/lines.length*100)+'%';i++;
+if(i===lines.length){clearInterval(t);$('#ih',b).textContent='Your workshop is ready.';const o=$('#iopen',b);o.style.display='flex';o.innerHTML=[['portal','Open portal'],['issues','Open issues'],['docs','Open docs'],...(add.analytics?[['analytics','Open analytics']]:[]),...(add.cloud?[['cloud','Open cloud']]:[]),...(add.care?[['care','Open care']]:[])].map(x=>`<button class="b ${x[0]==='portal'?'red':''}" data-open="${x[0]}">${x[1]}</button>`).join('');toast('box','Installer','Cyclebyte Experience installed.','portal')}},340)};
+d()}};
+
+A.portal={n:'Portal — Halo Clinic',g:'gauge',w:720,h:500,r:b=>{const ms=[['d','Discovery & architecture','approved Oct 14'],['d','Design system & key screens','approved Oct 28'],['d','Booking flow','build 14 on TestFlight'],['n','Video visits','in progress · 70%'],['','Admin console','due week 10'],['','Store submission','due week 12']];let ap=false;
+const d=()=>{const pct=ap?66:58;b.innerHTML=`<div class="pad"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><p class="note" style="margin:0">Project portal · included with every commission</p><h2>Halo Clinic · v1.0</h2><span class="chip red">Week 7 of 12</span><span class="chip">On schedule</span><span class="chip">Next demo: Fri 10:00</span></div>
+<svg class="ring" viewBox="0 0 120 120" aria-label="${pct}% complete"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${pct*3.14} 400" transform="rotate(-90 60 60)" style="transition:.6s"/><text x="60" y="66" text-anchor="middle" style="font:800 24px Geist;fill:var(--ink)">${pct}%</text></svg></div>
+<div class="g2" style="margin-top:12px"><div><h3>Milestones</h3>${ms.map((m,i)=>`<div class="ms ${i===3&&ap?'d':m[0]}"><i></i><span>${m[1]}</span><span class="note">${i===3&&ap?'approved just now':m[2]}</span></div>`).join('')}<button class="b red" id="appr" style="margin-top:12px" ${ap?'disabled':''}>${ap?'Approved ✓':'Approve “Video visits”'}</button></div>
+<div><h3>Latest builds</h3>${[['Build 14','iOS · Android','Today'],['Build 13','iOS · Android','Fri'],['Build 12','iOS','Last Fri']].map(x=>`<div class="ms d" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${x[0]}</b> <span class="m">${x[1]}</span></span><span class="note">${x[2]}</span></div>`).join('')}
+<h3 style="margin-top:14px">This week's note</h3><p class="m" style="font-size:14px">Video visits now fall back to audio under 300 kbps. We tested on a 2019 Android over hotel Wi-Fi — it held. Please try build 14 before Friday and file anything odd in Issues.</p><button class="b" data-open="issues">Open Issues</button></div></div></div>`;
+$('#appr',b).onclick=()=>{ap=true;d();toast('gauge','Portal','Milestone “Video visits” approved. Team notified.')}};d()}};
+
+let ISS=[{t:'Calendar skips a day after DST change',k:'bug',c:0,n:218,a:'iOS'},{t:'Let patients add a photo to intake',k:'feature',c:0,n:221,a:'Web'},{t:'“Join call” button hard to find',k:'feedback',c:0,n:222,a:'Android'},{t:'Reschedule from push notification',k:'feature',c:1,n:212,a:'iOS'},{t:'Audio fallback on poor networks',k:'feature',c:1,n:209,a:'All'},{t:'Faster intake upload',k:'bug',c:2,n:201,a:'All'},{t:'Typo on consent screen',k:'bug',c:2,n:204,a:'Web'}];
+A.issues={n:'Issues — Halo Clinic',g:'bug',w:820,h:500,r:b=>{const cols=['Reported','In progress','Shipped'];
+const d=()=>{b.innerHTML=`<div style="display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap"><input class="f" id="nt" placeholder="Describe a bug, idea or request…" style="flex:1;min-width:180px" aria-label="New issue"><select class="f" id="nk" style="width:130px" aria-label="Type"><option value="bug">Bug</option><option value="feature">Feature</option><option value="feedback">Feedback</option></select><button class="b pri" id="na">File it</button></div>
+<div class="kan">${cols.map((c,ci)=>`<div class="col" data-c="${ci}"><h3>${c}<span class="note">${ISS.filter(i=>i.c===ci).length}</span></h3>${ISS.filter(i=>i.c===ci).map(i=>`<div class="iss" draggable="true" data-n="${i.n}"><span class="tg ${i.k}">${i.k}</span>${i.t}<div class="meta"><span>#${i.n} · ${i.a}</span>${ci<2?`<button class="mv" data-mv="${i.n}" aria-label="Move forward">→</button>`:'✓'}</div></div>`).join('')}</div>`).join('')}</div>`;
+$$('.iss',b).forEach(el=>{el.ondragstart=e=>{e.dataTransfer.setData('text',el.dataset.n);el.classList.add('drag')};el.ondragend=()=>el.classList.remove('drag')});
+$$('.col',b).forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=()=>col.classList.remove('over');col.ondrop=e=>{e.preventDefault();const i=ISS.find(x=>x.n==e.dataTransfer.getData('text'));if(i){i.c=+col.dataset.c;if(i.c===2)toast('bug','Issues',`#${i.n} shipped in build 15.`);d()}}});
+$$('[data-mv]',b).forEach(x=>x.onclick=()=>{const i=ISS.find(y=>y.n==x.dataset.mv);i.c++;if(i.c===2)toast('bug','Issues',`#${i.n} shipped in build 15.`);d()});
+const add=()=>{const v=$('#nt',b).value.trim();if(!v)return;const n=Math.max(...ISS.map(i=>i.n))+1;ISS.unshift({t:v,k:$('#nk',b).value,c:0,n,a:'Web'});d();toast('bug','Issues',`#${n} filed. A Cyclebyte engineer will triage it within one business day.`)};
+$('#na',b).onclick=add;$('#nt',b).onkeydown=e=>{if(e.key==='Enter')add()}};d()}};
+
+const DOCS=[
+{s:'Getting started',t:'Welcome to Halo',body:`<p>Halo lets patients book, prepare for and attend clinic visits from their phone. This site is maintained by Cyclebyte and updated with every release.</p><div class="callout">New here? Start with <b>Booking a visit</b>, then share the patient guide with your front desk.</div>`},
+{s:'Patients',t:'Booking a visit',body:`<p>Patients can book in three taps from the home screen.</p>${['Choose a specialty or a named clinician.','Pick a time. Times are shown in the patient’s own time zone.','Confirm. A reminder with the call link arrives 10 minutes before.'].map((x,i)=>`<div class="step"><b>${i+1}</b><span>${x}</span></div>`).join('')}<h4>Rescheduling</h4><p>Tap the reminder notification and choose <i>Reschedule</i>. Available from build 15.</p>`},
+{s:'Patients',t:'Video troubleshooting',body:`<p>Halo adapts to the patient’s connection automatically. Below 300 kbps, video pauses and the visit continues as audio.</p><div class="callout">If a patient sees “Reconnecting”, ask them to stay on the screen: it recovers within 10 seconds in most cases.</div>`},
+{s:'Staff',t:'Admin console',body:`<p>The admin console runs in any modern browser. Front-desk staff can see today’s queue, move visits and send secure messages.</p><h4>Roles</h4><p><span class="chip">Admin</span><span class="chip">Front desk</span><span class="chip">Clinician</span></p>`},
+{s:'Developers',t:'API reference',body:`<p>All endpoints are versioned under <code>/v1</code> and documented with OpenAPI.</p><div class="code" style="height:auto;border:1px solid var(--line);border-radius:10px">GET  /v1/visits?date=2026-12-14\nPOST /v1/visits\nPOST /v1/visits/{id}/reschedule</div>`},
+{s:'Developers',t:'Release notes',body:`<p><b>Build 14</b> — audio fallback, faster intake upload, consent typo fixed.</p><p><b>Build 13</b> — booking flow redesign, dark mode for forms.</p>`}];
+A.docs={n:'Docs — halo.docs.cyclebyte.dev',g:'book',w:780,h:500,r:b=>{let cur=1,q='';const d=()=>{const list=DOCS.map((x,i)=>({...x,i})).filter(x=>(x.t+x.body).toLowerCase().includes(q.toLowerCase()));let last='';
+b.innerHTML=`<div class="side doc"><nav><input class="f" id="dq" placeholder="Search docs" value="${q}" aria-label="Search docs" style="margin-bottom:8px">${list.map(x=>{const h=x.s!==last?`<small>${x.s}</small>`:'';last=x.s;return h+`<button class="${x.i===cur?'on':''}" data-i="${x.i}">${x.t}</button>`}).join('')||'<p class="note" style="padding:10px">No results.</p>'}</nav><article class="pad"><p class="note">${DOCS[cur].s}</p><h1>${DOCS[cur].t}</h1>${DOCS[cur].body}<hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="row"><span class="m">Was this helpful?</span><button class="b" data-h>Yes</button><button class="b" data-h>No</button></div></article></div>`;
+$$('nav button',b).forEach(x=>x.onclick=()=>{cur=+x.dataset.i;d()});const inp=$('#dq',b);inp.oninput=()=>{q=inp.value;d();const n=$('#dq',b);n.focus();n.setSelectionRange(q.length,q.length)};
+$$('[data-h]',b).forEach(x=>x.onclick=()=>toast('book','Docs','Thanks — feedback logged in the issue tracker.'))};d()}};
+
+A.analytics={n:'Analytics — free preview',g:'chart',w:780,h:520,r:b=>{let met='Sessions',rng=30;
+const d=()=>{b.innerHTML=`<div style="background:var(--blk);color:#f4f0e4;padding:10px 16px;font-size:13.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="chip red" style="margin:0">Free preview</span>This dashboard runs on sample data. Yours would use your metrics, your layout. <button class="b" data-open="mail" style="min-height:30px;margin-left:auto;background:#ffc531;border:0;color:#151412">Get a custom dashboard</button></div>
+<div class="pad"><div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="row">${['Sessions','Bookings','Revenue'].map(m=>`<button class="b ${m===met?'pri':''}" data-m="${m}" style="min-height:34px">${m}</button>`).join('')}</div><div class="row">${[7,30,90].map(r=>`<button class="b ${r===rng?'pri':''}" data-r="${r}" style="min-height:34px">${r}d</button>`).join('')}</div></div>
+<div class="g3" id="kp" style="margin-bottom:12px"></div><div class="card" style="padding:10px"><canvas id="cv" style="width:100%;height:190px;display:block"></canvas></div>
+<div class="g2" style="margin-top:12px"><div class="card"><h3>Top screens</h3>${[['Book a visit',84],['Home',71],['Intake form',52],['Video call',47]].map(x=>`<div style="display:grid;grid-template-columns:110px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13.5px;margin:6px 0"><span>${x[0]}</span><div class="bar"><i style="width:${x[1]}%"></i></div><span class="note">${x[1]}%</span></div>`).join('')}</div><div class="card"><h3>Platforms</h3>${[['iOS',54],['Android',39],['Web',7]].map(x=>`<div style="display:grid;grid-template-columns:70px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13.5px;margin:6px 0"><span>${x[0]}</span><div class="bar"><i style="width:${x[1]}%;background:var(--blk)"></i></div><span class="note">${x[1]}%</span></div>`).join('')}</div></div></div>`;
+$$('[data-m]',b).forEach(x=>x.onclick=()=>{met=x.dataset.m;d()});$$('[data-r]',b).forEach(x=>x.onclick=()=>{rng=+x.dataset.r;d()});draw()};
+const draw=()=>{const cv=$('#cv',b);if(!cv)return;const W=cv.clientWidth,H=190,r=devicePixelRatio||1;cv.width=W*r;cv.height=H*r;const c=cv.getContext('2d');c.scale(r,r);
+let s=rng+met.length;const rnd=()=>(s=(s*9301+49297)%233280)/233280;const base={Sessions:900,Bookings:60,Revenue:4200}[met];
+const v=Array.from({length:rng},(_,i)=>base*(1+i/rng*.6+Math.sin(i/2.4)*.12+rnd()*.15));const mx=Math.max(...v)*1.1;
+const ink=getComputedStyle(b).getPropertyValue('--line');c.strokeStyle=ink;for(let y=1;y<4;y++){c.beginPath();c.moveTo(0,y*H/4);c.lineTo(W,y*H/4);c.stroke()}
+const P=v.map((x,i)=>[i/(v.length-1)*W,H-x/mx*H]);c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.strokeStyle='#ff4a2e';c.lineWidth=2.5;c.stroke();c.lineTo(W,H);c.lineTo(0,H);c.fillStyle='rgba(255,74,46,.12)';c.fill();
+const tot=v.reduce((a,x)=>a+x,0),f=x=>met==='Revenue'?'$'+Math.round(x).toLocaleString():Math.round(x).toLocaleString();
+$('#kp',b).innerHTML=[[f(tot),met+' · '+rng+'d'],[f(v.at(-1)),'Today'],['+'+Math.round((v.at(-1)/v[0]-1)*100)+'%','vs. start of period']].map(k=>`<div class="card kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+cv.onmousemove=e=>{const x=e.offsetX,i=Math.round(x/W*(v.length-1));draw2(i)};cv.onmouseleave=()=>draw2(-1);
+function draw2(i){c.clearRect(0,0,W,H);c.strokeStyle=ink;c.lineWidth=1;for(let y=1;y<4;y++){c.beginPath();c.moveTo(0,y*H/4);c.lineTo(W,y*H/4);c.stroke()}c.beginPath();P.forEach((p,j)=>j?c.lineTo(...p):c.moveTo(...p));c.strokeStyle='#ff4a2e';c.lineWidth=2.5;c.stroke();c.lineTo(W,H);c.lineTo(0,H);c.fillStyle='rgba(255,74,46,.12)';c.fill();
+if(i>=0){const p=P[i];c.fillStyle='#151412';c.beginPath();c.arc(p[0],p[1],5,0,7);c.fill();const t=`Day ${i+1}: ${f(v[i])}`;c.font='12px Geist Mono';const tw=c.measureText(t).width+14;const tx=Math.min(W-tw,Math.max(0,p[0]-tw/2));c.fillRect(tx,Math.max(0,p[1]-34),tw,24);c.fillStyle='#ffc531';c.fillText(t,tx+7,Math.max(0,p[1]-34)+16)}}};
+d();b._resize=draw}};
+
+A.cloud={n:'Cloud — managed hosting',g:'cloud',w:720,h:480,r:b=>{let rps=420,pods=3,spike=0,t;
+const d=()=>{b.innerHTML=`<div class="pad"><div class="row" style="justify-content:space-between"><div><p class="note" style="margin:0">Optional service · we run it, you own it</p><h2>Infrastructure — ledgerline-prod</h2></div><button class="b red" id="sp">Simulate traffic spike</button></div>
+<div class="g3" style="margin:12px 0"><div class="card kpi"><b id="rps">${rps}</b><span>requests / second</span></div><div class="card kpi"><b id="pd">${pods}</b><span>API pods (autoscaling)</span></div><div class="card kpi"><b id="lat">41 ms</b><span>p95 latency</span></div></div>
+<svg viewBox="0 0 640 180" width="100%" style="max-height:200px">
+<path class="flow" d="M90 90 H220"/><path class="flow" d="M300 90 C360 90 360 50 420 50"/><path class="flow" d="M300 90 C360 90 360 130 420 130"/><path class="flow" d="M500 50 H560 V90"/><path class="flow" d="M500 130 H560 V100"/>
+<rect class="node" x="20" y="70" width="70" height="40" rx="8"/><text class="svgt" x="55" y="94" text-anchor="middle">users</text>
+<rect class="node" x="220" y="66" width="80" height="48" rx="8"/><text class="svgt" x="260" y="87" text-anchor="middle">edge</text><text class="svgt" x="260" y="103" text-anchor="middle" style="font-size:10px">cdn · waf</text>
+<rect class="node" id="n1" x="420" y="30" width="80" height="40" rx="8"/><text class="svgt" x="460" y="54" text-anchor="middle">us-east</text>
+<rect class="node" id="n2" x="420" y="110" width="80" height="40" rx="8"/><text class="svgt" x="460" y="134" text-anchor="middle">eu-west</text>
+<rect class="node" x="540" y="80" width="80" height="30" rx="8"/><text class="svgt" x="580" y="99" text-anchor="middle">postgres</text>
+</svg>
+<div class="row" style="justify-content:space-between"><span class="note">Last 90 days uptime</span><span class="note">99.98%</span></div>
+<div class="up">${Array.from({length:90},(_,i)=>`<i class="${i===37?'x':i===61?'w':''}"></i>`).join('')}</div>
+<p class="note" style="margin-top:10px">Terraform lives in your repo. Monthly cost report: $1,284 (−6% vs. last month). Sample data.</p></div>`;
+$('#sp',b).onclick=()=>{if(spike)return;spike=1;let k=0;t=setInterval(()=>{if(!$('#rps',b)){clearInterval(t);return}k++;const up=k<14;rps=Math.round(up?420+k*k*28:Math.max(420,rps-260));pods=Math.min(12,Math.max(3,Math.ceil(rps/180)));
+$('#rps',b).textContent=rps.toLocaleString();$('#pd',b).textContent=pods;$('#lat',b).textContent=(41+Math.round(Math.random()*9))+' ms';$('#n1',b).classList.toggle('hot',up);$('#n2',b).classList.toggle('hot',up&&k>5);
+if(!up&&rps<=420){clearInterval(t);spike=0;toast('cloud','Cloud','Spike absorbed: scaled to 12 pods and back. No errors.')}},280)}};d()}};
+
+A.care={n:'Care — maintenance & monitoring',g:'heart',w:700,h:500,r:b=>{let pl=1;const P=[['Essential','$680','Monthly updates, security patches within 72 h, business-hours support.'],['Pro','$1,450','Weekly updates, patches within 48 h, 24/7 monitoring, 4 h response.'],['Critical','$3,200','On-call engineer, 1 h response, quarterly load tests and reviews.']];
+const d=()=>{b.innerHTML=`<div class="pad"><p class="note" style="margin:0">Optional service</p><h2>Keep it healthy after launch.</h2><p class="m">Software is never finished. Care plans keep dependencies current, the lights green and someone who knows your code on call.</p>
+<div class="g3" style="margin:14px 0">${P.map((p,i)=>`<button class="plan ${i===pl?'on':''}" data-p="${i}"><span class="note">${p[0]}</span><b>${p[1]}<span class="m" style="font-size:13px;font-weight:500">/mo</span></b><span class="m" style="font-size:13px">${p[2]}</span></button>`).join('')}</div>
+<h3>Recent activity</h3>${[['08:02','Dependency update: React Native 0.79 → 0.80','merged'],['Tue','TLS certificate renewed (edge)','auto'],['Mon','Alert: elevated 5xx in eu-west — resolved in 6 min','incident'],['Sun','Weekly backup restore test passed','ok']].map(x=>`<div class="ms d" style="grid-template-columns:50px minmax(0,1fr) auto"><span class="note">${x[0]}</span><span>${x[1]}</span><span class="chip ${x[2]==='incident'?'red':''}">${x[2]}</span></div>`).join('')}<p class="note" style="margin-top:10px">Prices and activity are placeholders for this mockup.</p></div>`;
+$$('[data-p]',b).forEach(x=>x.onclick=()=>{pl=+x.dataset.p;d()})};d()}};
+
+A.process={n:'Process',g:'road',w:740,h:440,r:b=>{const ph=[['Survey',0,2,'Interviews, research, architecture sketch, risks. Portal opens on day one.'],['Draft',1,4,'Clickable prototype on your phone, design system, API contracts. Feedback flows into Issues.'],['Build',3,11,'Working build every Friday, demo call and notes. Every build appears in your portal.'],['Verify',3,12,'Automated tests per merge, accessibility and performance audits, load tests.'],['Ship',11,13,'Store submission or cut-over, runbooks, launch-day monitoring. Docs site goes live.'],['Operate',13,16,'Monitoring, updates and the roadmap for v2 — optionally with Care, Cloud and Analytics.']];let s=2;
+const d=()=>{b.innerHTML=`<div class="pad"><h2>From first call to v2.</h2><p class="m">A typical first release takes 10–16 weeks. Click a phase.</p><div class="gantt" style="margin-top:14px">${ph.map((p,i)=>`<div class="gr"><b style="font-size:14px">${p[0]}</b><div class="tr"><button class="${i===s?'on':''}" data-s="${i}" style="left:${p[1]/16*100}%;width:${(p[2]-p[1])/16*100}%">w${p[1]}–${p[2]}</button></div></div>`).join('')}</div><div class="card" style="margin-top:14px;background:var(--win2)"><h3>${ph[s][0]}</h3><p style="margin:0">${ph[s][3]}</p></div></div>`;$$('[data-s]',b).forEach(x=>x.onclick=()=>{s=+x.dataset.s;d()})};d()}};
+
+const FILES={'stack.json':`<span class="c">// What we reach for first. Chosen per project.</span>
+{
+  <span class="k">"mobile"</span>:   [<span class="s">"React Native"</span>, <span class="s">"Swift"</span>, <span class="s">"Kotlin"</span>, <span class="s">"Expo"</span>],
+  <span class="k">"web"</span>:      [<span class="s">"React"</span>, <span class="s">"Next.js"</span>, <span class="s">"TypeScript"</span>, <span class="s">"Astro"</span>],
+  <span class="k">"pwa"</span>:      [<span class="s">"Workbox"</span>, <span class="s">"IndexedDB"</span>, <span class="s">"Web Push"</span>],
+  <span class="k">"backend"</span>:  [<span class="s">"Node.js"</span>, <span class="s">"Go"</span>, <span class="s">"PostgreSQL"</span>, <span class="s">"Redis"</span>, <span class="s">"Kafka"</span>],
+  <span class="k">"cloud"</span>:    [<span class="s">"AWS"</span>, <span class="s">"GCP"</span>, <span class="s">"Cloudflare"</span>, <span class="s">"Terraform"</span>],
+  <span class="k">"devops"</span>:   [<span class="s">"GitHub Actions"</span>, <span class="s">"Docker"</span>, <span class="s">"Kubernetes"</span>, <span class="s">"ArgoCD"</span>],
+  <span class="k">"observe"</span>:  [<span class="s">"OpenTelemetry"</span>, <span class="s">"Grafana"</span>, <span class="s">"Sentry"</span>]
+}`,'infra/main.tf':`<span class="c"># Your cloud, your account, readable by anyone.</span>
+<span class="k">module</span> <span class="s">"api"</span> {
+  source        = <span class="s">"cyclebyte/terraform-modules//ecs-service"</span>
+  name          = <span class="s">"halo-api"</span>
+  min_tasks     = 2
+  max_tasks     = 12
+  p95_budget_ms = 200
+}
+
+<span class="k">module</span> <span class="s">"db"</span> {
+  source         = <span class="s">"cyclebyte/terraform-modules//postgres"</span>
+  multi_az       = true
+  backup_restore = <span class="s">"tested-weekly"</span>
+}`,'.github/workflows/ship.yml':`<span class="k">name</span>: ship
+<span class="k">on</span>: [push]
+<span class="k">jobs</span>:
+  <span class="k">test</span>:    { runs-on: ubuntu-latest, steps: [lint, typecheck, unit, e2e] }
+  <span class="k">audit</span>:   { needs: test, steps: [a11y, lighthouse, deps-scan] }
+  <span class="k">preview</span>: { needs: test, steps: [deploy-preview, comment-pr] }
+  <span class="k">release</span>:
+    <span class="k">if</span>: github.ref == <span class="s">'refs/heads/main'</span>
+    <span class="k">steps</span>: [build, deploy-canary, verify-slo, promote, <span class="s">post-to-portal</span>]`};
+A.stack={n:'Stack — editor',g:'stack',w:740,h:440,r:b=>{let f='stack.json';const d=()=>{b.innerHTML=`<div class="side"><nav><small>cyclebyte-template</small>${Object.keys(FILES).map(k=>`<button class="${k===f?'on':''}" data-f="${k}" class="mono" style="font:13px Geist Mono">${k}</button>`).join('')}</nav><div class="code">${FILES[f]}</div></div>`;$$('[data-f]',b).forEach(x=>x.onclick=()=>{f=x.dataset.f;d()})};d()}};
+
+A.about={n:'About.txt',g:'txt',c:'white',w:600,h:480,r:b=>{b.innerHTML=`<div class="pad" style="max-width:62ch;font-size:16px;line-height:1.7"><h2>About Cyclebyte</h2><p>We are a small, senior studio of engineers and designers. We build mobile apps, websites, PWAs, backends and the cloud they run on — and then we stay, if you want us to.</p><h3 style="margin-top:18px">What we believe</h3><p><b>Show, don't report.</b> You get working software every week, not status slides. That is why the portal exists.</p><p><b>You own everything.</b> Code, cloud accounts, designs, credentials. We work inside your accounts from day one, and leaving us takes an email, not a migration.</p><p><b>Documentation is a deliverable.</b> If your users can't learn it and your next developer can't extend it, it isn't finished. That is why the docs site exists.</p><p><b>Feedback should be cheap.</b> A bug report should take ten seconds and get a human answer within a day. That is why the issue tracker exists.</p><h3 style="margin-top:18px">How to check us</h3><p>Read our open-source code on GitHub, ask for a reference call with a past client, or book a 30-minute technical session with the engineer who would lead your project.</p><div class="row"><button class="b pri" data-open="github">Open GitHub</button><button class="b" data-open="mail">Book a session</button></div></div>`}};
+
+A.github={n:'GitHub — cyclebyte',g:'git',w:700,h:500,r:b=>{let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+b.innerHTML=`<div class="pad"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">github.com/cyclebyte</h2><span class="m">Open tools from client work</span></div><a class="b" href="https://github.com" style="text-decoration:none">Open ↗</a></div>
+<div class="heat" style="margin:16px 0">${Array.from({length:7*48},()=>{const v=r();return `<i class="${v>.94?'l4':v>.75?'l3':v>.5?'l2':v>.25?'l1':''}"></i>`}).join('')}</div>
+<div class="g3">${[['portal-kit','The progress portal every client gets.','TypeScript'],['offline-queue','Durable action queue for RN & PWAs.','TypeScript'],['terraform-modules','Audited AWS & Cloudflare modules.','HCL']].map(x=>`<div class="card"><b class="mono" style="font-size:13.5px">${x[0]}</b><p class="m" style="font-size:13.5px;margin:6px 0">${x[1]}</p><span class="chip">${x[2]}</span></div>`).join('')}</div>
+<h3 style="margin-top:16px">Live commit stream</h3><div id="cm"></div><p class="note" style="margin-top:8px">Sample activity for this mockup.</p></div>`;
+const C=[['portal-kit','feat: build install links via QR'],['offline-queue','fix: retry backoff on iOS resume'],['terraform-modules','chore: bump aws provider'],['portal-kit','docs: weekly report template'],['offline-queue','perf: batch IndexedDB writes'],['terraform-modules','feat: cloudflare r2 module']];let i=0;
+const push=()=>{const el=$('#cm',b);if(!el)return clearInterval(tm);const c=C[i++%C.length];el.insertAdjacentHTML('afterbegin',`<div class="commit"><span class="mono" style="color:var(--red)">${Math.random().toString(16).slice(2,9)}</span><span><b class="mono" style="font-size:12.5px">${c[0]}</b> ${c[1]}</span><span class="note">just now</span></div>`);while(el.children.length>4)el.lastChild.remove()};
+push();push();const tm=setInterval(push,2600)}};
+
+A.terminal={n:'Terminal — guest@cyclebyte',g:'term',w:640,h:400,r:b=>{b.innerHTML=`<div class="term" id="tt"><div id="to"></div><div><span class="p">guest@cyclebyte ~ %</span> <input id="ti" aria-label="Terminal input" autocomplete="off" spellcheck="false"></div></div>`;
+const o=$('#to',b),inp=$('#ti',b);const out=h=>{o.insertAdjacentHTML('beforeend',h+'\n');o.style.whiteSpace='pre-wrap';$('#tt',b).scrollTop=1e5};
+const cmd={help:()=>`Commands: <span class="p">about services stack work deploy open &lt;app&gt; contact date clear</span>`,
+about:()=>'Cyclebyte — software studio. Mobile, web, PWA, backend, cloud, DevOps.\nEvery client gets a portal, an issue tracker and a docs site. Free.',
+services:()=>SERV.map(s=>'  • '+s.n).join('\n'),stack:()=>'mobile: React Native, Swift, Kotlin\nweb: React, Next.js, TypeScript\nbackend: Node.js, Go, PostgreSQL\ncloud: AWS, GCP, Cloudflare, Terraform',
+work:()=>PROJECTS.map(p=>`  ${p.n.padEnd(14)} ${p.k}`).join('\n'),date:()=>new Date().toString(),
+contact:()=>{open('mail');return 'Opening Mail… or write to hello@cyclebyte.dev'},whoami:()=>'guest — a future client, probably',
+deploy:()=>{const st=['<span class="g">✓</span> lint  <span class="g">✓</span> typecheck  <span class="g">✓</span> 412 tests','<span class="g">✓</span> build  ios · android · web','<span class="g">✓</span> canary 5% · error rate 0.00%','<span class="g">✓</span> promoted to 100% · posted to portal'];st.forEach((x,i)=>setTimeout(()=>out(x),400*(i+1)));return 'Deploying halo-api@build-15…'},
+'sudo':()=>'<span class="r">Nice try.</span> But you can hire us: type contact'};
+const run=v=>{out(`<span class="p">guest@cyclebyte ~ %</span> ${v.replace(/</g,'&lt;')}`);const [c,...a]=v.trim().split(/\s+/);if(!c)return;if(c==='clear'){o.innerHTML='';return}
+if(c==='open'){const k=Object.keys(A).find(k=>k===a[0]||A[k].n.toLowerCase().startsWith((a[0]||'').toLowerCase()));if(k&&a[0]){open(k);out('Opening '+A[k].n)}else out('Usage: open portal | issues | docs | analytics | cloud | care');return}
+out(cmd[c]?cmd[c]():`zsh: command not found: ${c.replace(/</g,'&lt;')}. Try <span class="p">help</span>`)};
+inp.onkeydown=e=>{if(e.key==='Enter'){run(inp.value);inp.value=''}};$('#tt',b).onclick=()=>inp.focus();
+out('Cyclebyte OS — last login: today on ttys001');setTimeout(()=>run('help'),300)}};
+
+A.mail={n:'New message',g:'mail',c:'yel',w:600,h:520,r:b=>{const sel=new Set(['Mobile app']);
+const d=()=>{b.innerHTML=`<form class="mail" id="mf"><div class="fld"><label>To</label><input value="hello@cyclebyte.dev" readonly aria-label="To"></div><div class="fld"><label for="mfrom">From</label><input id="mfrom" type="email" required placeholder="you@company.com" autocomplete="email"></div><div class="fld"><label for="msub">Subject</label><input id="msub" value="New project enquiry"></div>
+<div class="chips"><span class="note" style="display:block;margin-bottom:6px">What do you need?</span>${['Mobile app','Website','PWA','Backend / API','Cloud','DevOps','Analytics','Maintenance'].map(x=>`<button type="button" class="${sel.has(x)?'on':''}" data-x="${x}" aria-pressed="${sel.has(x)}">${x}</button>`).join('')}</div>
+<div class="fld"><label for="mb">Budget</label><select id="mb"><option>$25k–50k</option><option>$50k–120k</option><option>$120k+</option><option>Help me size it</option></select></div>
+<textarea id="mt" aria-label="Message">Hi Cyclebyte,
+
+We're planning a ${[...sel].join(', ').toLowerCase()} and would like to talk about scope and timing.
+
+</textarea><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid var(--line)"><span class="note">A senior engineer replies within one business day.</span><button class="b red" type="submit">Send</button></div></form>`;
+$$('[data-x]',b).forEach(x=>x.onclick=()=>{sel.has(x.dataset.x)?sel.delete(x.dataset.x):sel.add(x.dataset.x);const t=$('#mt',b).value;d()});
+$('#mf',b).onsubmit=e=>{e.preventDefault();b.innerHTML=`<div class="pad" style="text-align:center;padding-top:60px">${ic('mail','red')}<h2 style="margin-top:14px">Message ready.</h2><p class="m">In production this goes straight to an engineer.<br>This is a mockup, so nothing was sent — write to <b>hello@cyclebyte.dev</b>.</p><button class="b" id="again">New message</button></div>`;$('#again',b).onclick=d;toast('mail','Mail','Mockup: message composed, not sent.')}};d()}};
+
+/* ---------- window manager ---------- */
+let z=10,cascade=0;const W={};
+function open(id){const app=A[id];if(!app)return;closeMenus();
+if(W[id]){W[id].classList.remove('min');focus(W[id]);return}
+const el=document.createElement('section');el.className='win';el.dataset.id=id;el.setAttribute('aria-label',app.n);
+const vw=innerWidth,vh=innerHeight-36-90;const w=Math.min(app.w,vw-24),h=Math.min(app.h,vh-12);
+let x=Math.max(8,Math.min(vw-w-8,(vw-w)/2-120+cascade*34)),y=Math.max(8,Math.min(vh-h,40+cascade*30));if(app.pos&&vw>1000)[x,y]=app.pos(vw,vh,w,h);else cascade=(cascade+1)%6;
+Object.assign(el.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+el.innerHTML=`<div class="tb"><div class="lights"><button class="c" aria-label="Close"></button><button class="m" aria-label="Minimise"></button><button class="x" aria-label="Maximise"></button></div><span class="t">${app.n}</span><button class="done">Done</button></div><div class="body"></div><span class="rs" aria-hidden="true"></span>`;
+$('#wins').append(el);W[id]=el;app.r($('.body',el));focus(el);
+$('.c',el).onclick=$('.done',el).onclick=()=>close(id);$('.m',el).onclick=()=>{el.classList.add('min');dock()};$('.x',el).onclick=()=>{el.classList.toggle('max');setTimeout(()=>$('.body',el)._resize?.(),50)};
+$('.tb',el).ondblclick=()=>$('.x',el).click();
+el.addEventListener('pointerdown',()=>focus(el),true);
+drag(el);resize(el);dock();
+document.body.classList.add('haswin');if(mobile())document.body.style.overflow='hidden'}
+function close(id){const el=W[id];if(!el)return;el.classList.add('closing');setTimeout(()=>{el.remove();delete W[id];dock();if(!Object.keys(W).length){document.body.style.overflow='';document.body.classList.remove('haswin')}const top=Object.values(W).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(top)focus(top);else $('#curApp').textContent='Cyclebyte'},180)}
+function focus(el){$$('.win').forEach(w=>w.classList.remove('focus'));el.classList.add('focus');el.style.zIndex=++z;$('#curApp').textContent=A[el.dataset.id].n.split(' — ')[0]}
+function drag(el){const tb=$('.tb',el);tb.onpointerdown=e=>{if(mobile()||e.target.closest('button')||el.classList.contains('max'))return;const sx=e.clientX-el.offsetLeft,sy=e.clientY-el.offsetTop;tb.setPointerCapture(e.pointerId);
+tb.onpointermove=m=>{el.style.left=Math.min(innerWidth-80,Math.max(-el.offsetWidth+120,m.clientX-sx))+'px';el.style.top=Math.min(innerHeight-120,Math.max(0,m.clientY-sy))+'px'};
+tb.onpointerup=()=>{tb.onpointermove=null}}}
+function resize(el){const h=$('.rs',el);h.onpointerdown=e=>{e.stopPropagation();const sw=el.offsetWidth,sh=el.offsetHeight,sx=e.clientX,sy=e.clientY;h.setPointerCapture(e.pointerId);
+h.onpointermove=m=>{el.style.width=Math.max(320,sw+m.clientX-sx)+'px';el.style.height=Math.max(220,sh+m.clientY-sy)+'px';$('.body',el)._resize?.()};h.onpointerup=()=>h.onpointermove=null}}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();open(o.dataset.open)}});
+
+/* ---------- chrome ---------- */
+const DOCK=['welcome','services','work','experience','|','portal','issues','docs','|','analytics','cloud','care','|','terminal','github','mail'];
+function dock(){$('#dock').innerHTML=DOCK.map(k=>k==='|'?'<span class="sep"></span>':`<button data-open="${k}" data-tip="${A[k].n.split(' — ')[0]}" aria-label="${A[k].n}" class="${W[k]?'run':''}">${ic(A[k].g,A[k].c)}</button>`).join('')}
+$('#icons').innerHTML=[['welcome','Welcome'],['experience','Experience'],['work','Work'],['services','Services'],['process','Process'],['stack','Stack'],['about','About.txt'],['mail','Contact']].map(([k,l])=>`<button class="ico" data-open="${k}">${ic(A[k].g,A[k].c)}<span>${l}</span></button>`).join('');
+const GROUPS=[['Studio',['welcome','services','work','process','stack','about','github']],['Included with every project',['portal','issues','docs']],['Optional services',['analytics','cloud','care']],['Tools',['experience','terminal','mail']]];
+$('#appsMenu').innerHTML=GROUPS.map((g,i)=>`${i?'<hr>':''}<div class="note" style="padding:4px 10px">${g[0]}</div>`+g[1].map(k=>`<button role="menuitem" data-open="${k}">${ic(A[k].g,A[k].c).replace('tile','tile" style="width:22px;height:22px;border-radius:6px')}${A[k].n.split(' — ')[0]}</button>`).join('')).join('');
+function closeMenus(){$('#appsMenu').classList.remove('open');$('#appsBtn').setAttribute('aria-expanded','false')}
+$('#appsBtn').onclick=e=>{e.stopPropagation();const o=$('#appsMenu').classList.toggle('open');$('#appsBtn').setAttribute('aria-expanded',o)};
+$('#logoBtn').onclick=()=>open('about');$('#curApp').onclick=()=>open('welcome');
+document.addEventListener('click',e=>{if(!e.target.closest('#appsMenu,#appsBtn'))closeMenus()});
+const tick=()=>$('#clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});tick();setInterval(tick,15000);
+
+function toast(g,t,m,openId){const el=document.createElement('button');el.className='toast';el.innerHTML=`${ic(g)}<div><b>${t}</b><span>${m}</span></div>`;el.onclick=()=>{if(openId)open(openId);el.remove()};$('#toasts').prepend(el);setTimeout(()=>el.remove(),5200)}
+
+/* palette */
+const items=()=>Object.keys(A).filter(k=>!k.startsWith('case-')).map(k=>({k,n:A[k].n,g:A[k].g,c:A[k].c})).concat(PROJECTS.map(p=>({k:'case:'+p.id,n:'Case study: '+p.n,g:'folder'})));
+let pi=0,pl=[];
+const pr=()=>{const q=$('#palIn').value.toLowerCase();pl=items().filter(x=>x.n.toLowerCase().includes(q));pi=Math.min(pi,pl.length-1);$('#palList').innerHTML=pl.map((x,i)=>`<li class="${i===pi?'on':''}" data-i="${i}">${ic(x.g,x.c)}${x.n}<small>${x.k.startsWith('case')?'case':'app'}</small></li>`).join('');$$('#palList li').forEach(li=>li.onclick=()=>go(pl[+li.dataset.i]))};
+const go=x=>{if(!x)return;palT(false);x.k.startsWith('case:')?openCase(x.k.slice(5)):open(x.k)};
+const palT=o=>{$('#pal').classList.toggle('open',o);if(o){$('#palIn').value='';pi=0;pr();$('#palIn').focus()}};
+$('#palBtn').onclick=()=>palT(true);$('#palIn').oninput=()=>{pi=0;pr()};
+$('#pal').onclick=e=>{if(e.target.id==='pal')palT(false)};
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palT(!$('#pal').classList.contains('open'))}
+if(!$('#pal').classList.contains('open'))return;if(e.key==='Escape')palT(false);if(e.key==='ArrowDown'){pi=Math.min(pl.length-1,pi+1);pr()}if(e.key==='ArrowUp'){pi=Math.max(0,pi-1);pr()}if(e.key==='Enter')go(pl[pi])});
+addEventListener('resize',()=>Object.values(W).forEach(w=>$('.body',w)._resize?.()));
+
+/* ---------- boot ---------- */
+const BL=['<b>cyclebyte</b> os 4.2 (studio edition)','mounting /projects … ok','starting portal.service … ok','starting issues.service … ok','starting docs.service … ok','checking client uptime … all normal','welcome.'];
+let bi=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finish=()=>{if($('#boot').classList.contains('off'))return;$('#boot').classList.add('off');dock();open('welcome');
+setTimeout(()=>toast('gauge','Portal · Halo Clinic','Build 14 is ready to install. Tap to open.','portal'),3500);
+setTimeout(()=>toast('bug','Issues','#212 “Reschedule from push” moved to In progress.','issues'),9000)};
+$('#skip').onclick=finish;
+if(reduce)finish();else{const bt=setInterval(()=>{if(bi>=BL.length){clearInterval(bt);setTimeout(finish,350);return}$('#bootLog').innerHTML+=BL[bi]+'\n';$('#bootBar').style.width=(++bi/BL.length*100)+'%'},190)}
+}
+</script>
+</body>
+</html>
