@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclebyte — Blueprint</title>
+<meta name="claude:search" content="Website mockup for Cyclebyte, a software studio, drawn as a cyanotype engineering blueprint. Visitors explore an exploded isometric assembly of a software stack, a parts list of services, case-study drawing sheets with working demos, a bill of materials that builds the client package, and a title-block contact form. Looks like a technical drawing with white linework on blueprint blue and red revision marks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a43b4;--bg2:#143795;--ln:rgba(232,240,255,.17);--ln2:rgba(232,240,255,.07);--ink:#eef3ff;--mute:#b9c9f4;--red:#ff6b7f;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Archivo",system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--ln2) 1px,transparent 1px),linear-gradient(90deg,var(--ln2) 1px,transparent 1px),linear-gradient(var(--ln2) 1px,transparent 1px),linear-gradient(90deg,var(--ln2) 1px,transparent 1px);
+background-size:120px 120px,120px 120px,24px 24px,24px 24px;cursor:crosshair}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 0%,transparent 40%,rgba(5,20,70,.35));z-index:0}
+a{color:inherit}
+h1,h2,h3{font-stretch:125%;font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6.4vw,92px)}
+h2{font-size:clamp(32px,4.2vw,56px)}
+h3{font-size:20px;font-stretch:110%}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);position:relative;z-index:1}
+section{position:relative;padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--ln)}
+.lede{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 15px "Archivo";font-stretch:110%;text-decoration:none;cursor:pointer;position:relative;transition:.25s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.red{border-color:var(--red);background:var(--red);color:#1a1030}
+.btn.red:hover{background:#fff;border-color:#fff}
+:focus-visible{outline:2px dashed var(--red);outline-offset:3px}
+.redline{color:var(--red)}
+.tag{display:inline-block;border:1px solid var(--ln);padding:2px 8px;font:12.5px "IBM Plex Mono";color:var(--mute);margin:0 6px 6px 0}
+
+/* frame rulers */
+.ruler{position:fixed;z-index:30;pointer-events:none;font:11px "IBM Plex Mono";color:var(--mute);display:flex}
+.ruler.top{top:0;left:0;right:0;height:16px;border-bottom:1px solid var(--ln);background:var(--bg2)}
+.ruler.top span{flex:1;text-align:center;border-left:1px solid var(--ln)}
+.ruler.side{top:16px;bottom:0;left:0;width:16px;flex-direction:column;border-right:1px solid var(--ln);background:var(--bg2)}
+.ruler.side span{flex:1;display:grid;place-items:center;border-top:1px solid var(--ln)}
+.xh{position:fixed;pointer-events:none;z-index:29;background:rgba(255,107,127,.35)}
+#xhx{top:0;bottom:0;width:1px}#xhy{left:0;right:0;height:1px}
+#coord{position:fixed;left:28px;bottom:14px;z-index:31;font:12px "IBM Plex Mono";color:var(--ink);background:var(--bg2);border:1px solid var(--ln);padding:4px 10px}
+@media(hover:none),(max-width:820px){.ruler,.xh,#coord{display:none}body{cursor:auto}}
+
+/* nav */
+header{position:sticky;top:16px;z-index:20;margin-left:16px;background:color-mix(in srgb,var(--bg2) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+@media(max-width:820px){header{top:0;margin-left:0}}
+nav{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:125%;font-size:20px;text-decoration:none}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{text-decoration:none;font-size:14.5px;padding:8px 12px;border:1px solid transparent;color:var(--mute)}
+.links a:hover,.links a.on{color:var(--ink);border-color:var(--ln)}
+.links a.on{border-color:var(--red)}
+#menuBtn{display:none}
+@media(max-width:980px){.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg2);padding:12px;border-bottom:1px solid var(--ln)}.links.open{display:flex}#menuBtn{display:inline-flex;margin-left:auto}nav>.btn.red{display:none}}
+
+/* hero */
+.hero{border:0;padding-top:clamp(40px,6vw,80px);min-height:calc(100vh - 80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1 .thin{font-weight:300;font-stretch:100%}
+.hero .lede{margin:28px 0 32px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border:1px solid var(--ln)}
+.specs div{padding:14px 16px;border-left:1px solid var(--ln)}
+.specs div:first-child{border-left:0}
+.specs b{display:block;font-stretch:110%;font-size:15px}
+.specs span{font-size:13.5px;color:var(--mute)}
+@media(max-width:520px){.specs{grid-template-columns:minmax(0,1fr)}.specs div{border-left:0;border-top:1px solid var(--ln)}.specs div:first-child{border-top:0}}
+#assy{width:100%;height:auto;overflow:visible}
+#assy .plate{cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#assy .plate polygon{fill:rgba(26,67,180,.86);stroke:var(--ink);stroke-width:1.4;transition:.3s}
+#assy .plate .side{fill:rgba(16,45,130,.95)}
+#assy .plate:hover polygon,#assy .plate.hot polygon{stroke:var(--red)}
+#assy .plate .inner{fill:none;stroke-dasharray:4 4;stroke:var(--mute);stroke-width:1}
+#assy text{fill:var(--ink);font:13px "IBM Plex Mono"}
+#assy .lead{stroke:var(--mute);stroke-width:1;fill:none}
+#assy .ball{fill:var(--bg);stroke:var(--ink)}
+#assy .hot .ball{stroke:var(--red);fill:var(--red)}
+.draw{stroke-dasharray:var(--len,1200);stroke-dashoffset:var(--len,1200);animation:draw 1.6s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.callout{margin-top:6px;border:1px solid var(--ln);padding:14px 18px;min-height:86px;background:var(--bg2)}
+.callout b{font-stretch:115%}
+
+/* section heads */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:56px}
+.head .mono{display:block;margin-bottom:14px;color:var(--red)}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+
+/* parts */
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);border-left:1px solid var(--ln)}
+@media(max-width:980px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.parts{grid-template-columns:minmax(0,1fr)}}
+.part{border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:28px;position:relative;transition:background .3s}
+.part::before,.part::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--red);opacity:0;transition:.3s}
+.part::before{top:-1px;left:-1px;border-width:2px 0 0 2px}.part::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.part:hover{background:rgba(255,255,255,.04)}.part:hover::before,.part:hover::after{opacity:1}
+.part svg{width:100%;height:120px;stroke:var(--ink);fill:none;stroke-width:1.3;margin:6px 0 18px}
+.part svg .r{stroke:var(--red)}
+.part .code{font:12.5px "IBM Plex Mono";color:var(--red)}
+.part p{color:var(--mute);font-size:15.5px;margin:10px 0 14px}
+.part ul{list-style:none;padding:0;margin:0;font:13px/1.9 "IBM Plex Mono"}
+.part li::before{content:"— ";color:var(--red)}
+.tol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:56px;border:1px solid var(--ln)}
+.tol div{padding:22px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.tol b{display:block;font-size:clamp(24px,2.6vw,34px);font-stretch:125%;font-weight:800}
+.tol span{color:var(--mute);font-size:14.5px}
+@media(max-width:720px){.tol{grid-template-columns:minmax(0,1fr)}}
+
+/* work */
+.sheets{display:flex;gap:0;border:1px solid var(--ln);border-bottom:0;overflow-x:auto}
+.sheets button{flex:1;min-width:180px;text-align:left;background:none;border:0;border-right:1px solid var(--ln);color:var(--mute);padding:16px 20px;font:inherit;cursor:pointer}
+.sheets button b{display:block;color:var(--ink);font-stretch:115%;font-size:17px}
+.sheets button.on{background:var(--ink);color:var(--bg)}.sheets button.on b{color:var(--bg)}
+.sheet{border:1px solid var(--ln);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--bg2)}
+@media(max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}}
+.sheet .demo{border-right:1px solid var(--ln);padding:28px;min-height:480px;display:flex;flex-direction:column}
+.sheet .brief{padding:28px 32px}
+.sheet .brief h3{font-size:clamp(26px,2.6vw,36px);font-stretch:125%;margin-bottom:14px}
+.sheet dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 16px;margin:22px 0;font-size:15px}
+.sheet dt{font:12.5px "IBM Plex Mono";color:var(--red);padding-top:3px}
+.sheet dd{margin:0;color:var(--mute)}
+.meas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);margin-top:8px}
+.meas div{padding:14px 10px 0 0}
+.meas b{font-size:28px;font-stretch:125%;display:block}
+.meas span{font-size:13px;color:var(--mute)}
+.demo .label{font:12.5px "IBM Plex Mono";color:var(--mute);display:flex;justify-content:space-between;margin-bottom:14px}
+.stage{flex:1;border:1px dashed var(--ln);display:grid;place-items:center;padding:20px;position:relative}
+.phone{width:230px;height:420px;border:2px solid var(--ink);border-radius:32px;padding:14px;position:relative;background:var(--bg)}
+.phone::before{content:"";position:absolute;top:8px;left:50%;width:60px;height:6px;border-radius:4px;background:var(--ink);transform:translateX(-50%)}
+.scr{height:100%;border:1px solid var(--ln);border-radius:20px;padding:22px 14px 14px;font-size:13px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.row{border:1px solid var(--ln);padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:.4s}
+.row.q{border-style:dashed;color:var(--red)}
+.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;background:none;border:1px solid var(--ln);color:var(--ink);padding:8px 14px;font:13px "IBM Plex Mono";min-height:44px}
+.switch i{width:34px;height:18px;border:1.5px solid currentColor;border-radius:10px;position:relative}
+.switch i::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:currentColor;transition:.3s}
+.switch[aria-pressed=true] i::after{left:17px}
+.switch[aria-pressed=false]{color:var(--red);border-color:var(--red)}
+.console{width:100%;font:13px/1.6 "IBM Plex Mono"}
+.console select{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--ln);padding:10px;min-height:44px;width:100%}
+.console pre{background:#0d2a78;border:1px solid var(--ln);padding:14px;min-height:190px;margin:12px 0 0;white-space:pre-wrap;color:#dfe8ff}
+.pods{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.pods i{width:22px;height:22px;border:1.5px solid var(--ink);display:block;transition:.3s}
+.pods i.busy{background:var(--red);border-color:var(--red)}
+
+/* experience */
+#experience{background:var(--bg2)}
+.bom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:980px){.bom{grid-template-columns:minmax(0,1fr)}}
+#kit{width:100%;height:auto}
+#kit .mod{cursor:pointer}
+#kit .mod rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.4;transition:.4s}
+#kit .mod.opt rect{stroke-dasharray:6 5;stroke:var(--mute)}
+#kit .mod.opt.on rect{stroke-dasharray:0;stroke:var(--red)}
+#kit .mod.sel rect{fill:#2450c6}
+#kit text{fill:var(--ink);font:13px "IBM Plex Mono";pointer-events:none}
+#kit .t{font:700 15px "Archivo";font-stretch:115%}
+#kit .wire{stroke:var(--mute);stroke-width:1.2;fill:none}
+#kit .wire.opt{stroke-dasharray:3 5}
+#kit .wire.opt.on{stroke:var(--red);stroke-dasharray:0}
+#kit .core rect{fill:var(--ink)}#kit .core text{fill:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:500 12.5px "IBM Plex Mono";color:var(--mute);padding:10px;border-bottom:1.5px solid var(--ink)}
+td{padding:12px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+#bomT tr{cursor:pointer;transition:background .2s}
+#bomT tbody tr:hover,#bomT tr.sel{background:rgba(255,255,255,.06)}
+#bomT td:last-child,#bomT th:last-child{text-align:right;white-space:nowrap}
+#bomT small{display:block;color:var(--mute);font-size:13.5px}
+.chk{width:22px;height:22px;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:14px}
+.chk.lock{border-color:var(--mute);color:var(--mute)}
+tr.on .chk{background:var(--red);border-color:var(--red);color:#1a1030}
+tfoot td{font-weight:700;border-top:1.5px solid var(--ink);border-bottom:0;font-stretch:115%;font-size:17px}
+.detail{margin-top:28px;border:1px solid var(--ln);background:var(--bg);min-height:280px}
+.detail .bar{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--ln);font:12.5px "IBM Plex Mono";color:var(--mute)}
+.detail .body{padding:18px}
+.mini{display:grid;gap:8px}
+.ms{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px}
+.ms i{width:14px;height:14px;border:1.5px solid var(--ink);border-radius:50%}
+.ms.d i{background:var(--ink)}.ms.n i{border-color:var(--red);box-shadow:0 0 0 4px rgba(255,107,127,.25)}
+.prog{height:8px;border:1px solid var(--ln);margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--red)}
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13.5px}
+.kan div>b{display:block;font:12.5px "IBM Plex Mono";color:var(--mute);margin-bottom:6px}
+.kan p{margin:0 0 6px;border:1px solid var(--ln);padding:8px}
+.kan p em{font-style:normal;color:var(--red);font:12px "IBM Plex Mono";display:block}
+.ranges{display:flex;gap:6px;margin-bottom:10px}
+.ranges button{background:none;border:1px solid var(--ln);color:var(--mute);font:12.5px "IBM Plex Mono";padding:6px 10px;cursor:pointer;min-height:36px}
+.ranges button.on{border-color:var(--red);color:var(--ink)}
+#chart{width:100%;height:150px;display:block}
+.note{font:12.5px "IBM Plex Mono";color:var(--mute);margin-top:14px}
+
+/* process */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;margin-top:20px}
+.flow::before{content:"";position:absolute;left:0;right:0;top:27px;border-top:1.5px solid var(--ink)}
+.st{background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:0 10px 0 0;position:relative}
+.st i{display:grid;place-items:center;width:56px;height:56px;border:1.5px solid var(--ink);border-radius:50%;background:var(--bg);font:500 15px "IBM Plex Mono";transition:.3s;position:relative}
+.st.on i{background:var(--red);border-color:var(--red);color:#1a1030}
+.st b{display:block;margin-top:12px;font-stretch:115%;font-size:18px}
+.st span{font-size:13.5px;color:var(--mute)}
+.dim{display:flex;align-items:center;gap:10px;margin:28px 0 0;font:12.5px "IBM Plex Mono";color:var(--mute)}
+.dim::before,.dim::after{content:"";flex:1;height:10px;border:1px solid var(--mute);border-top:0;border-bottom:0;background:linear-gradient(var(--mute),var(--mute)) center/100% 1px no-repeat}
+.loopback{font:12.5px "IBM Plex Mono";color:var(--red);margin-top:8px;text-align:right}
+@media(max-width:820px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.flow::before{display:none}}
+.stdetail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:40px;border:1px solid var(--ln);padding:28px;background:var(--bg2)}
+@media(max-width:820px){.stdetail{grid-template-columns:minmax(0,1fr)}}
+.stdetail ul{margin:0;padding-left:18px;color:var(--mute)}
+.mat{margin-top:72px}
+.mat td:first-child{font-weight:700;font-stretch:115%}
+.mat td:nth-child(3){color:var(--mute)}
+
+/* studio */
+.studio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}}
+.notes{counter-reset:n;list-style:none;padding:0;margin:28px 0 0}
+.notes li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);padding:16px 0;border-top:1px solid var(--ln)}
+.notes li::before{content:counter(n);width:30px;height:30px;border:1.5px solid var(--red);border-radius:50%;display:grid;place-items:center;font:13px "IBM Plex Mono";color:var(--red)}
+.notes b{font-stretch:110%;font-size:17px}.notes span{display:block;color:var(--mute);font-size:15px}
+.gh{border:1px solid var(--ln);background:var(--bg2);padding:22px}
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;margin:14px 0 18px;overflow:hidden}
+.heat i{aspect-ratio:1;border:1px solid var(--ln2);background:var(--ln2)}
+.heat i.l1{background:rgba(238,243,255,.25)}.heat i.l2{background:rgba(238,243,255,.5)}.heat i.l3{background:var(--ink)}.heat i.l4{background:var(--red);border-color:var(--red)}
+.repo{border-top:1px solid var(--ln);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.repo b{font:500 14.5px "IBM Plex Mono"}.repo span{color:var(--mute);font-size:14px;grid-column:1/-1}
+.verify{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.verify div{border:1px solid var(--ln);padding:14px;font-size:14.5px;color:var(--mute)}.verify b{display:block;color:var(--ink);font-stretch:110%}
+
+/* contact title block */
+.tb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--ink);background:var(--bg2);position:relative}
+.tb>*{border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:12px 14px;margin:0}
+.tb label{display:flex;flex-direction:column;gap:6px;font:12.5px "IBM Plex Mono";color:var(--mute)}
+.tb input,.tb select,.tb textarea{font:16px "Archivo";background:transparent;border:0;border-bottom:1px dashed var(--ln);color:var(--ink);padding:6px 0;min-height:40px;width:100%;resize:vertical}
+.tb select option{background:var(--bg2)}
+.tb ::placeholder{color:rgba(238,243,255,.45)}
+.tb input:focus,.tb textarea:focus,.tb select:focus{outline:0;border-bottom-color:var(--red)}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
+@media(max-width:820px){.tb{grid-template-columns:minmax(0,1fr)}.tb>*{grid-column:auto!important}}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.scope input{position:absolute;opacity:0}
+.scope span{display:inline-block;border:1px solid var(--ln);padding:7px 12px;font:14px "Archivo";color:var(--ink);cursor:pointer;min-height:36px}
+.scope input:checked+span{border-color:var(--red);background:var(--red);color:#1a1030}
+.scope input:focus-visible+span{outline:2px dashed var(--red)}
+.tbfoot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.stamp{position:absolute;right:8%;top:30%;border:4px double var(--red);color:var(--red);padding:12px 22px;font:800 28px "Archivo";font-stretch:125%;transform:rotate(-8deg) scale(2);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.3,1.6,.5,1);text-align:center;background:rgba(20,55,149,.85)}
+.stamp small{display:block;font:12.5px "IBM Plex Mono"}
+.stamp.on{opacity:1;transform:rotate(-8deg) scale(1)}
+footer{border-top:1px solid var(--ln);padding:40px 0 60px;position:relative;z-index:1}
+.ftb{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));border:1.5px solid var(--ink)}
+.ftb div{padding:12px 14px;border-right:1px solid var(--ln);font-size:14.5px}
+.ftb div:last-child{border-right:0}
+.ftb small{display:block;font:11.5px "IBM Plex Mono";color:var(--mute)}
+@media(max-width:720px){.ftb{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb div{border-bottom:1px solid var(--ln)}}
+.sample{font:12.5px "IBM Plex Mono";color:var(--mute);margin-top:18px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ruler top" id="rTop"></div><div class="ruler side" id="rSide"></div>
+<div class="xh" id="xhx"></div><div class="xh" id="xhy"></div><div id="coord">x 0000 · y 0000</div>
+
+<header>
+<nav class="wrap">
+<a class="logo" href="#top" aria-label="Cyclebyte home"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M25 10A11 11 0 1 0 26 17"/><path d="M21 9.5h4.5V5"/><rect x="11" y="11" width="8" height="8"/></svg>Cyclebyte</a>
+<div class="links" id="links">
+<a href="#parts">Parts</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#process">Process</a><a href="#studio">Studio</a><a href="#contact">Contact</a>
+</div>
+<button class="btn" id="menuBtn" aria-expanded="false" aria-controls="links">Index</button>
+<a class="btn red" href="#contact">Request a drawing</a>
+</nav>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<div>
+<span class="mono redline">Drawing CB-27 · rev. D · software development studio</span>
+<h1 style="margin-top:18px">Software,<br><span class="thin">drawn to</span><br>tolerance.</h1>
+<p class="lede">Cyclebyte designs, builds and runs mobile apps, websites, PWAs, backends and the cloud beneath them. Every commission ships with a progress portal, an issue tracker and its own documentation site — drawn into the plan from day one, at no extra cost.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn red" href="#experience">See the full assembly →</a>
+<a class="btn" href="#parts">Read the parts list</a>
+</div>
+<div class="specs">
+<div><b>iOS · Android · Web</b><span>One team, every surface</span></div>
+<div><b>Weekly builds</b><span>You test real software every Friday</span></div>
+<div><b>Your repo, your cloud</b><span>You own every line from commit one</span></div>
+</div>
+</div>
+<div>
+<svg id="assy" viewBox="0 0 620 600" role="img" aria-label="Exploded isometric drawing of a software stack: interface, edge, services, data and platform layers"></svg>
+<div class="callout" id="callout" aria-live="polite"><b>Hover a layer.</b> <span class="mono" style="color:var(--mute)">Each plate is a part we design, build and maintain. Scroll to explode the assembly.</span></div>
+</div>
+</div>
+</section>
+
+<section id="parts">
+<div class="wrap">
+<div class="head reveal">
+<div><span class="mono">Parts list · six capabilities, one workshop</span><h2>Everything between the idea and the uptime graph.</h2></div>
+<p class="lede">We don't hand off between agencies. The people who design your screens also write the API they talk to and the Terraform it runs on — so the joints between layers are where we're strongest, not weakest.</p>
+</div>
+<div class="parts" id="partsGrid"></div>
+<div class="tol reveal" id="tolGrid"></div>
+<p class="sample">Tolerances are the engineering targets written into every Cyclebyte statement of work.</p>
+</div>
+</section>
+
+<section id="work">
+<div class="wrap">
+<div class="head reveal">
+<div><span class="mono">Drawing sheets · selected work</span><h2>Three sheets from the drawer. Each one still runs.</h2></div>
+<p class="lede">Each case study comes with a working fragment of the real thing. Pull the network cable, send an API request, tap through the app.</p>
+</div>
+<div class="sheets" role="tablist" id="sheetTabs"></div>
+<div class="sheet" id="sheet"></div>
+<p class="sample">Projects, clients and figures on this page are sample content for the mockup.</p>
+</div>
+</section>
+
+<section id="experience">
+<div class="wrap">
+<div class="head reveal">
+<div><span class="mono">Bill of materials · the Cyclebyte Experience</span><h2>You commission one part. You receive the assembly.</h2></div>
+<p class="lede">Your software is the centrepiece, never the whole delivery. Three modules come bolted on at no cost. Three more attach when you want us to keep running it. Toggle a line to fit it to the drawing.</p>
+</div>
+<div class="bom">
+<div>
+<svg id="kit" viewBox="0 0 560 470" role="img" aria-label="Assembly drawing: your software in the centre with portal, issue tracker and docs attached; analytics, hosting and care as optional modules"></svg>
+<div class="detail" id="detail"></div>
+</div>
+<div>
+<table id="bomT">
+<thead><tr><th style="width:36px"></th><th>Item</th><th>Qty</th><th>Price</th></tr></thead>
+<tbody></tbody>
+<tfoot><tr><td></td><td>Recurring, after launch</td><td></td><td id="total">$0 / mo</td></tr></tfoot>
+</table>
+<p class="sample">Prices are illustrative placeholders for this mockup. Your software itself is quoted per project.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="process">
+<div class="wrap">
+<div class="head reveal">
+<div><span class="mono">Process · stations along the line</span><h2>Six stations, one loop. Nothing leaves without inspection.</h2></div>
+<p class="lede">Click a station. Each one shows what you receive, and which part of the Cyclebyte Experience switches on there.</p>
+</div>
+<div class="flow" id="flow"></div>
+<div class="dim">typical first release: 10 to 16 weeks</div>
+<div class="loopback">↺ Operate feeds the next Survey — revision B, C, D…</div>
+<div class="stdetail" id="stdetail"></div>
+
+<div class="mat reveal">
+<span class="mono redline">Materials schedule · technology stack</span>
+<h3 style="font-size:clamp(24px,2.6vw,34px);font-stretch:125%;margin:12px 0 24px">Chosen per job, from a shelf we know cold.</h3>
+<table class="stack">
+<thead><tr><th>Layer</th><th>Primary</th><th>Also fluent</th><th>Why</th></tr></thead>
+<tbody id="matT"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="studio">
+<div class="wrap studio">
+<div class="reveal">
+<span class="mono redline">General notes · about the studio</span>
+<h2 style="margin-top:14px">Read before building.</h2>
+<p class="lede" style="margin-top:18px">Cyclebyte is a small senior studio of engineers and designers who prefer working software to slideware. These are the notes printed on every drawing we issue.</p>
+<ol class="notes" id="notes"></ol>
+</div>
+<div class="reveal">
+<div class="gh">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><b style="font-stretch:115%;font-size:18px">github.com/cyclebyte</b><a class="btn" href="https://github.com" style="min-height:38px">Open GitHub ↗</a></div>
+<div class="heat" id="heat" aria-label="Contribution activity over the last year"></div>
+<div id="repos"></div>
+</div>
+<div class="verify">
+<div><b>Your code, your account</b>Repos live in your GitHub organisation from day one.</div>
+<div><b>Plain contracts</b>Fixed weekly rate, two-week exit, no lock-in clauses.</div>
+<div><b>Reference calls</b>Talk to a past client before you sign anything.</div>
+<div><b>Open tooling</b>The portal kit we use is public. Read it.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap">
+<div class="head reveal">
+<div><span class="mono">Title block · start a project</span><h2>Fill in the title block. We'll draw the rest.</h2></div>
+<p class="lede">A senior engineer replies within one business day with questions, a rough shape and a range. Or write to <b>hello@cyclebyte.dev</b>.</p>
+</div>
+<form class="tb" id="tb">
+<label class="c3">Project title<input required name="p" placeholder="Harbour pilot companion app"></label>
+<label class="c3">Client<input name="c" placeholder="Organisation"></label>
+<label class="c3">Your name<input required name="n" autocomplete="name"></label>
+<label class="c3">Email<input required type="email" name="e" autocomplete="email"></label>
+<div class="c6"><span class="mono" style="color:var(--mute)">Scope — select all that apply</span>
+<div class="scope" id="scope"></div></div>
+<label class="c2">Target release<select name="d"><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Not sure yet</option></select></label>
+<label class="c2">Budget range<select name="b"><option>$25k–50k</option><option>$50k–120k</option><option>$120k+</option><option>Help me size it</option></select></label>
+<label class="c2">Existing system?<select name="x"><option>Starting fresh</option><option>Rebuilding</option><option>Extending</option></select></label>
+<label class="c6">Notes<textarea name="t" rows="3" placeholder="What should it do, and for whom?"></textarea></label>
+<div class="c6 tbfoot"><span class="mono" style="color:var(--mute)">Drawn by: you · Checked by: Cyclebyte · Scale 1:1</span><button class="btn red" type="submit">Issue for review →</button></div>
+<div class="stamp" id="stamp" aria-live="polite">Received<small>reply within one business day</small></div>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="ftb">
+<div><small>Studio</small><b style="font-stretch:125%;font-size:20px">Cyclebyte</b><br>Mobile · Web · PWA · Backend · Cloud · DevOps</div>
+<div><small>Contact</small>hello@cyclebyte.dev</div>
+<div><small>Code</small>github.com/cyclebyte</div>
+<div><small>Sheet</small>7 of 7 · rev. D</div>
+<div><small>Issued</small>© 2026</div>
+</div>
+</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* rulers + crosshair */
+$('#rTop').innerHTML='ABCDEFGHJKLM'.split('').map(c=>`<span>${c}</span>`).join('');
+$('#rSide').innerHTML='12345678'.split('').map(c=>`<span>${c}</span>`).join('');
+addEventListener('pointermove',e=>{$('#xhx').style.left=e.clientX+'px';$('#xhy').style.top=e.clientY+'px';
+$('#coord').textContent=`x ${String(Math.round(e.clientX)).padStart(4,'0')} · y ${String(Math.round(e.clientY+scrollY)).padStart(4,'0')}`});
+
+/* nav */
+$('#menuBtn').onclick=()=>{const o=$('#links').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)};
+$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+
+/* exploded assembly */
+const layers=[
+{n:'Interface',t:'React Native · Swift · Kotlin · React',d:'Screens people actually use: native-feeling mobile apps and fast, accessible web front-ends.'},
+{n:'Edge',t:'PWA shell · CDN · service worker',d:'Installable, offline-capable delivery with caching tuned per route.'},
+{n:'Services',t:'Node.js · Go · REST · GraphQL',d:'APIs designed contract-first, versioned, documented and load-tested.'},
+{n:'Data',t:'PostgreSQL · Redis · queues',d:'Schemas that survive year three: migrations, backups and audit trails built in.'},
+{n:'Platform',t:'AWS · Cloudflare · Terraform · Kubernetes',d:'Infrastructure as code, observable from day one, deployable on a Friday.'}];
+const A=$('#assy');
+const iso=(cx,cy,w)=>{const h=w/2;return [[cx,cy-h],[cx+w,cy],[cx,cy+h],[cx-w,cy]]};
+const pts=a=>a.map(p=>p.join(',')).join(' ');
+let html='';
+layers.forEach((l,i)=>{
+const cx=230,cy=120,w=170,t=14,P=iso(cx,cy,w),I=iso(cx,cy,w*.62);
+const side=`${P[3]} ${P[2]} ${P[1]} ${P[1][0]},${P[1][1]+t} ${P[2][0]},${P[2][1]+t} ${P[3][0]},${P[3][1]+t}`;
+html+=`<g class="plate" data-i="${i}" tabindex="0" role="button" aria-label="${l.n}">
+<polygon class="side" points="${side}"/><polygon points="${pts(P)}"/><polygon class="inner" points="${pts(I)}"/>
+${i===0?`<polygon class="inner" points="${pts(iso(cx-40,cy,36))}"/><polygon class="inner" points="${pts(iso(cx+44,cy,36))}"/>`:''}
+<path class="lead" d="M${cx+w*.5} ${cy} L${cx+w+40} ${cy-30} H560"/>
+<circle class="ball" cx="${cx+w+40}" cy="${cy-30}" r="11"/><text x="${cx+w+36}" y="${cy-26}" style="font-size:11px">${'ABCDE'[i]}</text>
+<text x="${cx+w+58}" y="${cy-38}" style="font:700 15px Archivo;font-stretch:115%">${l.n}</text>
+<text x="${cx+w+58}" y="${cy-16}" style="fill:var(--mute);font-size:11px">${l.t.split(' · ').slice(0,2).join(' · ')}</text></g>`});
+A.innerHTML=`<g id="axis"><path class="lead draw" style="--len:600" d="M230 40 V580" stroke-dasharray="4 6"/></g>`+html+
+`<text x="0" y="592" style="fill:var(--mute);font-size:11px">Fig. 1 — Exploded assembly, typical Cyclebyte commission. Scale 1:1.</text>`;
+const plates=$$('#assy .plate');
+const layout=k=>{plates.forEach((p,i)=>p.style.transform=`translateY(${40+i*(34+k*62)}px)`)};
+// reverse paint order: top plate drawn last
+plates.slice().reverse().forEach(p=>A.appendChild(p));
+layout(0);setTimeout(()=>layout(.55),300);
+const hot=i=>{plates.forEach(p=>p.classList.toggle('hot',+p.dataset.i===i));const l=layers[i];
+$('#callout').innerHTML=`<b>${'ABCDE'[i]} — ${l.n}.</b> ${l.d}<br><span class="mono" style="color:var(--mute)">${l.t}</span>`};
+plates.forEach(p=>{p.onmouseenter=p.onfocus=()=>hot(+p.dataset.i);p.onclick=()=>hot(+p.dataset.i)});
+addEventListener('scroll',()=>{const k=Math.min(1,.55+scrollY/900);if(scrollY<1400)layout(k)},{passive:true});
+
+/* parts */
+const parts=[
+{c:'CB-MA',n:'Mobile apps',d:'Native and cross-platform apps for iOS and Android, from first sketch to store review.',s:['Swift, Kotlin or React Native','Offline sync and push','App Store and Play release'],svg:'<rect x="122" y="8" width="56" height="104" rx="10"/><line x1="140" y1="16" x2="160" y2="16"/><circle cx="150" cy="102" r="4"/><line class="r" x1="100" y1="8" x2="100" y2="112"/><line class="r" x1="94" y1="8" x2="106" y2="8"/><line class="r" x1="94" y1="112" x2="106" y2="112"/><line class="r" x1="122" y1="118" x2="178" y2="118"/>'},
+{c:'CB-WS',n:'Websites',d:'Fast, accessible marketing sites and content platforms your team can edit without calling us.',s:['Next.js, Astro, headless CMS','WCAG 2.2 AA','Green Core Web Vitals'],svg:'<rect x="30.0" y="14" width="240.0" height="92"/><line x1="30.0" y1="30" x2="270.0" y2="30"/><rect x="48.0" y="42" width="102.0" height="40"/><line x1="168.0" y1="46" x2="252.0" y2="46"/><line x1="168.0" y1="58" x2="240.0" y2="58"/><line class="r" x1="168.0" y1="70" x2="216.0" y2="70"/>'},
+{c:'CB-PW',n:'Progressive web apps',d:'One codebase that installs like an app, works offline and updates without a store.',s:['Service worker strategy','Background sync','Install and push on web'],svg:'<rect x="42.0" y="20" width="132.0" height="80"/><rect x="186.0" y="34" width="72.0" height="66" rx="6"/><path class="r" d="M174.0 60 h12.0" /><circle class="r" cx="222.0" cy="22" r="8"/>'},
+{c:'CB-BE',n:'Backend & APIs',d:'Contract-first services with typed clients, queues, auth and the boring reliability work done properly.',s:['Node.js, Go, PostgreSQL','REST, GraphQL, webhooks','Load-tested to spec'],svg:'<rect x="30.0" y="18" width="66.0" height="30"/><rect x="30.0" y="72" width="66.0" height="30"/><rect x="126.0" y="45" width="60.0" height="30"/><ellipse cx="240.0" cy="34" rx="27.0" ry="8"/><path d="M213.0 34 v40 a27.0 8 0 0 0 54.0 0 v-40"/><path class="r" d="M96.0 33 L126.0 55 M96.0 87 L126.0 65 M186.0 60 L213.0 55"/>'},
+{c:'CB-CI',n:'Cloud infrastructure',d:'AWS, GCP or Cloudflare, written as Terraform, sized to your traffic and your budget.',s:['Infrastructure as code','Multi-region where it matters','Cost reports monthly'],svg:'<path d="M66.0 84 a18 18 0 0 1 4 -35 a28 28 0 0 1 52 -6 a20 20 0 0 1 14 41 z"/><rect class="r" x="108.0" y="58" width="30.0" height="14"/><rect class="r" x="150.0" y="58" width="30.0" height="14"/><rect class="r" x="192.0" y="58" width="30.0" height="14"/>'},
+{c:'CB-DO',n:'DevOps',d:'Pipelines that test, scan and ship every merge, with dashboards that show it working.',s:['GitHub Actions, ArgoCD','Zero-downtime deploys','OpenTelemetry and alerts'],svg:'<circle cx="102.0" cy="60" r="34"/><circle cx="198.0" cy="60" r="34"/><path class="r" d="M150.0 34 l8 -6 M150.0 86 l-8 6"/>'}];
+$('#partsGrid').innerHTML=parts.map(p=>`<article class="part reveal"><span class="code">${p.c}</span><svg viewBox="0 0 300 120" aria-hidden="true">${p.svg}</svg><h3>${p.n}</h3><p>${p.d}</p><ul>${p.s.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+const tol=[['< 200 ms','p95 API latency budget, tested before launch'],['99.95%','Availability target on managed hosting'],['AA','WCAG 2.2 accessibility on every interface'],['0 s','Planned downtime per deploy'],['100%','Merges reviewed by a second engineer'],['Weekly','Working builds in your hands']];
+$('#tolGrid').innerHTML=tol.map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+
+/* work sheets */
+const work=[
+{id:'tide',s:'Sheet W-1',n:'Tidewater',k:'Offline-first PWA for harbour pilots',b:'Pilots board ships with patchy signal and no time to wait. The old app lost entries the moment the network dropped.',a:'An installable PWA with a local-first data layer, conflict-free sync and a service worker that keeps every screen usable at sea.',st:['React','TypeScript','IndexedDB','Node.js','PostgreSQL','Cloudflare'],m:[['0','entries lost since launch'],['1.1 s','load on mid-range Android'],['3 wks','to first pilot field test']]},
+{id:'halo',s:'Sheet W-2',n:'Halo Clinic',k:'Telehealth app for a regional clinic group',b:'Patients juggled phone queues, paper forms and a video tool that failed on older phones.',a:'A React Native app with booking, intake forms and adaptive video, plus an admin web console for front-desk staff.',st:['React Native','Expo','Node.js','PostgreSQL','AWS','Twilio'],m:[['4.8','average store rating'],['−38%','phone queue time'],['2','platforms, one codebase']]},
+{id:'ledger',s:'Sheet W-3',n:'Ledgerline',k:'Payments API on Kubernetes',b:'A growing fintech outgrew a single server and a deploy script nobody wanted to run.',a:'A Go payments service with idempotent endpoints, autoscaling on Kubernetes, Terraform-managed AWS and full tracing.',st:['Go','PostgreSQL','Kafka','Kubernetes','Terraform','AWS'],m:[['42 ms','p95 latency'],['12×','peak traffic absorbed'],['30+','deploys a week']]}];
+let cur=0;
+const tabs=()=>{$('#sheetTabs').innerHTML=work.map((w,i)=>`<button role="tab" aria-selected="${i===cur}" class="${i===cur?'on':''}" data-i="${i}">${w.s}<b>${w.n}</b></button>`).join('');
+$$('#sheetTabs button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()})};
+const demoHTML={
+tide:`<div class="label"><span>Fig. W-1a · Live fragment: offline queue</span><span id="tq">synced</span></div><div class="stage"><div class="phone"><div class="scr" id="tscr"><b style="font-stretch:115%">Pilot log · MV Kestrel</b><span style="color:var(--mute)">Berth 4 → Outer anchorage</span><div id="tlist"></div><button class="btn" id="tadd" style="min-height:40px;font-size:13px;margin-top:auto">+ Log position</button></div></div></div><div style="margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="switch" id="tnet" aria-pressed="true"><i></i>Network</button><span class="mono" style="color:var(--mute)">Turn the network off, log positions, turn it back on.</span></div>`,
+halo:`<div class="label"><span>Fig. W-2a · Live fragment: booking flow</span><span id="hstep">screen 1 of 3</span></div><div class="stage"><div class="phone"><div class="scr" id="hscr"></div></div></div>`,
+ledger:`<div class="label"><span>Fig. W-3a · Live fragment: API console</span><span>sandbox</span></div><div class="stage"><div class="console"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><select id="ep" aria-label="Endpoint"><option>POST /v1/payments</option><option>GET /v1/payments/pay_8f2c</option><option>POST /v1/refunds</option></select><button class="btn red" id="send">Send</button></div><pre id="out">// Choose an endpoint and send a request.</pre><div class="label" style="margin:12px 0 0"><span>Pods (autoscaling)</span><span id="pc">3 running</span></div><div class="pods" id="pods"></div></div></div>`};
+const render=()=>{const w=work[cur];tabs();
+$('#sheet').innerHTML=`<div class="demo">${demoHTML[w.id]}</div><div class="brief"><span class="mono redline">${w.k}</span><h3 style="margin-top:10px">${w.n}</h3><dl><dt>Brief</dt><dd>${w.b}</dd><dt>Approach</dt><dd>${w.a}</dd><dt>Materials</dt><dd>${w.st.map(s=>`<span class="tag">${s}</span>`).join('')}</dd></dl><div class="meas">${w.m.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div></div>`;
+({tide:initTide,halo:initHalo,ledger:initLedger})[w.id]()};
+function initTide(){let on=true,n=3;const list=[['08:12','Berth 4 departed',1],['08:31','Fairway buoy 2',1],['08:47','Pilot station',1]];
+const draw=()=>{$('#tlist').innerHTML=list.slice(-6).map(r=>`<div class="row ${r[2]?'':'q'}"><span>${r[0]} ${r[1]}</span><span>${r[2]?'✓':'queued'}</span></div>`).join('');const q=list.filter(r=>!r[2]).length;$('#tq').textContent=q?`${q} queued offline`:'synced'};draw();
+$('#tadd').onclick=()=>{n++;const m=47+n*6;list.push([`0${8+Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`,['Channel marker','Anchorage approach','Tug made fast','Boarding complete'][n%4],on]);draw()};
+$('#tnet').onclick=e=>{on=!on;e.currentTarget.setAttribute('aria-pressed',on);if(on){list.forEach((r,i)=>{if(!r[2])setTimeout(()=>{r[2]=1;draw()},300+i*120)})}draw()}}
+function initHalo(){let s=0,slot='';const sc=[
+()=>`<b style="font-stretch:115%">Good morning, Ana</b><span style="color:var(--mute)">Who would you like to see?</span>${['General practice','Paediatrics','Dermatology'].map(x=>`<button class="row" data-go="1" style="background:none;color:inherit;font:inherit;cursor:pointer;text-align:left">${x}<span>→</span></button>`).join('')}`,
+()=>`<b style="font-stretch:115%">Choose a time</b><span style="color:var(--mute)">Tomorrow · video visit</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${['09:00','09:30','11:15','13:00','15:45','16:30'].map(t=>`<button class="row" data-slot="${t}" style="background:none;color:inherit;font:inherit;cursor:pointer;justify-content:center">${t}</button>`).join('')}</div>`,
+()=>`<div style="margin:auto;text-align:center"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="var(--red)" stroke-width="2"><circle cx="32" cy="32" r="28"/><path class="draw" style="--len:60" d="M20 33l8 8 16-18"/></svg><p style="margin:10px 0 4px;font-weight:700">Booked for ${slot}</p><span style="color:var(--mute)">We'll text a link 10 minutes before.</span><br><button class="btn" data-go="0" style="min-height:38px;margin-top:14px;font-size:13px">Start over</button></div>`];
+const draw=()=>{$('#hscr').innerHTML=sc[s]();$('#hstep').textContent=`screen ${s+1} of 3`;
+$$('#hscr [data-go]').forEach(b=>b.onclick=()=>{s=+b.dataset.go;draw()});$$('#hscr [data-slot]').forEach(b=>b.onclick=()=>{slot=b.dataset.slot;s=2;draw()})};draw()}
+function initLedger(){let pods=3;const pd=()=>{$('#pods').innerHTML=Array.from({length:pods},(_,i)=>`<i class="${i<pods-2?'busy':''}"></i>`).join('');$('#pc').textContent=pods+' running'};pd();
+const res={'POST /v1/payments':{id:'pay_8f2c',status:'succeeded',amount:4200,currency:'usd',idempotency_key:'ik_3e1a…'},'GET /v1/payments/pay_8f2c':{id:'pay_8f2c',status:'succeeded',amount:4200,captured_at:'2026-12-11T09:14:22Z'},'POST /v1/refunds':{id:'re_51d0',payment:'pay_8f2c',status:'pending',amount:1200}};
+$('#send').onclick=()=>{const k=$('#ep').value,ms=28+Math.round(Math.random()*24);$('#out').textContent=`→ ${k}\n  …`;pods=Math.min(9,pods+1);pd();
+setTimeout(()=>{$('#out').textContent=`→ ${k}\n← 200 OK · ${ms} ms · trace 7f3a…\n\n${JSON.stringify(res[k],null,2)}`},ms*6);setTimeout(()=>{pods=Math.max(3,pods-1);pd()},2600)}}
+render();
+
+/* experience BOM */
+const kit=[
+{k:'core',n:'Your software',q:'1',p:'Quoted per project',d:'The app, site, PWA or platform you commissioned.',x:280,y:235,w:170,h:70,inc:1},
+{k:'portal',n:'Progress portal',q:'1',p:'Included',d:'Live milestones, builds and weekly reports.',x:80,y:70,w:150,h:58,inc:1},
+{k:'issues',n:'Issue tracker',q:'1',p:'Included',d:'Bugs, feedback and feature requests in one place.',x:280,y:40,w:150,h:58,inc:1},
+{k:'docs',n:'Docs & tutorials site',q:'1',p:'Included',d:'A dedicated site that teaches your users and team.',x:480,y:70,w:150,h:58,inc:1},
+{k:'analytics',n:'Analytics dashboards',q:'opt.',p:'from $290 / mo',v:290,d:'Custom dashboards. Free interactive preview below.',x:80,y:400,w:150,h:58},
+{k:'cloud',n:'Hosting & infrastructure',q:'opt.',p:'from $450 / mo',v:450,d:'We run it on AWS, GCP or Cloudflare for you.',x:280,y:430,w:150,h:58},
+{k:'care',n:'Maintenance & monitoring',q:'opt.',p:'from $680 / mo',v:680,d:'Updates, 24/7 monitoring, response SLAs.',x:480,y:400,w:150,h:58}];
+const on={analytics:true,cloud:false,care:false};let sel='portal';
+const K=$('#kit');
+const drawKit=()=>{const c=kit[0];
+K.innerHTML=`<defs><marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="var(--ink)"/></marker></defs>`+
+kit.slice(1).map(m=>`<path class="wire ${m.inc?'':'opt'} ${on[m.k]?'on':''}" marker-end="url(#dot)" d="M${m.x} ${m.y<c.y?m.y+m.h/2:m.y-m.h/2} C${m.x} ${c.y}, ${c.x} ${m.y}, ${c.x+(m.x-c.x)*.25} ${m.y<c.y?c.y-c.h/2:c.y+c.h/2}"/>`).join('')+
+kit.map(m=>`<g class="mod ${m.k==='core'?'core':''} ${m.inc?'':'opt'} ${on[m.k]?'on':''} ${sel===m.k?'sel':''}" data-k="${m.k}" tabindex="0" role="button" aria-label="${m.n}"><rect x="${m.x-m.w/2}" y="${m.y-m.h/2}" width="${m.w}" height="${m.h}"/><text class="t" x="${m.x}" y="${m.y-2}" text-anchor="middle">${m.n.replace(' & tutorials','').replace(' & infrastructure','').replace(' & monitoring','')}</text><text x="${m.x}" y="${m.y+17}" text-anchor="middle" style="fill:${m.k==='core'?'var(--bg)':m.inc?'var(--mute)':'var(--red)'};font-size:11px">${m.inc?(m.k==='core'?'commissioned':'included'):(on[m.k]?'attached':'optional')}</text></g>`).join('')+
+`<text x="10" y="468" style="font-size:11px;fill:var(--mute)">Fig. 4 — Assembly. Solid: included. Dashed: optional.</text>`;
+$$('#kit .mod').forEach(g=>{g.onclick=()=>pick(g.dataset.k);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.k)}}});
+$('#bomT tbody').innerHTML=kit.map(m=>`<tr data-k="${m.k}" class="${on[m.k]?'on':''} ${sel===m.k?'sel':''}"><td><span class="chk ${m.inc?'lock':''}">${m.inc?'✓':on[m.k]?'✓':''}</span></td><td><b>${m.n}</b><small>${m.d}</small></td><td class="mono">${m.q}</td><td>${m.inc?(m.k==='core'?'<span class="mono">quoted</span>':'<b>$0</b>'):m.p}</td></tr>`).join('');
+$$('#bomT tbody tr').forEach(r=>r.onclick=()=>pick(r.dataset.k,true));
+$('#total').textContent='$'+kit.filter(m=>on[m.k]).reduce((a,m)=>a+m.v,0).toLocaleString()+' / mo';
+drawDetail()};
+const pick=(k,toggle)=>{const m=kit.find(x=>x.k===k);if(!m.inc&&(toggle||sel===k))on[k]=!on[k];sel=k;drawKit()};
+let range=30;
+const drawDetail=()=>{const m=kit.find(x=>x.k===sel);let b='';
+if(sel==='core')b=`<p style="margin:0 0 10px">Whatever you commissioned sits at the centre. Every other module plugs into its repo, its pipeline and its users.</p><div class="mini">${['iOS & Android apps','Web app & admin console','API & database','CI/CD pipeline'].map(x=>`<div class="ms d"><i></i><span>${x}</span><span class="mono">yours</span></div>`).join('')}</div>`;
+if(sel==='portal')b=`<div style="display:flex;justify-content:space-between"><b>Halo Clinic · v1.0</b><span class="mono redline">week 7 of 12</span></div><div class="prog"><i style="width:58%"></i></div><div class="mini">${[['d','Discovery & architecture','approved'],['d','Design system & screens','approved'],['d','Booking flow — build 14','on TestFlight'],['n','Video visits','in progress'],['','Admin console','week 10'],['','Store submission','week 12']].map(r=>`<div class="ms ${r[0]}"><i></i><span>${r[1]}</span><span class="mono" style="color:var(--mute)">${r[2]}</span></div>`).join('')}</div>`;
+if(sel==='issues')b=`<div class="kan">${[['Reported',[['Calendar skips DST','bug · iOS'],['Dark mode for forms','feature']]],['In progress',[['Reschedule from push','feature · #212']]],['Shipped',[['Faster intake upload','build 14'],['Typo on consent','bug']]]].map(c=>`<div><b>${c[0]}</b>${c[1].map(i=>`<p>${i[0]}<em>${i[1]}</em></p>`).join('')}</div>`).join('')}</div>`;
+if(sel==='docs')b=`<div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;font-size:14px"><div class="mono" style="line-height:2;color:var(--mute)">Getting started<br><span style="color:var(--ink)">› Booking a visit</span><br>Video troubleshooting<br>Admin console<br>API reference<br>Release notes</div><div><b style="font-stretch:115%;font-size:17px">Booking a visit</b><p style="color:var(--mute);margin:6px 0 10px">Patients can book from the home screen in three taps. This guide covers specialties, time zones and what front-desk staff see.</p><div class="row" style="font-size:13px"><span>▶ 90-second walkthrough</span><span class="mono">video</span></div></div></div>`;
+if(sel==='analytics')b=`<div class="ranges">${[7,30,90].map(r=>`<button class="${r===range?'on':''}" data-r="${r}">${r} days</button>`).join('')}<span class="mono" style="margin-left:auto;color:var(--red)">free preview</span></div><canvas id="chart"></canvas><div class="meas" id="kpi"></div>`;
+if(sel==='cloud')b=`<div class="mini">${[['us-east-1','api · 4 pods','healthy'],['eu-west-1','api · 2 pods','healthy'],['edge','212 PoPs','cached 94%'],['postgres','primary + replica','backup 02:00']].map(r=>`<div class="ms d"><i></i><span><b>${r[0]}</b> <span style="color:var(--mute)">${r[1]}</span></span><span class="mono">${r[2]}</span></div>`).join('')}</div><p class="note">Terraform in your repo. Leave any time with everything you need.</p>`;
+if(sel==='care')b=`<div class="mini">${[['Dependency updates','weekly'],['Security patches','within 48 h'],['Uptime & error monitoring','24/7'],['Incident response','within 1 h'],['Quarterly health review','included']].map(r=>`<div class="ms d"><i></i><span>${r[0]}</span><span class="mono">${r[1]}</span></div>`).join('')}</div>`;
+$('#detail').innerHTML=`<div class="bar"><span>Detail · ${m.n}</span><span>${m.inc?'included':on[m.k]?'attached':'optional'}</span></div><div class="body">${b}</div>`;
+if(sel==='analytics'){$$('.ranges button').forEach(x=>x.onclick=()=>{range=+x.dataset.r;drawDetail()});chart()}};
+const chart=()=>{const cv=$('#chart'),r=devicePixelRatio||1,W=cv.clientWidth,H=150;cv.width=W*r;cv.height=H*r;const c=cv.getContext('2d');c.scale(r,r);
+let seed=range;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const d=Array.from({length:range},(_,i)=>800+i*(1200/range)*3+Math.sin(i/3)*180+rnd()*260);const mx=Math.max(...d)*1.1;
+c.strokeStyle='rgba(232,240,255,.12)';for(let y=0;y<4;y++){c.beginPath();c.moveTo(0,y*H/4+.5);c.lineTo(W,y*H/4+.5);c.stroke()}
+c.beginPath();d.forEach((v,i)=>{const x=i/(d.length-1)*W,y=H-v/mx*H;i?c.lineTo(x,y):c.moveTo(x,y)});c.strokeStyle='#ff6b7f';c.lineWidth=2;c.stroke();
+c.lineTo(W,H);c.lineTo(0,H);c.fillStyle='rgba(255,107,127,.12)';c.fill();
+const sum=d.reduce((a,b)=>a+b,0);$('#kpi').innerHTML=[[Math.round(sum).toLocaleString(),'sessions'],[(3.1+range/100).toFixed(1)+'%','conversion'],[Math.round(d.at(-1)/d[0]*100-100)+'%','growth']].map(k=>`<div><b style="font-size:22px">${k[0]}</b><span>${k[1]}</span></div>`).join('')};
+addEventListener('resize',()=>{if(sel==='analytics')chart()});
+drawKit();
+
+/* process */
+const st=[
+{n:'Survey',w:'week 0–1',r:['Stakeholder interviews and user research','Architecture sketch and risks list','Fixed-price proposal for the first release'],e:'Your progress portal opens on day one with the plan inside.'},
+{n:'Draft',w:'week 1–3',r:['Clickable prototype on your own phone','Design system in Figma and code','API contracts reviewed with you'],e:'Feedback goes straight into your issue tracker, threaded on each screen.'},
+{n:'Build',w:'week 3–10',r:['A working build every Friday','Demo call, recording and notes','Infrastructure provisioned as code'],e:'Every build appears in the portal with release notes and a test link.'},
+{n:'Verify',w:'continuous',r:['Automated tests on every merge','Accessibility and performance audits','Load tests against agreed budgets'],e:'Bugs you find are triaged in the tracker within one business day.'},
+{n:'Ship',w:'release',r:['Store submission or production cut-over','Runbooks and on-call handover','Launch-day monitoring'],e:'Your docs site goes live with tutorials for users and admins.'},
+{n:'Operate',w:'ongoing',r:['Monitoring, patches and updates','Analytics on real usage','Roadmap for revision B'],e:'Optional: analytics dashboards, managed hosting and care plans.'}];
+let si=2;
+const drawFlow=()=>{$('#flow').innerHTML=st.map((s,i)=>`<button class="st ${i===si?'on':''}" data-i="${i}"><i>${String.fromCharCode(65+i)}</i><b>${s.n}</b><span>${s.w}</span></button>`).join('');
+$$('.st').forEach(b=>b.onclick=()=>{si=+b.dataset.i;drawFlow()});const s=st[si];
+$('#stdetail').innerHTML=`<div><span class="mono redline">Station ${String.fromCharCode(65+si)} · ${s.w}</span><h3 style="font-size:28px;font-stretch:125%;margin:8px 0 14px">${s.n}</h3><ul>${s.r.map(x=>`<li>${x}</li>`).join('')}</ul></div><div style="border-left:1px solid var(--ln);padding-left:28px"><span class="mono" style="color:var(--mute)">The Cyclebyte Experience at this station</span><p style="font-size:19px;font-stretch:105%;margin:10px 0 0">${s.e}</p></div>`};drawFlow();
+const mat=[['Mobile','React Native, Swift, Kotlin','Expo, Flutter','Native feel without double the budget'],['Web','React, Next.js, TypeScript','Astro, Svelte, Remix','Fast pages, typed end to end'],['Backend','Node.js, Go, PostgreSQL','Python, Redis, Kafka','Boring, proven, observable'],['Cloud','AWS, Cloudflare, Terraform','GCP, Azure, Fly.io','Infrastructure you can read and diff'],['DevOps','GitHub Actions, Docker, Kubernetes','ArgoCD, Grafana, OpenTelemetry','Ship daily without fear']];
+$('#matT').innerHTML=mat.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+/* studio */
+const notes=[['Dimensions are in outcomes, not hours.','We agree what the software must do and how we will measure it before we agree a timeline.'],['Do not scale from screenshots.','You see working software every week, on your own devices.'],['The client holds the original.','Code, infrastructure, designs and credentials live in your accounts.'],['Tolerances are written down.','Performance, accessibility and uptime targets are in the contract, and tested.'],['Every drawing has documentation.','If it isn’t documented for your users and your next developer, it isn’t done.'],['Revisions are expected.','Software is a loop. We plan for revision B on the day we ship revision A.']];
+$('#notes').innerHTML=notes.map(n=>`<li><span><b>${n[0]}</b><span>${n[1]}</span></span></li>`).join('');
+let sd=7;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;
+$('#heat').innerHTML=Array.from({length:7*40},(_,i)=>{const v=rr()*(i%7>4?.5:1);return `<i class="${v>.93?'l4':v>.7?'l3':v>.45?'l2':v>.2?'l1':''}"></i>`}).join('');
+$('#heat').style.gridTemplateColumns='repeat(40,1fr)';
+$('#repos').innerHTML=[['cyclebyte/portal-kit','The progress portal every client gets, open source.','TypeScript'],['cyclebyte/offline-queue','Durable action queue for React Native and PWAs.','TypeScript'],['cyclebyte/terraform-modules','Opinionated, audited modules for AWS and Cloudflare.','HCL']].map(r=>`<div class="repo"><b>${r[0]}</b><span class="mono" style="grid-column:auto;color:var(--red)">${r[2]}</span><span>${r[1]}</span></div>`).join('')+`<p class="sample" style="margin:6px 0 0">Repository activity shown is sample data.</p>`;
+
+/* contact */
+$('#scope').innerHTML=['Mobile app','Website','PWA','Backend / API','Cloud infrastructure','DevOps','Analytics','Not sure'].map(s=>`<label><input type="checkbox" name="s" value="${s}"><span>${s}</span></label>`).join('');
+$('#tb').onsubmit=e=>{e.preventDefault();$('#stamp').classList.add('on');setTimeout(()=>$('#stamp').classList.remove('on'),4200)};
+
+/* reveal + nav state */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+const navIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)$$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section[id]').forEach(s=>navIO.observe(s));
+}
+</script>
+</body>
+</html>
