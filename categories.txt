@@ -13,6 +13,7 @@ Brands & Shops: soundings, afterburn, velocita_open_road, softwax-scratch, moon-
 Travel [travel, trip, hotel]:
 Portfolio [portfolio, resume, cv]:
 Food & Health [food, health, dental, wellness, nutrition]: daymark-preview
+Productivity [productivity, tool, tools, app]:
 Fitness [fitness, gym, workout]: daymark-preview
 Playful: moon-laundry, rain-please, paper-weather, tessera, softwax-scratch
 Games: train-shift, night-relay-azure, channel-404-impossible-broadcast, rain-please
