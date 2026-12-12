@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
 # Usage: ./update add neon
+# Screenshots new or changed designs (needs Node 20+ and Playwright), then commits and pushes.
 set -e
 cd "$(dirname "$0")"
+NODE20="$HOME/.nvm/versions/node/v20.19.2/bin"
+[ -d "$NODE20" ] && export PATH="$NODE20:$PATH"
+node scripts/build-manifest.mjs >/dev/null
+[ -d node_modules/playwright ] || npm i --no-save --no-package-lock playwright@1 >/dev/null
+node scripts/screenshots.mjs || echo "Screenshots skipped; tiles without one show their name."
 git add -A && git commit -m "${*:-Update designs}" && git push

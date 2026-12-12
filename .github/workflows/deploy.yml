@@ -29,35 +29,10 @@ jobs:
       - name: Build designs.json
         run: node scripts/build-manifest.mjs
 
-      # Tiles on the homepage show a screenshot of each design, taken here.
-      - name: Install Playwright
-        run: npm install --no-save --no-package-lock playwright@1
-
-      - name: Cache browser
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('node_modules/playwright/package.json') }}
-
-      - name: Install browser
-        run: npx playwright install --with-deps chromium
-
-      # Keep screenshots between deploys so only new or changed designs are shot again.
-      - name: Restore screenshots
-        uses: actions/cache/restore@v4
-        with:
-          path: thumbs
-          key: thumbs-${{ github.run_id }}
-          restore-keys: thumbs-
-
-      - name: Take screenshots
-        run: node scripts/screenshots.mjs
-
-      - name: Save screenshots
-        uses: actions/cache/save@v4
-        with:
-          path: thumbs
-          key: thumbs-${{ github.run_id }}
+      # Screenshots (thumbs/) are taken on your Mac by ./update and committed;
+      # this only records them in designs.json.
+      - name: Attach screenshots
+        run: node -e 'const fs=require("fs"),c=require("crypto");const d=JSON.parse(fs.readFileSync("designs.json"));for(const x of d){const f="thumbs/"+x.slug+".webp";if(fs.existsSync(f))x.thumb=f+"?v="+c.createHash("sha1").update(fs.readFileSync(f)).digest("hex").slice(0,8)}fs.writeFileSync("designs.json",JSON.stringify(d,null,2))'
 
       # Copy just the site into _site. Designs may carry their own
       # staticwebapp.config.json for standalone hosting; leave those out so the

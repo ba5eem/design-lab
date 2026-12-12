@@ -6,5 +6,9 @@
   "night-relay-azure": {
     "name": "Night Relay",
     "tagline": "A signal-routing experiment"
+  },
+  "night-shift-0617": {
+    "shotReady": "#load.done",
+    "shotWait": 2000
   }
 }

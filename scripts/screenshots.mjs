@@ -95,7 +95,10 @@ async function shoot(d, timeout = 30000) {
       .catch(async () => { await page.waitForLoadState("domcontentloaded").catch(() => {}); });
     await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
     await page.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
-    await page.waitForTimeout(SETTLE_MS);
+    // A design can ask, in designs.config.json, to wait for something to appear before the
+    // shot ("shotReady": a CSS selector) and/or for longer ("shotWait": milliseconds).
+    if (d.shotReady) await page.waitForSelector(d.shotReady, { state: "attached", timeout: 90000 }).catch(() => {});
+    await page.waitForTimeout(d.shotWait ?? SETTLE_MS);
     // Freeze animation loops so the page is idle for the shot. Busy canvas/WebGL loops
     // can otherwise keep the renderer too busy to take a screenshot on slow machines.
     await page.evaluate(() => { window.requestAnimationFrame = () => 0; }).catch(() => {});
