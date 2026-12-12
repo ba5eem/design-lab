@@ -10,6 +10,7 @@
 # Lines starting with # are ignored.
 
 Brands & Shops: soundings, afterburn, velocita_open_road, softwax-scratch, moon-laundry, weather-loom-masterclass, byteform-azure
+Travel [travel, trip, hotel]:
 Food & Health [food, health, dental, wellness, nutrition]: daymark-preview
 Fitness [fitness, gym, workout]: daymark-preview
 Playful: moon-laundry, rain-please, paper-weather, tessera, softwax-scratch

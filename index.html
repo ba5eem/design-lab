@@ -117,6 +117,15 @@
   .tab[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
   .tab .h { color: var(--accent); }
   .look.filtered-out { display: none; }
+  body.filter-all .rack .look.is-featured { display: none; }
+  body:not(.filter-all) .featured { display: none; }
+  .featured { padding: 2.4vw 0 2.8vw; border-bottom: 1px solid var(--hair); }
+  .featured-row { display: grid; grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr)); gap: 1.4vw; }
+  .feat .cat { display: block; margin-bottom: 10px; color: var(--accent); }
+  .feat .look-name { font-size: clamp(18px, 1.5vw, 24px); margin-top: 10px; }
+  @media (max-width: 1100px) {
+    .featured-row { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 42%; overflow-x: auto; scrollbar-width: none; }
+  }
   .no-favs { display: none; padding: 10vh 0 12vh; text-align: center; }
   body.show-favs.no-favs-yet .no-favs { display: block; }
   @media (max-width: 860px) {
@@ -293,6 +302,7 @@ function applyFilter() {
     el.classList.toggle("filtered-out", !matches(d));
   });
   document.body.classList.toggle("show-favs", filter === "favorites");
+  document.body.classList.toggle("filter-all", filter === "all");
 }
 function setTab(tab, { push = true } = {}) {
   const known = tab === "all" || tab === "favorites" || categories.some((c) => c.slug === tab);
@@ -315,6 +325,7 @@ const looks = document.getElementById("looks");
 const stage = document.getElementById("stage");
 let designs = [];
 let categories = [];
+let featured = [];
 
 const pad = (n) => String(n).padStart(2, "0");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -375,7 +386,19 @@ function renderIndex() {
   document.getElementById("issue").textContent = season();
   document.getElementById("looks-count").textContent = `${designs.length} Looks`;
   if (!designs.length) { looks.innerHTML = `<p class="empty">The collection is being prepared.</p>`; return; }
-  looks.innerHTML = `<div class="rack">${designs.map((d, i) => lookHTML(d, i)).join("")}</div>`;
+  const feat = featured.map((f) => {
+    const i = designs.findIndex((d) => d.slug === f.slug), d = designs[i];
+    const style = d.theme ? `style="--bg:${esc(d.theme)};--fg:${fgFor(d.theme)}"` : "";
+    return `<div class="feat"><span class="cat caps">${esc(f.label)}</span>
+      <a class="look-link" href="#${encodeURIComponent(d.slug)}" aria-label="View ${esc(d.name)}">
+        <div class="frame" data-i="${i}" ${style}><div class="placeholder">${esc(d.name)}</div>
+        ${d.thumb ? `<img class="shot" src="${esc(d.thumb)}" alt="" decoding="async" width="640" height="640" onload="this.classList.add('ready')" onerror="this.remove()">` : ""}</div></a>
+      <h3 class="look-name"><a href="#${encodeURIComponent(d.slug)}">${esc(d.name)}</a></h3></div>`;
+  }).join("");
+  looks.innerHTML = (feat ? `<section class="featured" aria-label="Featured"><div class="featured-row" style="--n:${featured.length}">${feat}</div></section>` : "")
+    + `<div class="rack">${designs.map((d, i) => lookHTML(d, i)).join("")}</div>`;
+  const fs = new Set(featured.map((f) => f.slug));
+  looks.querySelectorAll(".rack .look").forEach((el) => el.classList.toggle("is-featured", fs.has(el.dataset.slug)));
   looks.querySelectorAll(".frame").forEach((f) => ro.observe(f));
   syncFavs();
 }
@@ -516,9 +539,10 @@ window.addEventListener("hashchange", route);
 window.addEventListener("popstate", route);
 
 const getJSON = (url) => fetch(url, { cache: "no-cache" }).then((r) => r.ok ? r.json() : Promise.reject(r.status));
-Promise.all([getJSON("designs.json"), getJSON("categories.json").catch(() => [])])
-  .then(([list, cats]) => {
+Promise.all([getJSON("designs.json"), getJSON("categories.json").catch(() => []), getJSON("featured.json").catch(() => [])])
+  .then(([list, cats, feat]) => {
     designs = list;
+    featured = feat.filter((f) => designs.some((d) => d.slug === f.slug));
     categories = cats.filter((c) => designs.some((d) => (d.categories || []).includes(c.slug)));
     renderTabs();
     renderIndex();

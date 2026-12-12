@@ -101,6 +101,22 @@ if (existsSync(catFile)) {
     }
   }
 }
+// featured.txt: "Category: design" per line → the featured row, in that order.
+const featured = [];
+const featFile = join(root, "featured.txt");
+if (existsSync(featFile)) {
+  for (const raw of readFileSync(featFile, "utf8").split("\n")) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#") || !line.includes(":")) continue;
+    const [catName, des] = line.split(":").map((x) => x.trim());
+    const slug = des.replace(/\/$/, "").replace(/\.html$/, "");
+    const cat = categories.find((c) => c.name.toLowerCase() === catName.toLowerCase())
+      ?? categories.find((c) => c.name.toLowerCase().startsWith(catName.toLowerCase().replace(/s$/, "")));
+    if (!designs.some((d) => d.slug === slug)) { console.warn(`featured.txt: no design called "${slug}"`); continue; }
+    featured.push({ category: cat?.slug ?? "", label: cat?.name ?? catName, slug });
+  }
+}
+writeFileSync(join(root, "featured.json"), JSON.stringify(featured, null, 2) + "\n");
 writeFileSync(join(root, "categories.json"), JSON.stringify(categories, null, 2) + "\n");
 console.log(`categories.json: ${categories.length} categories`);
 writeFileSync(join(root, "designs.json"), JSON.stringify(designs, null, 2) + "\n");

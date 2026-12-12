@@ -1,0 +1,12 @@
+# The featured row at the top of the site: one design per category, left to right.
+# Format:   Category: design      (category as in categories.txt, design = file or folder name)
+# Featured designs show only in this row on "All"; the grid below has the rest.
+
+Travel: slowline-travel
+Brands & Shops: blueprint-brand
+Food & Health: sunny-health
+Fitness: bounce-fitness
+Playful: softwax-scratch
+Games: train-shift
+Experimental: night-shift-0617
+Storytelling: afterburn
