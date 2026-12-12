@@ -259,7 +259,13 @@
 
 <script>
 // ---- Contact: where "I want a site like this" sends people. ----
-const CONTACT_URL = "https://www.linkedin.com/in/ba5eem/";
+const CONTACT_EMAIL = "hello@cyclebyte.dev";
+function mailFor(d) {
+  const base = location.origin + location.pathname;
+  const subject = d ? `I want a site like ${d.name}` : "A site for me";
+  const body = d ? `Hi,\n\nI'd like a site like this one:\n${base}#${d.slug}\n\nChanges I'd want:\n\n` : "Hi,\n\nI'd like a site.\n\n";
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 // ---- Favorites: kept only in this visitor's browser. ----
 const FAV_KEY = "cyclebyte-design-lab:favorites";
@@ -356,7 +362,7 @@ function lookHTML(d, i) {
         <span class="view-tag caps">Step inside</span>
       </div>
     </a>`;
-  const cta = `<a class="cta caps" href="${CONTACT_URL}" target="_blank" rel="noopener">I want a site like this <span aria-hidden="true">→</span></a>`;
+  const cta = `<a class="cta caps" href="${esc(mailFor(d))}">I want a site like this <span aria-hidden="true">→</span></a>`;
   return `
     <article class="look" data-slug="${esc(d.slug)}" data-name="${esc(d.name)}">
       <div class="tile">
@@ -524,8 +530,12 @@ document.addEventListener("keydown", (e) => {
 
 for (const id of ["footer-cta", "vwant"]) {
   const a = document.getElementById(id);
-  a.href = CONTACT_URL; a.target = "_blank"; a.rel = "noopener";
+  a.href = mailFor(null); a.removeAttribute("target");
 }
+document.getElementById("vwant").addEventListener("click", e => {
+  const d = designs.find(x => x.slug === currentSlug());
+  e.currentTarget.href = mailFor(d);
+});
 
 document.getElementById("vfav").innerHTML = HEART + `<span class="label">Save</span>`;
 // Keep tabs in sync if favorites change in another tab of the same browser.
