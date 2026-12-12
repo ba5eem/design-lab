@@ -2,10 +2,13 @@
 # Format:   Category name: design, design, design
 # Use the file or folder names (".html" optional). A design can be in more than one category.
 # Every design always shows under "All", even if it isn't in any category here.
+# A category with no designs yet stays hidden until you add one.
 # Lines starting with # are ignored.
 
 Brands & Shops: soundings, afterburn, velocita_open_road, softwax-scratch, moon-laundry, weather-loom-masterclass, byteform-azure
+Food & Health: daymark-preview
+Fitness:
 Playful: moon-laundry, rain-please, paper-weather, tessera, softwax-scratch
 Games: train-shift, night-relay-azure, channel-404-impossible-broadcast, rain-please
-Experimental: afterimage, interval, silt, tessera, byteform-azure, channel-404-impossible-broadcast, what-if
-Storytelling: the-last-crossing, fragments, what-if, afterburn, velocita_open_road
+Experimental: night-shift-0617, afterimage, interval, silt, tessera, byteform-azure, channel-404-impossible-broadcast, what-if
+Storytelling: night-shift-0617, the-last-crossing, fragments, what-if, afterburn, velocita_open_road
