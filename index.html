@@ -28,25 +28,26 @@
   body { background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+  p { text-wrap: pretty; }
   ::selection { background: var(--ink); color: var(--paper); }
 
   .caps { font: 500 11px/1.2 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
 
   /* ---------- masthead ---------- */
   .topline {
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
     padding: 18px 3.2vw; border-bottom: 1px solid var(--hair);
   }
   .topline > :last-child { text-align: right; }
   .wordmark {
-    margin: 0; padding: 2.6vw 2vw 0; text-align: center; white-space: nowrap;
+    margin: 0; padding: 1.8vw 2vw 0; text-align: center; white-space: nowrap;
     font: 400 clamp(44px, 7.4vw, 120px)/.9 var(--serif); font-optical-sizing: auto;
     letter-spacing: -0.045em; text-transform: uppercase;
   }
   .wordmark em { font-style: italic; font-weight: 400; letter-spacing: -0.06em; text-transform: none; }
   .dek {
     display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 3vw; align-items: end;
-    margin-top: 2vw; padding: 18px 3.2vw 20px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+    margin-top: 1.4vw; padding: 14px 3.2vw 14px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
   }
   .dek p { margin: 0; text-align: center; font: italic 400 clamp(18px, 1.7vw, 24px)/1.35 var(--serif); }
   .dek > :last-child { text-align: right; }
@@ -77,9 +78,11 @@
   .frame img.shot.ready { opacity: 1; }
   .frame:has(img.shot.ready) .placeholder, .frame:has(iframe.ready) .placeholder { visibility: hidden; }
   .placeholder {
-    position: absolute; inset: 0; display: grid; place-items: center;
-    font: italic 400 clamp(28px, 4vw, 56px)/1 var(--serif); color: var(--fg, #0008);
+    position: absolute; inset: 0; display: grid; place-items: center; padding: 8%; text-align: center;
+    font: italic 400 clamp(16px, 2vw, 32px)/1.05 var(--serif); color: var(--fg, #0009); overflow-wrap: anywhere;
   }
+  .frame:not(:has(img.shot.ready)):not(:has(iframe.ready)) { animation: breathe 1.6s ease-in-out infinite alternate; }
+  @keyframes breathe { from { filter: brightness(1); } to { filter: brightness(.94); } }
   .view-tag {
     position: absolute; z-index: 2; left: 50%; bottom: 18px; translate: -50% 8px; opacity: 0;
     background: var(--paper); color: var(--ink); padding: 10px 16px; transition: opacity .3s, translate .3s;
@@ -96,7 +99,7 @@
   .cta:hover, .cta:focus-visible { gap: 18px; color: var(--accent); border-color: var(--accent); outline: none; }
 
   /* the looks, in a grid of square tiles */
-  .rack { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); grid-auto-flow: row dense; column-gap: 2vw; padding-top: 1vw; }
+  .rack { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); column-gap: 2vw; padding-top: 1vw; }
   .rack .look { padding: 2.4vw 0 2.8vw; border-bottom: 1px solid var(--soft); }
   .rack .meta { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 6px 20px; margin-top: 16px; }
   .rack .look-name { grid-column: 1; }
@@ -125,21 +128,27 @@
     mask-image: linear-gradient(90deg, transparent, #000 3.2vw, #000 calc(100% - 3.2vw), transparent);
   }
   .tabs::-webkit-scrollbar { display: none; }
-  .tabs .tab { font-size: 12px; white-space: nowrap; }
+  .tabs .tab { font-size: 13px; white-space: nowrap; }
   .tabs .sep { width: 1px; align-self: stretch; background: var(--soft); margin: 4px 0; }
   .tab { padding: 6px 0; color: var(--muted); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
   .tab:hover { color: var(--ink); }
-  .tab[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
+  .tab[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
   .tab .h { color: var(--accent); }
   .look.filtered-out { display: none; }
   body.filter-all .rack .look.is-featured { display: none; }
   body:not(.filter-all) .featured { display: none; }
   .featured { padding: 2.4vw 0 2.8vw; border-bottom: 1px solid var(--hair); }
-  .featured-row { display: grid; grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr)); gap: 1.4vw; }
+  .featured-row {
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 1.4vw) / 4); gap: 1.4vw;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 4vw), transparent);
+  }
+  .featured-row::-webkit-scrollbar { display: none; }
+  .feat { scroll-snap-align: start; }
   .feat .cat { display: block; margin-bottom: 10px; color: var(--accent); }
-  .feat .look-name { font-size: clamp(18px, 1.5vw, 24px); margin-top: 10px; }
+  .feat .look-name { font-size: clamp(22px, 2vw, 32px); margin-top: 12px; }
   @media (max-width: 1100px) {
-    .featured-row { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 42%; overflow-x: auto; scrollbar-width: none; }
+    .featured-row { grid-auto-columns: 42%; }
   }
   .no-favs { display: none; padding: 10vh 0 12vh; text-align: center; }
   body.show-favs.no-favs-yet .no-favs { display: block; }
@@ -164,13 +173,28 @@
   .heart.pop svg { animation: pop .35s cubic-bezier(.3,1.6,.5,1); }
   @keyframes pop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
   @media (hover: hover) {
-    .tile .heart:not([aria-pressed="true"]) { opacity: 0; }
+    .tile .heart:not([aria-pressed="true"]) { opacity: .5; }
     .tile:hover .heart, .tile .heart:focus-visible { opacity: 1; }
+  }
+  @media (hover: none) {
+    .tile .heart { top: 4px; right: 4px; width: 36px; height: 36px; background: none; box-shadow: none; color: #fff; }
+    .tile .heart svg { width: 20px; height: 20px; filter: drop-shadow(0 0 2px #0009); }
   }
   .bar .btn.fav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
   .bar .btn.fav[aria-pressed="true"] { color: var(--accent); }
   .bar .btn.fav[aria-pressed="true"] svg { fill: currentColor; }
 
+  .fav-note { display: none; justify-content: center; gap: 22px; flex-wrap: wrap; padding: 6px 3.2vw 0; color: var(--muted); }
+  body.show-favs:not(.no-favs-yet) .fav-note { display: flex; }
+  .fav-note a { color: var(--ink); border-bottom: 1px solid var(--ink); }
+  .copy { display: block; margin: 18px auto 0; color: var(--muted); }
+  .copy:hover { color: var(--ink); }
+  .hint {
+    position: fixed; left: 50%; bottom: 20px; translate: -50% 10px; z-index: 12; opacity: 0; pointer-events: none;
+    padding: 10px 16px; background: var(--ink); color: var(--paper); transition: opacity .3s, translate .3s;
+  }
+  body.viewing.keys-off .hint { opacity: 1; translate: -50% 0; }
+  @media (hover: none) { .colophon .kbd { display: none; } }
   .empty { padding: 12vh 0; text-align: center; font: italic 22px var(--serif); color: var(--muted); }
 
   /* ---------- footer ---------- */
@@ -194,6 +218,7 @@
   .bar .title { flex: 1; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bar .title b { font: italic 400 19px var(--serif); letter-spacing: -0.01em; text-transform: none; color: var(--paper); }
   .bar .title i { font-style: normal; color: #f4f1ea80; margin-right: 14px; }
+  .bar .want .short { display: none; }
   .bar .btn.want { background: var(--paper); color: var(--ink); margin-left: 8px; }
   .bar .btn.want:hover { background: var(--accent); color: var(--paper); }
   .stage { flex: 1; position: relative; }
@@ -216,6 +241,10 @@
     .rack .look-name, .rack .look.plate .look-name { font-size: 20px; }
     .bar .label, .bar .title i { display: none; }
     .bar .btn { padding: 0 8px; }
+    .bar [data-act="prev"], .bar [data-act="next"] { min-width: 44px; height: 44px; justify-content: center; font-size: 22px; }
+    .bar .want .long { display: none; }
+    .bar .want .short { display: inline; }
+    .bar .title b { font-size: 17px; }
     .bar [data-act="hide"], .bar #vopen { display: none; }
     .bar .btn.want { margin-left: 4px; }
     .colophon { flex-direction: column; gap: 8px; }
@@ -228,7 +257,6 @@
 <header>
   <div class="topline caps">
     <span>Cyclebyte</span>
-    <span>The Design Lab</span>
     <span id="issue">The Collection</span>
   </div>
   <h1 class="wordmark">Design <em>Lab</em></h1>
@@ -239,11 +267,12 @@
   </div>
 </header>
 
-<div class="tabs caps" id="tabs" role="tablist" aria-label="Categories">
-  <button class="tab" role="tab" data-tab="all" aria-selected="true">All</button>
+<div class="tabs caps" id="tabs" role="group" aria-label="Show">
+  <button class="tab" data-tab="all" aria-pressed="true">All</button>
   <span class="sep" aria-hidden="true"></span>
-  <button class="tab" role="tab" data-tab="favorites" aria-selected="false">Favorites <span class="h" aria-hidden="true">♥</span></button>
+  <button class="tab" data-tab="favorites" aria-pressed="false">Favorites <span class="h" aria-hidden="true">♥</span></button>
 </div>
+<div class="fav-note caps"><span>Saved in this browser only</span><a id="fav-mail" href="#">Email me my favorites →</a></div>
 <main class="looks" id="looks" aria-label="Designs"></main>
 <div class="no-favs">
   <p>Nothing saved yet. Tap the heart on any look to keep it here.</p>
@@ -253,9 +282,10 @@
 <footer>
   <h2>Something else <em>in mind?</em></h2>
   <a class="cta caps" id="footer-cta" href="#">Get in touch <span aria-hidden="true">→</span></a>
+  <button class="copy caps" id="copy-email" type="button">hello@cyclebyte.dev · Copy address</button>
   <div class="colophon caps">
     <span>Cyclebyte Design Lab</span>
-    <span>← → between looks · F saves · H hides the bar · Esc returns</span>
+    <span class="kbd">← → between looks · F saves · H hides the bar · Esc returns</span>
   </div>
 </footer>
 
@@ -268,10 +298,11 @@
     <button class="btn" data-act="hide" title="Hide bar (H)"><span class="label">Hide</span></button>
     <a class="btn" id="vopen" target="_blank" rel="noopener" title="Open on its own">↗<span class="label">Open</span></a>
     <button class="btn fav" id="vfav" aria-pressed="false" title="Save to favorites"></button>
-    <a class="btn want" id="vwant" href="#">I want one like this</a>
+    <a class="btn want" id="vwant" href="#"><span class="long">I want one like this</span><span class="short">Want one</span></a>
   </nav>
   <div class="stage" id="stage"></div>
 </section>
+<div class="hint caps" role="status">Keys now go to the design · click the bar to browse again</div>
 <button class="peek caps" data-act="hide" title="Show bar (H)">Show bar</button>
 
 <script>
@@ -307,6 +338,8 @@ function syncFavs() {
   });
   document.body.classList.toggle("no-favs-yet", !designs.some((d) => favs.has(d.slug)));
   if (filter === "favorites") applyFilter();
+  const saved = designs.filter((d) => favs.has(d.slug)), base = location.origin + location.pathname;
+  document.getElementById("fav-mail").href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Sites I like")}&body=${encodeURIComponent("Hi,\n\nThese are the ones I like:\n" + saved.map((d) => `${d.name}: ${base}#${d.slug}`).join("\n") + "\n\nWhat I'd want:\n\n")}`;
   const vf = document.getElementById("vfav"), cur = currentSlug();
   if (cur) {
     const on = favs.has(cur);
@@ -325,19 +358,31 @@ function applyFilter() {
     el.classList.toggle("filtered-out", !matches(d));
   });
   document.body.classList.toggle("filter-all", filter === "all");
-  let n = 0;
-  document.querySelectorAll(".rack .look[data-slug]").forEach((el) => {
-    const shown = getComputedStyle(el).display !== "none";
-    el.classList.toggle("plate", shown && n % 7 === 3);
-    if (shown) n++;
-  });
   document.body.classList.toggle("show-favs", filter === "favorites");
-  document.body.classList.toggle("filter-all", filter === "all");
+  layoutRack();
+}
+// Number the looks as shown, and run a wide plate roughly every seventh look,
+// always starting a row so the order never jumps.
+function layoutRack() {
+  const rack = document.querySelector(".rack");
+  if (!rack) return;
+  const items = [...rack.querySelectorAll(".look[data-slug]")];
+  items.forEach((el) => el.classList.remove("plate"));
+  const cols = getComputedStyle(rack).gridTemplateColumns.split(" ").length;
+  let num = 0, col = 0, since = 3;
+  for (const el of items) {
+    if (getComputedStyle(el).display === "none") continue;
+    el.querySelector(".look-no").textContent = "Look " + pad(++num);
+    const plate = cols >= 2 && col === 0 && since >= 6;
+    el.classList.toggle("plate", plate);
+    since = plate ? 0 : since + 1;
+    col = (col + (plate ? 2 : 1)) % cols;
+  }
 }
 function setTab(tab, { push = true } = {}) {
   const known = tab === "all" || tab === "favorites" || categories.some((c) => c.slug === tab);
   filter = known ? tab : "all";
-  document.querySelectorAll("#tabs .tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === filter));
+  document.querySelectorAll("#tabs .tab").forEach((t) => t.setAttribute("aria-pressed", t.dataset.tab === filter));
   applyFilter();
   if (push) {
     const url = new URL(location.href);
@@ -386,7 +431,7 @@ function lookHTML(d, i) {
         <span class="view-tag caps">Step inside</span>
       </div>
     </a>`;
-  const cta = `<a class="cta caps" href="${esc(mailFor(d))}">I want a site like this <span aria-hidden="true">→</span></a>`;
+  const cta = `<a class="cta caps" href="${esc(mailFor(d))}">I want one like this <span aria-hidden="true">→</span></a>`;
   return `
     <article class="look" data-slug="${esc(d.slug)}" data-name="${esc(d.name)}">
       <div class="tile">
@@ -406,15 +451,15 @@ function renderTabs() {
   const sep = document.querySelector("#tabs .sep");
   for (const c of categories) {
     const b = document.createElement("button");
-    b.className = "tab"; b.setAttribute("role", "tab"); b.dataset.tab = c.slug;
-    b.setAttribute("aria-selected", "false"); b.textContent = c.name;
+    b.className = "tab"; b.dataset.tab = c.slug;
+    b.setAttribute("aria-pressed", "false"); b.textContent = c.name;
     sep.before(b);
   }
 }
 
 function renderIndex() {
   document.getElementById("issue").textContent = season();
-  document.getElementById("looks-count").textContent = `${designs.length} Looks`;
+  document.getElementById("looks-count").textContent = `${designs.length} designs`;
   if (!designs.length) { looks.innerHTML = `<p class="empty">The collection is being prepared.</p>`; return; }
   const feat = featured.map((f) => {
     const i = designs.findIndex((d) => d.slug === f.slug), d = designs[i];
@@ -423,7 +468,7 @@ function renderIndex() {
       <a class="look-link" href="#${encodeURIComponent(d.slug)}" aria-label="View ${esc(d.name)}">
         <div class="frame" data-i="${i}" ${style}><div class="placeholder">${esc(d.name)}</div>
         ${d.thumb ? `<img class="shot" src="${esc(d.thumb)}" alt="" decoding="async" width="640" height="640" onload="this.classList.add('ready')" onerror="this.remove()">` : ""}</div></a>
-      <h3 class="look-name"><a href="#${encodeURIComponent(d.slug)}">${esc(d.name)}</a></h3></div>`;
+      <h2 class="look-name"><a href="#${encodeURIComponent(d.slug)}">${esc(d.name)}</a></h2></div>`;
   }).join("");
   looks.innerHTML = (feat ? `<section class="featured" aria-label="Featured"><div class="featured-row" style="--n:${featured.length}">${feat}</div></section>` : "")
     + `<div class="rack">${designs.map((d, i) => lookHTML(d, i)).join("")}</div>`;
@@ -438,7 +483,7 @@ function renderIndex() {
 const ro = new ResizeObserver((entries) => {
   for (const e of entries) e.target.style.setProperty("--s", e.contentRect.width / 1280);
 });
-const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches && !navigator.connection?.saveData;
 let hoverTimer = 0, liveFrame = null;
 function stopLive() {
   clearTimeout(hoverTimer);
@@ -455,7 +500,7 @@ function startLive(frame) {
     f.onload = () => setTimeout(() => f.classList.add("ready"), 200);
     frame.append(f);
     liveFrame = f;
-  }, 350);
+  }, 600);
 }
 if (canHover) {
   looks.addEventListener("pointerover", (e) => {
@@ -493,7 +538,9 @@ function route() {
   f.src = d.path; f.title = d.name;
   f.allow = "autoplay; fullscreen; clipboard-write; microphone; camera; accelerometer; gyroscope";
   stage.appendChild(f);
-  document.getElementById("vtitle").innerHTML = `<i>Look ${pad(i + 1)} / ${pad(designs.length)}</i><b>${esc(d.name)}</b>`;
+  const shown = designs.filter(matches), at = shown.findIndex((x) => x.slug === d.slug);
+  const pos = at === -1 ? `${pad(i + 1)} / ${pad(designs.length)}` : `${pad(at + 1)} / ${pad(shown.length)}`;
+  document.getElementById("vtitle").innerHTML = `<i>Look ${pos}</i><b>${esc(d.name)}</b>`;
   document.getElementById("vopen").href = d.path;
   syncFavs();
   document.title = `${d.name} · Cyclebyte Design Lab`;
@@ -570,6 +617,18 @@ window.addEventListener("storage", (e) => {
 });
 
 window.addEventListener("hashchange", route);
+// When a click moves into the design, the keys go with it; say so briefly.
+window.addEventListener("blur", () => {
+  if (!document.body.classList.contains("viewing")) return;
+  document.body.classList.add("keys-off");
+  setTimeout(() => document.body.classList.remove("keys-off"), 3200);
+});
+window.addEventListener("focus", () => document.body.classList.remove("keys-off"));
+let rz = 0;
+window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(layoutRack, 150); });
+document.getElementById("copy-email").addEventListener("click", (e) => {
+  navigator.clipboard?.writeText(CONTACT_EMAIL).then(() => { e.target.textContent = "Copied: " + CONTACT_EMAIL; });
+});
 window.addEventListener("popstate", route);
 
 const getJSON = (url) => fetch(url, { cache: "no-cache" }).then((r) => r.ok ? r.json() : Promise.reject(r.status));
@@ -584,7 +643,8 @@ Promise.all([getJSON("designs.json"), getJSON("categories.json").catch(() => [])
     route();
   })
   .catch(() => {
-    looks.innerHTML = `<p class="empty">The collection couldn't be loaded. Run <code>node scripts/build-manifest.mjs</code>.</p>`;
+    console.warn("designs.json missing: run node scripts/build-manifest.mjs");
+    looks.innerHTML = `<p class="empty">The collection is resting for a moment. Try again shortly, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`;
   });
 </script>
 </body>
