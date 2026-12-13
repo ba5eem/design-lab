@@ -262,8 +262,8 @@
   <h1 class="wordmark">Design <em>Lab</em></h1>
   <div class="dek">
     <span class="caps" id="looks-count">The Collection</span>
-    <p>Working websites, made to be touched. Step inside any of them. If one speaks to you, tell me what you'd keep and what you'd change, and I'll make one that's yours.</p>
-    <a class="caps" href="#looks" data-scroll>View the looks ↓</a>
+    <p>These are working websites you can click through. Open any of them. If you like one, tell me what you'd keep and what you'd change, and I'll build a version for you.</p>
+    <a class="caps" href="#looks" data-scroll>See the designs <span aria-hidden="true">↓</span></a>
   </div>
 </header>
 
@@ -275,8 +275,8 @@
 <div class="fav-note caps"><span>Saved in this browser only</span><a id="fav-mail" href="#">Email me my favorites →</a></div>
 <main class="looks" id="looks" aria-label="Designs"></main>
 <div class="no-favs">
-  <p>Nothing saved yet. Tap the heart on any look to keep it here.</p>
-  <button class="caps" data-tab="all">See all looks →</button>
+  <p>Nothing saved yet. Tap the heart on any design to save it here.</p>
+  <button class="caps" data-tab="all">See all designs <span aria-hidden="true">→</span></button>
 </div>
 
 <footer>
@@ -285,7 +285,7 @@
   <button class="copy caps" id="copy-email" type="button">hello@cyclebyte.dev · Copy address</button>
   <div class="colophon caps">
     <span>Cyclebyte Design Lab</span>
-    <span class="kbd">← → between looks · F saves · H hides the bar · Esc returns</span>
+    <span class="kbd">Arrow keys move between designs · F saves · H hides the bar · Esc closes</span>
   </div>
 </footer>
 
@@ -296,13 +296,13 @@
     <div class="title" id="vtitle"></div>
     <button class="btn" data-act="next" title="Next (→)"><span class="label">Next</span>›</button>
     <button class="btn" data-act="hide" title="Hide bar (H)"><span class="label">Hide</span></button>
-    <a class="btn" id="vopen" target="_blank" rel="noopener" title="Open on its own">↗<span class="label">Open</span></a>
+    <a class="btn" id="vopen" target="_blank" rel="noopener" title="Open in a new tab">↗<span class="label">Open</span></a>
     <button class="btn fav" id="vfav" aria-pressed="false" title="Save to favorites"></button>
     <a class="btn want" id="vwant" href="#"><span class="long">I want one like this</span><span class="short">Want one</span></a>
   </nav>
   <div class="stage" id="stage"></div>
 </section>
-<div class="hint caps" role="status">Keys now go to the design · click the bar to browse again</div>
+<div class="hint caps" role="status">Your keys now control the design. Click the bar to browse again.</div>
 <button class="peek caps" data-act="hide" title="Show bar (H)">Show bar</button>
 
 <script>
@@ -372,7 +372,7 @@ function layoutRack() {
   let num = 0, col = 0, since = 3;
   for (const el of items) {
     if (getComputedStyle(el).display === "none") continue;
-    el.querySelector(".look-no").textContent = "Look " + pad(++num);
+    el.querySelector(".look-no").textContent = "No. " + pad(++num);
     const plate = cols >= 2 && col === 0 && since >= 6;
     el.classList.toggle("plate", plate);
     since = plate ? 0 : since + 1;
@@ -428,7 +428,7 @@ function lookHTML(d, i) {
       <div class="frame" data-i="${i}" ${style}>
         <div class="placeholder">${esc(d.name)}</div>
         ${d.thumb ? `<img class="shot" src="${esc(d.thumb)}" alt="" loading="lazy" decoding="async" width="640" height="640" onload="this.classList.add('ready')" onerror="this.remove()">` : ""}
-        <span class="view-tag caps">Step inside</span>
+        <span class="view-tag caps">Open</span>
       </div>
     </a>`;
   const cta = `<a class="cta caps" href="${esc(mailFor(d))}">I want one like this <span aria-hidden="true">→</span></a>`;
@@ -440,7 +440,7 @@ function lookHTML(d, i) {
       </div>
       <div class="meta">
         <h2 class="look-name"><a href="${href}">${esc(d.name)}</a></h2>
-        <span class="look-no caps">Look ${pad(i + 1)}</span>
+        <span class="look-no caps">No. ${pad(i + 1)}</span>
         <p class="look-tag">${esc(d.tagline || d.description)}</p>
       </div>
       ${cta}
@@ -460,7 +460,7 @@ function renderTabs() {
 function renderIndex() {
   document.getElementById("issue").textContent = season();
   document.getElementById("looks-count").textContent = `${designs.length} designs`;
-  if (!designs.length) { looks.innerHTML = `<p class="empty">The collection is being prepared.</p>`; return; }
+  if (!designs.length) { looks.innerHTML = `<p class="empty">No designs yet.</p>`; return; }
   const feat = featured.map((f) => {
     const i = designs.findIndex((d) => d.slug === f.slug), d = designs[i];
     const style = d.theme ? `style="--bg:${esc(d.theme)};--fg:${fgFor(d.theme)}"` : "";
@@ -540,7 +540,7 @@ function route() {
   stage.appendChild(f);
   const shown = designs.filter(matches), at = shown.findIndex((x) => x.slug === d.slug);
   const pos = at === -1 ? `${pad(i + 1)} / ${pad(designs.length)}` : `${pad(at + 1)} / ${pad(shown.length)}`;
-  document.getElementById("vtitle").innerHTML = `<i>Look ${pos}</i><b>${esc(d.name)}</b>`;
+  document.getElementById("vtitle").innerHTML = `<i>No. ${pos}</i><b>${esc(d.name)}</b>`;
   document.getElementById("vopen").href = d.path;
   syncFavs();
   document.title = `${d.name} · Cyclebyte Design Lab`;
@@ -644,7 +644,7 @@ Promise.all([getJSON("designs.json"), getJSON("categories.json").catch(() => [])
   })
   .catch(() => {
     console.warn("designs.json missing: run node scripts/build-manifest.mjs");
-    looks.innerHTML = `<p class="empty">The collection is resting for a moment. Try again shortly, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`;
+    looks.innerHTML = `<p class="empty">The designs didn't load. Refresh the page, or write to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`;
   });
 </script>
 </body>
