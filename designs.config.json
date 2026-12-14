@@ -10,5 +10,11 @@
   "night-shift-0617": {
     "shotReady": "#load.done",
     "shotWait": 2000
+  },
+  "touchline-fitness": {
+    "name": "Touchline"
+  },
+  "radio-shop": {
+    "name": "Afterwave"
   }
 }
