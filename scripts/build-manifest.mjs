@@ -41,7 +41,7 @@ for (const entry of readdirSync(root, { withFileTypes: true })) {
   else continue;
 
   const html = readFileSync(join(root, file), "utf8");
-  const title = decode(html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? slug);
+  const title = decode(html.match(/<title[^>]*>([^<]*)<\/title\s*>/i)?.[1] ?? slug);
   let [name, ...rest] = title.split(/\s+[—–·|•]\s+/);
   // "Cyclebyte — Blueprint" / "Cyclebyte OS": the brand is the studio, so use the part after it.
   if (/^cyclebyte$/i.test(name) && rest.length) name = rest.shift();
