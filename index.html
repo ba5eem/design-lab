@@ -124,7 +124,7 @@
   /* tabs */
   .tabs {
     display: flex; justify-content: safe center; flex-wrap: nowrap; gap: 26px; padding: 30px 3.2vw 12px;
-    overflow-x: auto; scrollbar-width: none;
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
     mask-image: linear-gradient(90deg, transparent, #000 3.2vw, #000 calc(100% - 3.2vw), transparent);
   }
   .tabs::-webkit-scrollbar { display: none; }
@@ -138,17 +138,15 @@
   body.filter-all .rack .look.is-featured { display: none; }
   body:not(.filter-all) .featured { display: none; }
   .featured { padding: 2.4vw 0 2.8vw; border-bottom: 1px solid var(--hair); }
-  .featured-row {
-    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 1.4vw) / 4); gap: 1.4vw;
-    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-    mask-image: linear-gradient(90deg, #000 calc(100% - 4vw), transparent);
-  }
-  .featured-row::-webkit-scrollbar { display: none; }
-  .feat { scroll-snap-align: start; }
+  /* one compact row that never scrolls sideways, so the page scroll is never caught */
+  .featured-row { display: grid; grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr)); gap: 14px 1.4vw; }
   .feat .cat { display: block; margin-bottom: 10px; color: var(--accent); }
-  .feat .look-name { font-size: clamp(22px, 2vw, 32px); margin-top: 12px; }
-  @media (max-width: 1100px) {
-    .featured-row { grid-auto-columns: 42%; }
+  .feat .look-name { font-size: clamp(15px, 1.3vw, 20px); margin-top: 8px; overflow-wrap: anywhere; }
+  .feat .heart { top: 6px; right: 6px; width: 30px; height: 30px; }
+  .feat .heart svg { width: 15px; height: 15px; }
+  @media (max-width: 860px) {
+    .featured-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 10px; }
+    .feat .cat { font-size: 9px; letter-spacing: .14em; }
   }
   .no-favs { display: none; padding: 10vh 0 12vh; text-align: center; }
   body.show-favs.no-favs-yet .no-favs { display: block; }
@@ -464,10 +462,11 @@ function renderIndex() {
   const feat = featured.map((f) => {
     const i = designs.findIndex((d) => d.slug === f.slug), d = designs[i];
     const style = d.theme ? `style="--bg:${esc(d.theme)};--fg:${fgFor(d.theme)}"` : "";
-    return `<div class="feat"><span class="cat caps">${esc(f.label)}</span>
-      <a class="look-link" href="#${encodeURIComponent(d.slug)}" aria-label="View ${esc(d.name)}">
+    return `<div class="feat look" data-slug="${esc(d.slug)}" data-name="${esc(d.name)}"><span class="cat caps">${esc(f.label)}</span>
+      <div class="tile"><a class="look-link" href="#${encodeURIComponent(d.slug)}" aria-label="View ${esc(d.name)}">
         <div class="frame" data-i="${i}" ${style}><div class="placeholder">${esc(d.name)}</div>
         ${d.thumb ? `<img class="shot" src="${esc(d.thumb)}" alt="" decoding="async" width="640" height="640" onload="this.classList.add('ready')" onerror="this.remove()">` : ""}</div></a>
+      <button class="heart" aria-pressed="false" data-fav="${esc(d.slug)}">${HEART}</button></div>
       <h2 class="look-name"><a href="#${encodeURIComponent(d.slug)}">${esc(d.name)}</a></h2></div>`;
   }).join("");
   looks.innerHTML = (feat ? `<section class="featured" aria-label="Featured"><div class="featured-row" style="--n:${featured.length}">${feat}</div></section>` : "")
