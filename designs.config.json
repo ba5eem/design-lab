@@ -16,5 +16,9 @@
   },
   "radio-shop": {
     "name": "Afterwave"
+  },
+  "pelagia": {
+    "name": "Pelagia",
+    "shotWait": 4000
   }
 }
